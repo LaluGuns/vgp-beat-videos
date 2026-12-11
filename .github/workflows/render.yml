@@ -52,8 +52,17 @@ jobs:
         working-directory: project
         # HyperFrames mixes the audio about 6 dB down; the tagged preview goes back in unchanged.
         run: |
-          ffmpeg -v error -y -i out/render.mp4 -i assets/beat.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart "out/$SLUG-youtube-1080p.mp4"
-          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$SLUG-youtube-1080p.mp4" | sed 's/^/Duration: /' | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$SLUG" in *-short) OUT="$SLUG.mp4" ;; *) OUT="$SLUG-youtube-1080p.mp4" ;; esac
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          ffmpeg -v error -y -i out/render.mp4 -i assets/beat.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart "out/$OUT"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$OUT" | sed 's/^/Duration: /' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Thumbnail
+        if: hashFiles('project/thumb/index.html') != ''
+        working-directory: project/thumb
+        run: |
+          npx --yes hyperframes@0.10.33 snapshot --at 0
+          png=$(find .hyperframes -name 'frame-00-*.png' | head -1)
+          ffmpeg -v error -y -i "$png" -vf scale=1280:720 -q:v 2 "../out/$SLUG-thumbnail.jpg"
       - name: Publish
         working-directory: project
-        run: gh release upload videos "out/$SLUG-youtube-1080p.mp4" --repo "$GITHUB_REPOSITORY" --clobber
+        run: gh release upload videos out/$OUT $(ls out/*-thumbnail.jpg 2>/dev/null) --repo "$GITHUB_REPOSITORY" --clobber
