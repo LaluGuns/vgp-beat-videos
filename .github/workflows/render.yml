@@ -1,0 +1,59 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      beats:
+        description: "Comma-separated slugs, each uploaded as <slug>.tar.gz to the 'inputs' release"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      beats: ${{ steps.list.outputs.beats }}
+    steps:
+      - id: list
+        run: |
+          echo "beats=$(echo '${{ github.event.inputs.beats }}' | python3 -c 'import sys,json; print(json.dumps([b.strip() for b in sys.stdin.read().split(",") if b.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        beat: ${{ fromJson(needs.plan.outputs.beats) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ matrix.beat }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Fetch the project
+        run: |
+          gh release download inputs --repo "$GITHUB_REPOSITORY" --pattern "$SLUG.tar.gz"
+          mkdir project && tar -xzf "$SLUG.tar.gz" -C project
+      - name: Render
+        working-directory: project
+        run: |
+          start=$(date +%s)
+          npx --yes hyperframes@0.10.33 render --quality delivery -o out/render.mp4
+          echo "Render took $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Put the original audio back
+        working-directory: project
+        # HyperFrames mixes the audio about 6 dB down; the tagged preview goes back in unchanged.
+        run: |
+          ffmpeg -v error -y -i out/render.mp4 -i assets/beat.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart "out/$SLUG-youtube-1080p.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$SLUG-youtube-1080p.mp4" | sed 's/^/Duration: /' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        working-directory: project
+        run: gh release upload videos "out/$SLUG-youtube-1080p.mp4" --repo "$GITHUB_REPOSITORY" --clobber
