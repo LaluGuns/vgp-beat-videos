@@ -216,7 +216,7 @@ def back_burner():
         a=i/44*2*math.pi; L=.62+.16*math.sin(i*2.4)+.08*math.sin(i*5.1); d=Vector((math.cos(a),math.sin(a),.55)).normalized(); base=Vector((math.cos(a)*1.06,math.sin(a)*1.06,.02)); n=18
         for c,s,e in(('#0a3bff',1.0,5),('#8fe3ff',.52,14)): tube([base+d*L*s*k/n+Vector((0,0,.18*(k/n)**2)) for k in range(n+1)],.085*(.6+.4*s),mat('fl%s%d'%(c,i),c,emit=e,trans=.7,rough=.3),radii=[max(.02,math.sin(math.pi*min(1,(k/n)*.82+.18))**.9) for k in range(n+1)],res=6)
     for i in range(4): a=i*math.pi/2+.78; tube([(math.cos(a)*q,math.sin(a)*q,z) for q,z in((1.75,.55),(2.7,.55),(3.1,.1))],.075,ir)
-    hdri('studio.exr',.12,0,'#9fb8ff'); area((-3,3,5),(0,0,0),1,60,'#c9d8ff'); cam((0,-3.2,9.6),(0,0,0),72)
+    hdri('studio.exr',.12,0,'#9fb8ff'); area((-3,3,5),(0,0,0),1,60,'#c9d8ff').visible_glossy=False; cam((0,-3.2,9.6),(0,0,0),72)
 def zinc_fence():
     N=900; v=[];f=[]; W=14
     for j,z in enumerate((-5,6)):
