@@ -31,7 +31,9 @@ def mat(name,col='#ffffff',metal=0,rough=.3,trans=0,ior=1.45,emit=0,coat=0,sheen
     return m
 def bump(m,scale=60,strength=.15,detail=6,dist=.02):
     nt=m.node_tree; b=nt.nodes['Principled BSDF']; t=nt.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=scale; t.inputs['Detail'].default_value=detail; u=nt.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=strength; u.inputs['Distance'].default_value=dist; nt.links.new(t.outputs['Fac'],u.inputs['Height']); nt.links.new(u.outputs[0],b.inputs['Normal']); return m
+SPIN=[]; LOOK=Vector((0,0,0))
 def cam(loc,look=(0,0,0),lens=70,dof=None,fs=2.8):
+    global LOOK; LOOK=Vector(look)
     c=bpy.data.cameras.new('C'); o=bpy.data.objects.new('C',c); S.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); c.lens=lens; S.camera=o
     if dof: c.dof.use_dof=True; c.dof.focus_distance=dof; c.dof.aperture_fstop=fs
     return o
@@ -104,8 +106,8 @@ def low_orbit():
     world([(0,'#050212'),(.4,'#1c0c55'),(.5,'#b79bff'),(.55,'#0a0424'),(.66,'#ffd2b0'),(.72,'#0a0424'),(1,'#000000')],1.5,.7,dist=.35)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,radius=1.25); put(smooth(act()),mat('c',**CHROME))
     for k,(R,r,t,q) in enumerate([(1.95,.05,(70,8,0),.0),(2.3,.022,(76,-14,20),.0),(2.62,.09,(66,20,-30),.0)]):
-        bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,major_segments=200,minor_segments=24,rotation=[math.radians(a) for a in t]); put(smooth(act()),mat('r%d'%k,'#f7f2ff' if k!=1 else '#ff7a3c',metal=1,rough=.08))
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,radius=.27,location=(1.75,-1.55,-.45)); put(smooth(act()),mat('o','#ff6a24',rough=.25,coat=1,emit=.6))
+        bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,major_segments=200,minor_segments=24,rotation=[math.radians(a) for a in t]); put(smooth(act()),mat('r%d'%k,'#f7f2ff' if k!=1 else '#ff7a3c',metal=1,rough=.08)); SPIN.append((act(),'Y',(1,-1,1)[k]))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,radius=.27,location=(1.75,-1.55,-.45)); put(smooth(act()),mat('o','#ff6a24',rough=.25,coat=1,emit=.6)); h=bpy.data.objects.new('H',None); S.collection.objects.link(h); act().parent=h; SPIN.append((h,'Y',1))
     area((-4,-4,4),(0,0,0),2,300,'#e9ddff'); cam((0,-10,.6),(0,0,0),66)
 def gingham(m,a='#f6f1e8',b='#d3141c',n=13):
     nt=m.node_tree; N=nt.nodes; L=nt.links; bs=N['Principled BSDF']; tc=N.new('ShaderNodeTexCoord'); sp=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['UV'],sp.inputs[0]); s=[]
@@ -124,7 +126,7 @@ def tablecloth():
     c=mat('c',**CHROME)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=48,radius=.36,location=(.22,-.2,1.2)); put(smooth(act()),mat('tm','#e0200f',rough=.12,coat=1,sss=.1))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=48,radius=.22,location=(-.5,-.35,1.06)); put(smooth(act()),c)
-    hdri('studio.exr',.55,40); area((-4,-4,6),(0,0,0),1.2,900,'#fff3df'); cam((0,-9,3.0),(0,0,.12),80)
+    hdri('studio.exr',.55,40); area((-4,-4,6),(0,0,0),1.2,900,'#fff3df'); cam((0,-9,3.0),(0,0,.42),74)
 def steel_toe():
     cyc(mat('w','#ff5a0a',rough=.8),z=-2.2,y=5); hdri('studio.exr',.9,120); c=mat('c','#e9eaee',metal=1,rough=.05); random.seed(4)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.95); b=act(); V=[v.co.normalized() for v in b.data.vertices]; put(b,c); b.hide_render=False; smooth(b,2)
@@ -255,7 +257,7 @@ def kitchen_table():
 def basement_lights():
     backdrop([(0,'#05010f'),(.4,'#2b0a6b'),(.62,'#ff2f8e'),(.8,'#ffb14a'),(1,'#12042e')],y=8,angle=.9,noise_=.5); world([(0,'#030008'),(.4,'#2a0a66'),(.48,'#ff3a94'),(.53,'#05000c'),(.6,'#ffffff'),(.64,'#05000c'),(.74,'#ffa23f'),(.8,'#020005'),(1,'#1a0a50')],1.9,2.4,dist=1.0)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=44,ring_count=24,radius=1.75); o=act(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.inset(thickness=.012,depth=.02,use_individual=True); bpy.ops.object.mode_set(mode='OBJECT')
-    put(o,mat('d','#f4f4f8',metal=1,rough=.03)); random.seed(1); o.rotation_euler=(.35,.12,.3)
+    put(o,mat('d','#f4f4f8',metal=1,rough=.03)); random.seed(1); o.rotation_euler=(.35,.12,.3); SPIN.append((o,'L',1))
     tube([(0,0,1.7),(0,0,6)],.02,mat('w','#cccccc',metal=1,rough=.2)); bpy.ops.mesh.primitive_cylinder_add(radius=.2,depth=.22,location=(-.1,-.2,1.78)); 
     put(smooth(act()),mat('cp',**CHROME)); area((-4,-5,3),(0,0,0),1,300,'#ffffff'); cam((0,-10,.0),(0,0,.15),62)
 def cold_harbour():
@@ -272,4 +274,15 @@ def cold_harbour():
     e=bpy.data.objects.new('E',None); S.collection.objects.link(e)
     for o in G: o.parent=e
     e.location=(0,0,-.7); e.rotation_euler=(.1,.26,0); backdrop([(0,'#9fb8bf'),(.45,'#c9d6d6'),(.56,'#7795a3'),(1,'#2c4656')],y=22,size=60,noise_=.25,z=6); world([(0,'#2c4656'),(.5,'#dfe9ea'),(.62,'#6f8d9b'),(1,'#1b2f3b')],.9,1.2); area((-5,-3,6),(0,0,0),3,500,'#eaf4ff'); cam((0,-10,.75),(0,0,.1),58)
-reset(); globals()[NAME](); bpy.ops.render.render(write_still=True)
+reset(); globals()[NAME]()
+if len(A)>4:
+    # loop mode: <w>x<h> <total frames> <first> <last>; the camera sways on a closed path, SPIN objects turn whole steps
+    w,h=map(int,A[4].split('x')); T,f0,f1=int(A[5]),int(A[6]),int(A[7]); S.render.resolution_x,S.render.resolution_y=w,h; S.render.use_persistent_data=True; c=S.camera; b=c.location.copy(); tgt=LOOK; ortho=c.data.type=='ORTHO'
+    if w>h and not ortho: c.data.sensor_fit='VERTICAL'; c.data.sensor_height=c.data.sensor_width*1.12
+    elif w>h: c.data.ortho_scale*=w/h*.92
+    sp=[(o,o.rotation_euler.copy(),ax,k) for o,ax,k in SPIN]
+    for f in range(f0,f1+1):
+        t=f/T*2*math.pi; d=b-tgt; q=Matrix.Rotation(math.radians(7*math.sin(t)),4,'Z')@Matrix.Rotation(math.radians(2.5*math.sin(t+1.2)),4,'X'); c.location=tgt+(q@d)*(1+.018*math.cos(t)); c.rotation_euler=(tgt-c.location).to_track_quat('-Z','Y').to_euler()
+        for o,r,ax,k in sp: o.rotation_euler=(Matrix.Rotation(k*t,3,ax)@r.to_matrix()).to_euler() if ax!='L' else (r.to_matrix()@Matrix.Rotation(k*t,3,'Z')).to_euler()
+        S.render.filepath=f'{OUT}_{f:04d}.png'; bpy.ops.render.render(write_still=True)
+else: bpy.ops.render.render(write_still=True)

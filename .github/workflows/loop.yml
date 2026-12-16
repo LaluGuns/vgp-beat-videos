@@ -1,0 +1,46 @@
+name: loop
+on:
+  workflow_dispatch:
+    inputs:
+      scene: { description: "Scene name", required: true }
+      res: { description: "WxH", default: "1920x1080" }
+      frames: { description: "Loop length at 24 fps", default: "192" }
+      samples: { default: "36" }
+      tag: { description: "Suffix of the output file", default: "wide" }
+permissions: { contents: write }
+env: { BV: "4.5.16" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - id: l
+        run: echo "list=$(python3 -c 'import json,sys; n=int(sys.argv[1]); k=16; print(json.dumps([f"{i*n//k} {(i+1)*n//k-1}" for i in range(k)]))' "${{ inputs.frames }}")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 16, matrix: { range: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -fsSL "https://download.blender.org/release/Blender4.5/blender-$BV-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+      - id: r
+        run: |
+          mkdir out; ~/blender/blender -b -P art/scenes.py -- "${{ inputs.scene }}" "$PWD/out/f" 1080 ${{ inputs.samples }} ${{ inputs.res }} ${{ inputs.frames }} ${{ matrix.range }} 2>&1 | grep -iE "error|traceback|line [0-9]|Time: 00:[0-9:.]+ \(" | tail -20 || true; ls out | wc -l; R="${{ matrix.range }}"; echo "n=${R// /-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ steps.r.outputs.n }}", path: out, retention-days: 2 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; which ffmpeg || sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          ls all | wc -l; O="${{ inputs.scene }}-${{ inputs.tag }}.mp4"; ffmpeg -v error -y -framerate 24 -i all/f_%04d.png -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p "$O"; gh release view art --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create art --repo "$GITHUB_REPOSITORY" --title "3D cover renders" --notes "Blender renders" ; gh release upload art "$O" --repo "$GITHUB_REPOSITORY" --clobber
