@@ -280,6 +280,8 @@ if len(A)>4:
     w,h=map(int,A[4].split('x')); T,f0,f1=int(A[5]),int(A[6]),int(A[7]); S.render.resolution_x,S.render.resolution_y=w,h; S.render.use_persistent_data=True; c=S.camera; b=c.location.copy(); tgt=LOOK; ortho=c.data.type=='ORTHO'
     if w>h and not ortho: c.data.sensor_fit='VERTICAL'; c.data.sensor_height=c.data.sensor_width*1.12
     elif w>h: c.data.ortho_scale*=w/h*.92
+    elif h>w and not ortho: c.data.sensor_fit='HORIZONTAL'
+    elif h>w: c.data.ortho_scale*=h/w
     sp=[(o,o.rotation_euler.copy(),ax,k) for o,ax,k in SPIN]
     for f in range(f0,f1+1):
         t=f/T*2*math.pi; d=b-tgt; q=Matrix.Rotation(math.radians(7*math.sin(t)),4,'Z')@Matrix.Rotation(math.radians(2.5*math.sin(t+1.2)),4,'X'); c.location=tgt+(q@d)*(1+.018*math.cos(t)); c.rotation_euler=(tgt-c.location).to_track_quat('-Z','Y').to_euler()
