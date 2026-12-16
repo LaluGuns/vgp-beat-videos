@@ -1,0 +1,35 @@
+name: art
+on:
+  workflow_dispatch:
+    inputs:
+      scenes: { description: "Comma-separated scene names", required: true }
+      size: { description: "Pixels", default: "1600" }
+      samples: { description: "Cycles samples", default: "128" }
+permissions: { contents: write }
+env: { BV: "4.5.16" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - id: l
+        run: echo "list=$(python3 -c 'import json,sys; s=[x.strip() for x in sys.argv[1].split(",") if x.strip()]; n=max(1,-(-len(s)//18)); print(json.dumps([",".join(s[i:i+n]) for i in range(0,len(s),n)]))' "${{ inputs.scenes }}")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { batch: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -fsSL "https://download.blender.org/release/Blender4.5/blender-$BV-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+      - run: |
+          mkdir out; IFS=, read -ra L <<< "${{ matrix.batch }}"
+          for s in "${L[@]}"; do t=$(date +%s); ~/blender/blender -b -P art/scenes.py -- "$s" "$PWD/out/$s.png" ${{ inputs.size }} ${{ inputs.samples }} 2>&1 | grep -iE "error|traceback|line [0-9]" || true; echo "$s $(( $(date +%s)-t ))s"; done; ls -la out
+      - run: gh release view art --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create art --repo "$GITHUB_REPOSITORY" --title "3D cover renders" --notes "Blender renders for beat covers" || true
+      - run: gh release upload art out/*.png --repo "$GITHUB_REPOSITORY" --clobber
