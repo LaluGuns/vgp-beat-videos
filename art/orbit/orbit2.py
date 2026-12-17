@@ -67,7 +67,7 @@ def build_title(size):
             x=(-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(w0['g']))))
 build_title(.94 if W>=H else .72)
 if W<H:
-    k=0; NEW=[]; sz_=min(1.5,5.2/max(x['w'] for x in J['title']))
+    k=0; NEW=[]; sz_=min(1.5,4.75/max(x['w'] for x in J['title']))
     for wi,W_ in enumerate(J['title']):
         for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=1.75+sz_*(.5 if wi else 1.78); NEW.append((o,g['x']*sz_,i)); k+=1
     TT_=NEW
@@ -122,7 +122,7 @@ def frame(fr):
     cam.location=p*(1-push)+Vector((wob*math.sin(t*90),0,wob*math.cos(t*77))); f=(look-cam.location).normalized(); cam.rotation_euler=f.to_track_quat('-Z','Y').to_euler(); cam.rotation_euler.rotate_axis('Z',math.radians((16*u-8) if sh_=='top' else 2.5*math.sin(t*.21)-(0 if sh_=='low' else 0))); cd.lens=ln; cd.dof.use_dof=True; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fs
     sec_=next((n_ for a_,b_,n_ in J['sec'] if a_<=t<b_),'Outro'); cd.shift_x=(.21 if W>=H else 0) if sec_=='Outro' else 0
     tv=hk>0 and sec_=='Hook' and since<2.05*BAR; tl.energy=900 if tv else 0
-    TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); ta_=TP.rotation_euler.z; TP.location=(-.34*math.cos(ta_),-.34*math.sin(ta_),.05)
+    TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); ta_=TP.rotation_euler.z; TP.location=(-.34*math.cos(ta_),-.34*math.sin(ta_),.05) if W>=H else (0,0,.05)
     for o,x,i in TT_:
         o.hide_render=not tv
         if tv: d_=since-.018*i; e=ease(d_/.30); out_=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x*(1+.02*since),2.5+(1-e)*7+out_*16,out_*1.5-(1-e)*.6+o.get('dz',0)); o.rotation_euler=(pi/2+(1-e)*.5,0,0)

@@ -19,6 +19,7 @@ else:
     T0=0; D=end[1]; CTA=[['sub',2*LU+1.6,2*LU+6.4],['lease',hooks[0][0]+(BLK+.6)*BAR,hooks[0][0]+(BLK+.6)*BAR+6.4],['end',end[0]+.9,end[1]+9]]
     if len(hooks)>1: CTA.append(['lease',hooks[-1][0]+(BLK+.6)*BAR,hooks[-1][0]+(BLK+.6)*BAR+6.4])
     if len(hooks)>2: CTA.append(['sub',hooks[1][0]+(BLK+.6)*BAR,hooks[1][0]+(BLK+.6)*BAR+5])
+IG=os.environ.get('IG')=='1'   # the Instagram story cut: other words, and the top line below Instagram's own bar
 N=int(D*FPS); LB=1.7777777777777777   # bar length the logo was rendered for
 def source(i):
     """output frame -> (file, frame in file, song time, bare)"""
@@ -50,15 +51,16 @@ def shade(cx,cy,rx,ry):
 def section(t): return next((s for s in sec if s[0]<=t<s[1]),sec[-1])
 def hud(t,SH):
     L=Image.new('RGBA',(w,h),(0,0,0,0)); dk=None; act=next((c for c in CTA if c[1]<=t<c[2]),None); s=section(t); title_on=s[2]=='Hook' and t-s[0]<TB; box=BK if BRIGHT else None; tc=CR if BRIGHT else FG; ab=ACC if BRIGHT else None; at=on(ACC) if BRIGHT else ACC
-    top=m if not tall else int(.085*h); mark(L,m,top,62*u,FG); V.draw(L,INFO,(w-m,top+18*u),16*u,FG+(255,),'rs')
+    top=m if not tall else int((.138 if IG else .085)*h); ka=ease((t-s[0]-TB)/.4) if IG and s[2]=='Hook' else 1; T_=Image.new('RGBA',(w,h),(0,0,0,0)); mark(T_,m,top,62*u,FG); V.draw(T_,INFO,(w-m,top+18*u),16*u,FG+(255,),'rs')   # the story cut: only after the 3D title has left
+    if ka>0: T_.putalpha(T_.getchannel('A').point(lambda v:int(v*ka))); L.alpha_composite(T_)
     if act:
         k,a,b=act; q=lambda i:ease((t-a-.09*i)/.42)*(1-ease((t-b+.36-.04*i)/.34) if k!='end' else 1)
         if not BRIGHT: dk=(SH[k],min(1,(t-a)/.4)*(min(1,(b-t)/.35) if k!='end' else 1))
         if k=='lease':
             x=m; y=h-m if not tall else int(h*.755); z=50*u if not tall else 54*u; g=14*u if BRIGHT else 0
-            line(L,'LEASE THIS BEAT',x+g,y-(112*u if not tall else 124*u)-g*2.4,z,tc,q(0),None,box); line(L,'FROM $29',x+g*.2,y-44*u-g,z,at,q(1),None,ab); line(L,'BeatStars link in the description',x+g*.2,y+(g*.2),21*u if not tall else 25*u,tc,q(2),I4(21 if not tall else 25),box)
+            line(L,'LEASE THIS BEAT',x+g,y-(112*u if not tall else 124*u)-g*2.4,z,tc,q(0),None,box); line(L,'FROM $29',x+g*.2,y-44*u-g,z,at,q(1),None,ab); line(L,'Link in bio' if IG else 'BeatStars link in the description',x+g*.2,y+(g*.2),21*u if not tall else 25*u,tc,q(2),I4(21 if not tall else 25),box)
         elif k=='sub':
-            sz=32*u if not tall else 44*u; W_=vw('SUBSCRIBE',sz)+sz*1.5; pr=math.exp(-((t-a-1.5)/.09)**2); dn=t-a>1.5; y=h-m if not tall else int(h*.755); x=w-m-W_-10*u if not tall else (w-W_)/2; f=I4(21 if not tall else 25); s_='More beats on this channel'; button(L,'SUBSCRIBE',x,y,sz,q(0),pr,dn); fw=f.getlength(s_); line(L,s_,(w-m-fw-(4*u if not BRIGHT else 14*u)) if not tall else (w-fw)/2,y-(82*u if not tall else 112*u),21*u if not tall else 25*u,tc,q(1),f,box)
+            sz=32*u if not tall else 44*u; SB='FOLLOW' if IG else 'SUBSCRIBE'; W_=vw(SB,sz)+sz*1.5; pr=math.exp(-((t-a-1.5)/.09)**2); dn=t-a>1.5; y=h-m if not tall else int(h*.755); x=w-m-W_-10*u if not tall else (w-W_)/2; f=I4(21 if not tall else 25); s_='More beats and production tips' if IG else 'More beats on this channel'; button(L,SB,x,y,sz,q(0),pr,dn); fw=f.getlength(s_); line(L,s_,(w-m-fw-(4*u if not BRIGHT else 14*u)) if not tall else (w-fw)/2,y-(82*u if not tall else 112*u),21*u if not tall else 25*u,tc,q(1),f,box)
         else:
             x=w*.56; y=h*.30; z=62*u; line(L,'LEASE',x,y,z,FG,q(1)); line(L,'THIS BEAT',x,y+78*u,z,FG,q(2)); line(L,'FROM $29',x,y+156*u,z,ACC,q(3)); line(L,'WAV and stems available on BeatStars.',x,y+206*u,22*u,FG,q(4),I4(22)); line(L,'Link in the description.',x,y+237*u,22*u,FG,q(5),I4(22)); button(L,'SUBSCRIBE',x+4*u,y+330*u,30*u,q(6),math.exp(-((t-a-2.6)/.09)**2),t-a>2.6)
     if not tall and not title_on and not(act and act[0] in('lease','end')): line(L,TITLE,m+(8*u if BRIGHT else 0),h-m-(6*u if BRIGHT else 0),26*u,tc,1,None,box)
