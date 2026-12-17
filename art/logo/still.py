@@ -7,7 +7,7 @@ frame(84)
 for o in [x[0] for x in spk]+[tr,hd,sh]: o.hide_render=True
 for l in(il,fl): l.energy=0
 G.rotation_euler=(0,0,0); G.location=(0,0,0); bk.default_value=2.5
-DK=KIND in('dark','wallk','headk'); bg='#ff4606' if not DK else '#141216'
+DK=KIND in('dark','wallk','headk','bgk'); bg='#ff4606' if not DK else '#141216'
 fp.hide_render=True
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,2.6,0)); w_=bpy.context.active_object; w_.scale=(160,90,1); w_.rotation_euler=(pi/2,0,0); wm=mat(bg,0,.75); wm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.0; w_.data.materials.append(wm)
 kl=bpy.data.lights.new('K','AREA'); kl.size=4.5; kl.energy=6800; ko=bpy.data.objects.new('K',kl); col.link(ko); ko.location=(-13,-17,17); ko.rotation_euler=(Vector((0,2,0))-ko.location).to_track_quat('-Z','Y').to_euler(); ko.visible_glossy=False
@@ -37,15 +37,23 @@ else:
     for o in L1: o.location.z+=.02; o.location.x=o.location.x*1.06+.3; o.scale=[q*1.06 for q in o.scale]
     for o in L2: o.location.z-=.08; o.location.x=o.location.x*1.06+.3; o.scale=[q*1.06 for q in o.scale]
     put((0,-40,0),(0,0,0),50,40,8); cd.sensor_width=36; cd.lens=36*40/34
-if KIND.startswith('wall') or KIND.startswith('head'):
+if KIND[:2] in('wa','he','bg'):
     G.scale=(.001,)*3; G.location=(0,50,0)
     for o in G.children: o.hide_render=True
-    if KIND.startswith('wall'):
+    if KIND.startswith('bg'):
+        for o in L1+L2: o.hide_render=True
+        g2.rotation_euler=(pi/2,0,0); g2.scale=(2.45,2.45,1.9); g2.location=(0,1.5,-.15)
+    elif KIND.startswith('wall'):
         for o in L1+L2: o.hide_render=True
         g2.rotation_euler=(pi/2,-pi/2,0); g2.scale=(2.62,2.62,1.9); g2.location=(-.2,1.5,0); c9.use_path=False
     else:
         sp_=1.42; [setattr(o,'location',(o.location.x*sp_+5.6,o.location.y,o.location.z*sp_+.9)) or setattr(o,'scale',[q*sp_ for q in o.scale]) for o in L1+L2]; g2.location=(0,1.5,-1.2); g2.scale=(2.6,2.6,1.7)
     if DK:
-        kl.energy=4200; kl.color=(1,.93,.86); d2=bpy.data.lights.new('K2','AREA'); d2.size=3; d2.energy=15000; d2.color=hexc('#ff4a10')[:3]; o2=bpy.data.objects.new('K2',d2); col.link(o2); o2.location=(17,-7,-10 if KIND=='headk' else -19); o2.rotation_euler=(Vector((0,2,0))-o2.location).to_track_quat('-Z','Y').to_euler(); o2.visible_glossy=False; wi=wm.node_tree.nodes['Principled BSDF'].inputs; wi['Roughness'].default_value=.38; wi['Coat Weight'].default_value=.5; S.world.node_tree.nodes['Background'].inputs[1].default_value=.16
+        for q_ in(top,sw,lf,rt): q_.hide_render=True
+        V_=KIND=='wallk'; kl.energy=0
+        def gl(l,e,cc,sz):
+            d=bpy.data.lights.new('GL','AREA'); d.size=sz; d.energy=e; d.color=hexc(cc)[:3]; o=bpy.data.objects.new('GL',d); col.link(o); o.location=l; o.rotation_euler=(Vector((0,1.6,0))-o.location).to_track_quat('-Z','Y').to_euler(); o.visible_glossy=True
+        gl((-12,-3.2,17) if V_ else (-19,-3.4,12),9000,'#ffe9d6',2.2); gl((13,-2.6,-17) if V_ else (20,-2.8,-10),16000,'#ff4208',2.2)
+        wi=wm.node_tree.nodes['Principled BSDF'].inputs; wi['Roughness'].default_value=.46; S.world.node_tree.nodes['Background'].inputs[1].default_value=.10
         for o in L2: E_(o.data.materials[0]).default_value=.9; o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=hexc('#ff5a1a'); o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=hexc('#ff5a1a')
 S.render.threads_mode='AUTO' if os.environ.get('CI') else 'FIXED'; S.render.threads=3; S.render.filepath=OUTP; bpy.ops.render.render(write_still=True)
