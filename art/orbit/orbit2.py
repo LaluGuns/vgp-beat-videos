@@ -67,7 +67,7 @@ def build_title(size):
             x=(-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(w0['g']))))
 build_title(.94 if W>=H else .72)
 if W<H:
-    k=0; NEW=[]; sz_=min(1.75,7.5/max(x['w'] for x in J['title']))
+    k=0; NEW=[]; sz_=min(1.6,6.1/max(x['w'] for x in J['title']))
     for wi,W_ in enumerate(J['title']):
         for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=1.75+sz_*(.5 if wi else 1.78); NEW.append((o,g['x']*sz_,i)); k+=1
     TT_=NEW

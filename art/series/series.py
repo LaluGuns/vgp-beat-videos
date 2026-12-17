@@ -165,7 +165,7 @@ for k_,W_ in enumerate(J['title']):
 tl=bpy.data.lights.new('TL','AREA'); tl.shape='RECTANGLE'; tl.size=8; tl.size_y=1.2; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(R_(44),0,0); tlo.visible_camera=False
 # vertical: the title is stacked above the head
 if W<H:
-    w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; top_=C['z']+C['h']/2; n0=len(J['title'][0]['g']); one=SLUG=='harmattan'; sz_=7.5/(w0_+w1_+.13) if one else min(1.75,7.5/max(w0_,w1_)); ZT=0; k=0; NEW=[]
+    w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; top_=C['z']+C['h']/2; n0=len(J['title'][0]['g']); one=SLUG=='harmattan'; sz_=6.1/(w0_+w1_+.13) if one else min(1.6,6.1/max(w0_,w1_)); ZT=0; k=0; NEW=[]
     for wi,W_ in enumerate(J['title']):
         for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=top_+.75+sz_*(.5 if one or wi else 1.78); NEW.append((o,(g['x']+((-(w0_+w1_+.13)/2+(w0_/2 if wi==0 else w0_+.13+w1_/2)) if one else 0))*sz_,i)); k+=1
     TT_=NEW
