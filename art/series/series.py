@@ -14,7 +14,7 @@ S=bpy.context.scene; Z['S']=S; col=S.collection.objects
 def cfg(**k): return k
 DARK=lambda a,b,c,d:[(0,'#020106'),(.44,a),(.54,b),(.60,c),(.635,d),(.665,b),(.74,a),(1,'#020106')]
 C={
-'red-laser':cfg(head='red_laser',h=3.6,z=.78,gap=.85,grid='desk',bead='cube',jk='#0b0a0c',cols=['#ff2a12','#ffffff','#ff7a6a'],idle='#3a0d10',bg=DARK('#0a0203','#3d060a','#b3121a','#ffb8a8'),lt=['#ffe2dc','#ff2a12','#ff0a2a','#ff5a3a','#ff9a8a'],title='#ffffff'),
+'red-laser':cfg(head='red_laser',h=3.2,z=.66,gap=.85,grid='desk',bead='cube',jk='#0b0a0c',cols=['#ff2a12','#ffffff','#ff7a6a'],idle='#3a0d10',bg=DARK('#0a0203','#3d060a','#b3121a','#ffb8a8'),lt=['#ffe2dc','#ff2a12','#ff0a2a','#ff5a3a','#ff9a8a'],title='#ffffff'),
 'tablecloth':cfg(head='cloth',h=2.55,z=.02,gap=1.3,grid='orbit',bead='coin',jk='#b5121b',cols=['#e3170d','#ffffff','#1c1c20'],idle='#b9d6e8',bg=['#cfeaf8','#7dbce0','#4a94c4'],lt=['#fff3df','#ffffff','#bfe2ff','#ffffff','#ffd9c4'],title='#d3141c',fg=1),
 'steel-toe':cfg(head='steel_toe',h=2.9,z=.1,grid='halo',bead='ball',jk='#0a0a0c',cols=['#0b0b0e','#ffffff','#ffd0a8'],idle='#c93a08',bg=['#ff7a3a','#ff4a0c','#c22a00'],lt=['#fff1e0','#ffb070','#ffffff','#ff8a3a','#ffffff'],title='#0c0b0e',fg=1,ink=1),
 'late-checkout':cfg(head='late_checkout',h=3.2,z=.72,roll=-31,gap=.95,grid='halo',bead='coin',jk='#3a0512',cols=['#f0b950','#ffd9c8','#b3364c'],idle='#4a0d1c',bg=['#8a1230','#4a0718','#1c0208'],lt=['#ffe2c4','#ffb060','#ff3b5c','#fff0dc','#ff8a6a'],title='#ffd98a',metal=1),
@@ -152,7 +152,7 @@ il=None
 if C.get('inner'): il=bpy.data.lights.new('IN','AREA'); il.size=1.1; il.color=hexc(C['inner'])[:3]; ilo=bpy.data.objects.new('IN',il); col.link(ilo); ilo.parent=HEAD; ilo.location=(0,-.25,.1); ilo.rotation_euler=(pi/2,0,0); ilo.visible_camera=False
 cd=bpy.data.cameras.new('C'); cam=bpy.data.objects.new('C',cd); col.link(cam); S.camera=cam; cd.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL'; cd.clip_end=300
 # ---- title, standing behind the figure
-TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.62 if OVER else 0
+TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.46 if OVER else 0
 if OVER: size=.98 if W>=H else .70; w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; tw_=(w0_+w1_+.13)*size
 for k_,W_ in enumerate(J['title']):
     for i_,g in enumerate(W_['g']):
@@ -226,12 +226,12 @@ def frame(fr):
     for q_,o in enumerate(shock):
         dt=st_ if q_==0 else since; x_=dt/(.75 if q_==0 else 1.1); vis=0<=x_<1 and hk>0; o.hide_render=not vis
         if vis: rr_=1.3+(3.2 if q_==0 else 7)*ease(x_); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x_)**2.5
-    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.35 if OVER and sn=='Hook' and since<4*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
-    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)*(1+.35*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
+    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.42 if OVER and sn=='Hook' and since<4*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
+    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up*2.1)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)*(1+.95*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
     elif sh_=='low': p=Vector((-2.9+1.4*u,-6.9+.5*u,-2.65+.35*u))*(1.2 if tall else 1)*tf; look=Vector((.15,0,-.05+up*1.5)); ln=32; fs=.5; foc=p.length-1.0
     elif sh_=='top': D=12.8-1.2*u; p=Vector((.4,-6.0+1.2*u,D*(1.5 if tall else 1))); look=Vector((0,-.1,-.2)); ln=46; fs=1.2; foc=p.length-.6
-    elif sh_=='high': p=Vector((2.2-1.2*u,-8.4,5.4-.6*u))*(1.35 if tall else 1); look=Vector((0,-.6,-.9+up)); ln=42; fs=.8; foc=p.length-1.2
-    elif sh_=='desk': p=Vector((-2.6+5.2*u,-7.2,-.75))*(1.3 if tall else 1)*tf; look=Vector((-.35+.7*u,-.6,-1.1+up*1.4)); ln=38; fs=.5; foc=(p-Vector((0,-2.9,-1.9))).length
+    elif sh_=='high': p=Vector((2.2-1.2*u,-8.4,5.4-.6*u))*(1.35 if tall else 1)*(1+1.3*(tf-1)); look=Vector((0,-.4,-.7+up*2.2)); ln=42; fs=.8; foc=p.length-1.2
+    elif sh_=='desk': p=Vector((-2.6+5.2*u,-7.2,-.75))*(1.3 if tall else 1)*tf; look=Vector((-.35+.7*u,-.6,-1.1+up*2.0)); ln=38; fs=.5; foc=(p-Vector((0,-2.9,-1.9))).length
     elif sh_=='front': p=Vector((.5-u,-8.6+1.1*u,.5))*(1.5 if tall else 1)*tf; look=Vector((0,0,.05+up*.6)); ln=50; fs=.8; foc=p.length-.8
     elif sh_=='side': az=R_(48-16*u); D=8.2; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.0+up))*(1.35 if tall else 1)*tf; look=Vector((-.2,0,-.65+up)); ln=42; fs=.55; foc=p.length-.9
     else: p=Vector((2.9-1.2*u,-5.3-.2*u,.95+up-.35*u))*(1.35 if tall else 1)*tf; look=Vector((.1,0,C['z']-.05)); ln=40; fs=.42; foc=p.length-1.15
