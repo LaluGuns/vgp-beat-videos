@@ -749,3 +749,40 @@ def o_ice2(P): o_ice(P)
 def o_island(P): o=lathe([(0,.1),(1.6,.05),(1.5,-.15),(1.1,-.6),(.5,-1.2),(.15,-1.9),(0,-2.0)],bump(P.b,6,.8,.2),n=14,ang=5); cyl(1.62,.14,(0,0,.08),P.a,bev=.05,v=40); box(.7,.6,.6,(-.3,.1,.45),mat('#fbf6ea',rough=.5),.02); ext([[(-.5,0),(.5,0),(0,.5)]],.75,P.c,.02,(-.3,.1,.75)); lathe([(0,1.2),(.38,.45),(0,.45)],P.a,(.75,.1,0),ang=60); cyl(.06,.4,(.75,.1,.3),P.b); [sph(.3,(x,-.6,z),mat('#ffffff',rough=.9),(1.8,.8,.6)) for x,z in((-1.5,-.7),(1.4,-1.2),(1.7,.9))]
 def o_fingers(P): pass
 def o_beltcar(P): pass
+def o_guitar(P): # flying V
+    k=cnt(); ext([[(-.28,.55),(.28,.55),(.42,.2),(1.45,-1.95),(1.05,-2.25),(.72,-2.05),(0,-.55),(-.72,-2.05),(-1.05,-2.25),(-1.45,-1.95),(-.42,.2)]],.36,P.a,.07); ext([[(-.12,-.35),(.12,-.35),(.1,2.55),(-.1,2.55)]],.16,P.b,.02,(0,-.18,0)); ext([[(-.1,2.5),(.1,2.5),(.34,3.25),(0,3.0),(-.34,3.25)]],.2,P.a,.03,(0,-.15,0)); st=mat('#ffffff',metal=1,rough=.12); [tube([(-.075+i*.03,-.28,-.3),((-.075+i*.03)*.9,-.27,2.75)],.0055,st) for i in range(6)]; [box(.3,.1,.09,(0,-.22,z),st,.03) for z in(-.1,.16)]; grp(since(k),(0,0,0),(0,.35,.3))
+# ---------- 2026-12-17: five new beats ----------
+def o_lemonade(P):
+    g=mat('#ffffff',trans=1,rough=.0,ior=1.12); lathe([(0,-1.5),(.72,-1.5),(.78,-1.45),(1.02,1.35),(1.05,1.4),(1.0,1.41),(.96,1.36),(.73,-1.3),(0,-1.3)],g,ang=50)
+    lathe([(0,-1.28),(.71,-1.28),(.915,.86),(0,.86)],mat(P.ca,trans=.35,rough=.12,ior=1.2,sss=.15,coat=.4),ang=50); random.seed(3)
+    for i in range(5): a=i*1.26; box(.46,.46,.46,(.42*math.cos(a),.42*math.sin(a),.82+.07*(i%3)),mat('#ffffff',trans=1,rough=.04,ior=1.2),.06,(.5*i,.7*i,.3*i))
+    d=Vector((.36,.05,1)).normalized(); q=d.to_track_quat('Z','Y').to_euler()
+    for i in range(22): cyl(.1,.172,Vector((-.18,-.1,-.9))+d*(.17*i),P.b if i%2 else P.c,q,0)
+    L=(1.02,-.25,1.28); R=(0,0,-.35); ext([circ(.62)],.13,P.a,.03,L,R); ext([circ(.55)],.145,P.c,.02,L,R); [ext([[(.07*math.cos(a+.39),.07*math.sin(a+.39))]+[(.49*math.cos(a+.08+.62*t/6),.49*math.sin(a+.08+.62*t/6)) for t in range(7)]],.16,P.a,.02,L,R) for a in [i*pi/4 for i in range(8)]]
+    sph(.6,(-1.5,.2,-.92),bump(P.a,60,.25),(1.18,.95,.95),(0,.2,.4)); sph(.12,(-2.2,.06,-.78),P.a,(1.2,1,1)); leaflet(.8,.22,P.b if False else mat('#2f8f3a',rough=.4,coat=.4),.7,(-1.35,.1,-.4),12)
+def o_henna(P):
+    """mandala of petals, facing -Y"""
+    def petal(r0,ln,w,y,m,n,off=0,d=.09):
+        for i in range(n):
+            a=2*pi*(i+off)/n; poly=[(w*math.sin(pi*t)**.9*(1 if k else -1)*(1-.25*t),r0+ln*t) for k in(1,0) for t in ([j/18 for j in range(19)] if k else [1-j/18 for j in range(1,18)])]; poly=[(x*math.cos(a)-z*math.sin(a),x*math.sin(a)+z*math.cos(a)) for x,z in poly]; ext([poly],d,m,.03,(0,y,0))
+    def dots(R,n,r,y,m,off=0): [sph(r,(R*math.sin(2*pi*(i+off)/n),y,R*math.cos(2*pi*(i+off)/n)),m) for i in range(n)]
+    cyl(2.02,.12,(0,.22,0),P.b,(pi/2,0,0),.04); tor(2.02,.05,(0,.16,0),P.a,(pi/2,0,0)); petal(1.18,.80,.21,.10,P.a,16); petal(1.22,.55,.11,.02,P.c,16,0,.1); dots(1.93,32,.055,.08,P.c,.5)
+    tor(1.17,.035,(0,.04,0),P.a,(pi/2,0,0)); petal(.50,.66,.19,-.02,P.c,12); petal(.54,.46,.10,-.10,P.b,12,0,.1); dots(1.08,24,.05,-.02,P.a,.5); petal(.14,.42,.12,-.12,P.a,8); tor(.5,.03,(0,-.06,0),P.a,(pi/2,0,0)); sph(.17,(0,-.2,0),P.b,(1,.6,1)); dots(.30,8,.035,-.2,P.c,.5)
+def o_static(P):
+    box(2.7,1.5,2.1,(0,.2,0),P.a,.24); box(2.5,.1,1.9,(0,-.52,0),P.b,.2); m=mat('#ffffff',rough=.15,coat=1).copy(); nt=m.node_tree; b=nt.nodes['Principled BSDF']; tc=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(62,1,46); sn=nt.nodes.new('ShaderNodeVectorMath'); sn.operation='FLOOR'; wn=nt.nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='3D'; r=nt.nodes.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.34; e[0].color=hexc('#07070a'); e[1].position=.72; e[1].color=hexc('#ffffff'); x=e.new(.55); x.color=hexc(mix_('#8f97b5'))
+    nt.links.new(tc.outputs['Object'],mp.inputs[0]); nt.links.new(mp.outputs[0],sn.inputs[0]); nt.links.new(sn.outputs[0],wn.inputs['Vector']); nt.links.new(wn.outputs['Value'],r.inputs[0]); nt.links.new(r.outputs[0],b.inputs['Base Color']); nt.links.new(r.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=.9
+    o=box(1.75,.16,1.42,(-.24,-.58,.04),m,.14); tor(1,.001,(0,3,0),P.b)
+    for z in(.55,.12): cyl(.17,.14,(.95,-.6,z),P.c,(pi/2,0,0),.03); box(.05,.06,.26,(.95,-.69,z),P.b,.01,(0,.6*z,0))
+    [box(.36,.05,.035,(.95,-.58,-.28-.1*i),P.c,.01) for i in range(4)]; sph(.16,(0,.3,1.12),P.b,(1.6,1,.7)); [tube([(0,.3,1.12),(sx*1.0,.3,2.5+.1*sx)],.028,mat('#d9dae0',metal=1,rough=.12)) for sx in(-1,1)]; [sph(.07,(sx*1.0,.3,2.5+.1*sx),P.c) for sx in(-1,1)]; [box(.22,.22,.34,(sx*.95,.1,-1.2),P.b,.05) for sx in(-1,1)]
+def mix_(h): return h
+def o_deadair(P):
+    """studio sign that went dark, hanging by one cable"""
+    e=bpy.data.objects.new('E',None); col().link(e); k=len(col())
+    box(3.5,.62,1.35,(0,0,0),P.a,.12); box(3.28,.1,1.13,(0,-.31,0),P.b,.08); box(3.16,.06,1.01,(0,-.37,0),mat('#1b1214',rough=.08,coat=1),.06); text('ON AIR',mat('#5d5357',rough=.22,coat=.6),.86,.07,.015,(0,-.42,-.01),sp=1.06); [cyl(.07,.1,(sx*1.5,-.37,sz*.45),P.c,(pi/2,0,0)) for sx in(-1,1) for sz in(-1,1)]; [cyl(.09,.2,(sx*1.35,0,.75),P.c) for sx in(-1,1)]
+    for o in list(col())[k:]:
+        if o.parent is None: o.parent=e
+    e.rotation_euler=(0,math.radians(19),0); t=math.radians(19); A=Vector((-1.35*math.cos(t)+.85*math.sin(t),0,1.35*math.sin(t)+.85*math.cos(t))); tube([A,A+Vector((.02,0,2.2))],.035,P.c)
+    B=Vector((1.35*math.cos(t)+.85*math.sin(t),0,-1.35*math.sin(t)+.85*math.cos(t))); tube(crv([B,B+Vector((.12,-.1,.5)),B+Vector((.62,-.2,.55)),B+Vector((.75,-.25,-.05)),B+Vector((.55,-.25,-.5))],10),.035,P.c); [tube([B+Vector((.55,-.25,-.5)),B+Vector((.55+dx,-.25+dy,-.72))],.012,mat('#e08a3a',metal=1,rough=.2)) for dx,dy in((-.07,0),(0,.04),(.07,-.02),(.03,-.06))]
+def o_halodebt(P):
+    tor(1.35,.15,(0,0,.75),P.a,(.34,.16,0)); s=Vector((.42,-1.22,.42)); tube(crv([s+Vector((0,0,.17)),s+Vector((.10,-.2,-.12)),s+Vector((.02,-.16,-.55)),s+Vector((.04,-.1,-.82))],10),.018,P.c)
+    L=(.46,-1.32,-1.18); rot=(0,-.12,.22); ext([[(-.52,-.8),(.52,-.8),(.52,.42),(.24,.74),(-.24,.74),(-.52,.42)],circ(.09,0,.5,24)],.06,P.c,.015,L,rot); tor(.12,.028,(.50,-1.36,-.69),P.a,(pi/2,0,.22)); text('PAID',P.b,.36,.05,.008,(.455,-1.40,-1.02),(0,-.12,.22)); box(.86,.05,.06,(.45,-1.40,-1.04),P.b,.01,(0,.16,.22)); [box(w,.03,.045,(.44+dx,-1.385,-1.42-.13*i),P.b,.005,(0,-.12,.22)) for i,(w,dx) in enumerate(((.7,0),(.46,-.12)))]

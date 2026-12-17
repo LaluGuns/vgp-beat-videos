@@ -1,0 +1,157 @@
+[
+ {
+  "id": "new-lemonade-stand",
+  "title": "Lemonade Stand",
+  "bpm": 87,
+  "key": "D# major",
+  "genre": "Boom bap",
+  "obj": "lemonade",
+  "arg": "",
+  "pal": [
+   "#7cc8f0",
+   "#ffdc2e",
+   "#e3210c",
+   "#fffaf0",
+   "#14306e"
+  ],
+  "fin": [
+   "gloss",
+   "gloss",
+   "gloss"
+  ],
+  "stage": "sweep",
+  "lay": "corner",
+  "az": 12,
+  "el": 8,
+  "fill": 0.6,
+  "seed": 1,
+  "shift": [
+   0.06,
+   -0.1
+  ]
+ },
+ {
+  "id": "new-henna-night",
+  "title": "Henna Night",
+  "bpm": 116,
+  "key": "F# minor",
+  "genre": "Oriental reggaeton",
+  "obj": "henna",
+  "arg": "",
+  "pal": [
+   "#0c4f4a",
+   "#e8b03a",
+   "#7a1420",
+   "#f6e7cf",
+   "#f6e7cf"
+  ],
+  "fin": [
+   "metal",
+   "satin",
+   "gloss"
+  ],
+  "stage": "wall",
+  "lay": "mag",
+  "az": 16,
+  "el": 6,
+  "fill": 0.66,
+  "seed": 1,
+  "shift": [
+   0,
+   -0.06
+  ]
+ },
+ {
+  "id": "new-gratiot-static",
+  "title": "Gratiot Static",
+  "bpm": 102,
+  "key": "G minor",
+  "genre": "Detroit trap",
+  "obj": "static",
+  "arg": "",
+  "pal": [
+   "#e8a21c",
+   "#c4381a",
+   "#1c1a1f",
+   "#f6efe0",
+   "#17151a"
+  ],
+  "fin": [
+   "gloss",
+   "satin",
+   "gloss"
+  ],
+  "stage": "sweep",
+  "lay": "gal",
+  "az": 22,
+  "el": 9,
+  "fill": 0.62,
+  "seed": 1,
+  "shift": [
+   0,
+   -0.04
+  ]
+ },
+ {
+  "id": "new-dead-air",
+  "title": "Dead Air",
+  "bpm": 145,
+  "key": "D minor",
+  "genre": "Jersey club",
+  "obj": "deadair",
+  "arg": "",
+  "pal": [
+   "#c9150c",
+   "#17151a",
+   "#e9e4da",
+   "#c9c4bb",
+   "#fff4e6"
+  ],
+  "fin": [
+   "satin",
+   "gloss",
+   "metal"
+  ],
+  "stage": "wall",
+  "lay": "swiss",
+  "az": -14,
+  "el": 4,
+  "fill": 0.62,
+  "seed": 1,
+  "shift": [
+   0,
+   -0.06
+  ]
+ },
+ {
+  "id": "new-halo-debt",
+  "title": "Halo Debt",
+  "bpm": 96,
+  "key": "A# minor",
+  "genre": "Melodic trap",
+  "obj": "halodebt",
+  "arg": "",
+  "pal": [
+   "#2a2fd0",
+   "#f2b632",
+   "#d3210c",
+   "#fbf5e8",
+   "#fbf5e8"
+  ],
+  "fin": [
+   "metal",
+   "gloss",
+   "satin"
+  ],
+  "stage": "sweep",
+  "lay": "low",
+  "az": 14,
+  "el": 8,
+  "fill": 0.56,
+  "seed": 1,
+  "shift": [
+   0,
+   0.1
+  ]
+ }
+]
