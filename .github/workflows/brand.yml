@@ -1,0 +1,17 @@
+name: brand
+on:
+  workflow_dispatch:
+    inputs: { jobs: { required: true, description: "kind:WxH, space separated" }, samples: { default: "64" } }
+permissions: { contents: read }
+env: { BV: "4.5.16" }
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+      - run: mkdir out; for j in ${{ inputs.jobs }}; do ~/blender/blender -b -P art/logo/still.py -- art/logo/mark.json "$PWD/out/${j%:*}-${j#*:}.png" ${j#*:} ${{ inputs.samples }} ${j%:*} 2>&1 | grep -iE "error|traceback|line [0-9]|saved" | tail; done; ls out
+      - uses: actions/upload-artifact@v4
+        with: { name: brand, path: out, retention-days: 3, compression-level: 0 }
