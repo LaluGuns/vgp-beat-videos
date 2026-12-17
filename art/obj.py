@@ -754,7 +754,7 @@ def o_guitar(P): # flying V
 # ---------- 2026-12-17: five new beats ----------
 def o_lemonade(P):
     g=mat('#ffffff',trans=1,rough=.0,ior=1.12); lathe([(0,-1.5),(.72,-1.5),(.78,-1.45),(1.02,1.35),(1.05,1.4),(1.0,1.41),(.96,1.36),(.73,-1.3),(0,-1.3)],g,ang=50)
-    lathe([(0,-1.28),(.71,-1.28),(.915,.86),(0,.86)],mat(P.ca,trans=.35,rough=.12,ior=1.2,sss=.15,coat=.4),ang=50); random.seed(3)
+    lathe([(0,-1.28),(.71,-1.28),(.915,.86),(0,.86)],mat('#ffe04a',rough=.12,sss=.35,coat=.3,emit=.12),ang=50); random.seed(3)
     for i in range(5): a=i*1.26; box(.46,.46,.46,(.42*math.cos(a),.42*math.sin(a),.82+.07*(i%3)),mat('#ffffff',trans=1,rough=.04,ior=1.2),.06,(.5*i,.7*i,.3*i))
     d=Vector((.36,.05,1)).normalized(); q=d.to_track_quat('Z','Y').to_euler()
     for i in range(22): cyl(.1,.172,Vector((-.18,-.1,-.9))+d*(.17*i),P.b if i%2 else P.c,q,0)
@@ -781,8 +781,8 @@ def o_deadair(P):
     box(3.5,.62,1.35,(0,0,0),P.a,.12); box(3.28,.1,1.13,(0,-.31,0),P.b,.08); box(3.16,.06,1.01,(0,-.37,0),mat('#1b1214',rough=.08,coat=1),.06); text('ON AIR',mat('#5d5357',rough=.22,coat=.6),.86,.07,.015,(0,-.42,-.01),sp=1.06); [cyl(.07,.1,(sx*1.5,-.37,sz*.45),P.c,(pi/2,0,0)) for sx in(-1,1) for sz in(-1,1)]; [cyl(.09,.2,(sx*1.35,0,.75),P.c) for sx in(-1,1)]
     for o in list(col())[k:]:
         if o.parent is None: o.parent=e
-    e.rotation_euler=(0,math.radians(19),0); t=math.radians(19); A=Vector((-1.35*math.cos(t)+.85*math.sin(t),0,1.35*math.sin(t)+.85*math.cos(t))); tube([A,A+Vector((.02,0,2.2))],.035,P.c)
+    e.rotation_euler=(0,math.radians(19),0); t=math.radians(19); A=Vector((-1.35*math.cos(t)+.85*math.sin(t),0,1.35*math.sin(t)+.85*math.cos(t))); o=tube([A,A+Vector((.02,0,16))],.035,P.c); o.name='long'
     B=Vector((1.35*math.cos(t)+.85*math.sin(t),0,-1.35*math.sin(t)+.85*math.cos(t))); tube(crv([B,B+Vector((.12,-.1,.5)),B+Vector((.62,-.2,.55)),B+Vector((.75,-.25,-.05)),B+Vector((.55,-.25,-.5))],10),.035,P.c); [tube([B+Vector((.55,-.25,-.5)),B+Vector((.55+dx,-.25+dy,-.72))],.012,mat('#e08a3a',metal=1,rough=.2)) for dx,dy in((-.07,0),(0,.04),(.07,-.02),(.03,-.06))]
 def o_halodebt(P):
     tor(1.35,.15,(0,0,.75),P.a,(.34,.16,0)); s=Vector((.42,-1.22,.42)); tube(crv([s+Vector((0,0,.17)),s+Vector((.10,-.2,-.12)),s+Vector((.02,-.16,-.55)),s+Vector((.04,-.1,-.82))],10),.018,P.c)
-    L=(.46,-1.32,-1.18); rot=(0,-.12,.22); ext([[(-.52,-.8),(.52,-.8),(.52,.42),(.24,.74),(-.24,.74),(-.52,.42)],circ(.09,0,.5,24)],.06,P.c,.015,L,rot); tor(.12,.028,(.50,-1.36,-.69),P.a,(pi/2,0,.22)); text('PAID',P.b,.36,.05,.008,(.455,-1.40,-1.02),(0,-.12,.22)); box(.86,.05,.06,(.45,-1.40,-1.04),P.b,.01,(0,.16,.22)); [box(w,.03,.045,(.44+dx,-1.385,-1.42-.13*i),P.b,.005,(0,-.12,.22)) for i,(w,dx) in enumerate(((.7,0),(.46,-.12)))]
+    L=(.46,-1.32,-1.18); rot=(0,-.12,.22); ext([[(-.52,-.8),(.52,-.8),(.52,.42),(.24,.74),(-.24,.74),(-.52,.42)],circ(.09,0,.5,24)],.06,P.c,.015,L,rot); tor(.12,.028,(.50,-1.36,-.69),P.a,(pi/2,0,.22)); text('IOU',P.b,.52,.05,.01,(.475,-1.42,-1.05),(0,-.12,.22)); [box(w,.03,.045,(.44+dx,-1.40,-1.50-.13*i),P.b,.005,(0,-.12,.22)) for i,(w,dx) in enumerate(((.7,0),(.46,-.12)))]

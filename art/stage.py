@@ -56,7 +56,7 @@ def run(j):
         for o in list(col()):
             if o.parent is None and o is not e: o.parent=e
         e.rotation_euler=(0,math.radians(roll),0); bpy.context.view_layer.update()
-    pts=bounds(sub)
+    pts=bounds([o for o in sub if not o.name.startswith('long')])
     if st=='pattern': # iso grid of the thing, the middle one in the accent colours
         c0=sum(pts,Vector())/len(pts); lo=Vector([min(p[i] for p in pts) for i in range(3)]); hi=Vector([max(p[i] for p in pts) for i in range(3)]); w=max(hi.x-lo.x,(hi.y-lo.y)*.9)*1.12; base=bpy.data.collections.new('G'); roots=[o for o in col()]
         for o in roots: S.collection.objects.unlink(o); base.objects.link(o)
