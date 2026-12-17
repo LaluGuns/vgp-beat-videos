@@ -753,9 +753,11 @@ def o_guitar(P): # flying V
     k=cnt(); ext([[(-.28,.55),(.28,.55),(.42,.2),(1.45,-1.95),(1.05,-2.25),(.72,-2.05),(0,-.55),(-.72,-2.05),(-1.05,-2.25),(-1.45,-1.95),(-.42,.2)]],.36,P.a,.07); ext([[(-.12,-.35),(.12,-.35),(.1,2.55),(-.1,2.55)]],.16,P.b,.02,(0,-.18,0)); ext([[(-.1,2.5),(.1,2.5),(.34,3.25),(0,3.0),(-.34,3.25)]],.2,P.a,.03,(0,-.15,0)); st=mat('#ffffff',metal=1,rough=.12); [tube([(-.075+i*.03,-.28,-.3),((-.075+i*.03)*.9,-.27,2.75)],.0055,st) for i in range(6)]; [box(.3,.1,.09,(0,-.22,z),st,.03) for z in(-.1,.16)]; grp(since(k),(0,0,0),(0,.35,.3))
 # ---------- 2026-12-17: five new beats ----------
 def o_lemonade(P):
-    g=mat('#ffffff',trans=1,rough=.0,ior=1.12); lathe([(0,-1.5),(.72,-1.5),(.78,-1.45),(1.02,1.35),(1.05,1.4),(1.0,1.41),(.96,1.36),(.73,-1.3),(0,-1.3)],g,ang=50)
-    lathe([(0,-1.28),(.71,-1.28),(.915,.86),(0,.86)],mat('#ffe04a',rough=.12,sss=.35,coat=.3,emit=.12),ang=50); random.seed(3)
+    k0=cnt(); g=mat('#ffffff',trans=1,rough=.0,ior=1.12); lathe([(0,-1.5),(.72,-1.5),(.78,-1.45),(1.02,1.35),(1.05,1.4),(1.0,1.41),(.96,1.36),(.73,-1.3),(0,-1.3)],g,ang=50)
+    lathe([(0,-1.28),(.71,-1.28),(.915,.86),(0,.86)],mat('#ffd92e',rough=.15,coat=.3,emit=.22),ang=50); random.seed(3)
     for i in range(5): a=i*1.26; box(.46,.46,.46,(.42*math.cos(a),.42*math.sin(a),.82+.07*(i%3)),mat('#ffffff',trans=1,rough=.04,ior=1.2),.06,(.5*i,.7*i,.3*i))
+    for o in list(col())[k0:]:
+        if o.data.materials and o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value>.9: o.visible_shadow=False
     d=Vector((.36,.05,1)).normalized(); q=d.to_track_quat('Z','Y').to_euler()
     for i in range(22): cyl(.1,.172,Vector((-.18,-.1,-.9))+d*(.17*i),P.b if i%2 else P.c,q,0)
     L=(1.02,-.25,1.28); R=(0,0,-.35); ext([circ(.62)],.13,P.a,.03,L,R); ext([circ(.55)],.145,P.c,.02,L,R); [ext([[(.07*math.cos(a+.39),.07*math.sin(a+.39))]+[(.49*math.cos(a+.08+.62*t/6),.49*math.sin(a+.08+.62*t/6)) for t in range(7)]],.16,P.a,.02,L,R) for a in [i*pi/4 for i in range(8)]]
