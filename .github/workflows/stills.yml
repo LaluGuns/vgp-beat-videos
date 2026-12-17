@@ -1,0 +1,34 @@
+name: stills
+on:
+  workflow_dispatch:
+    inputs:
+      slugs: { required: true, description: "space separated" }
+      times: { required: true, description: "bars, space separated; h = first hook" }
+      res: { default: "960x540" }
+      samples: { default: "20" }
+permissions: { contents: read }
+env: { BV: "4.5.16" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - id: l
+        run: echo "list=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split()))' "${{ inputs.slugs }}")" >> "$GITHUB_OUTPUT"
+  still:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { slug: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+      - run: |
+          mkdir out; D=art/series/data/${{ matrix.slug }}.json
+          for b in ${{ inputs.times }}; do
+            t=$(python3 -c 'import json,sys; J=json.load(open(sys.argv[1])); b=sys.argv[2]; h=next(s[0] for s in J["sec"] if s[2]=="Hook"); print(h+float(b[1:] or 0)*J["bar"] if b[0]=="h" else (J["sec"][-1][0]+J["bar"] if b=="e" else float(b)*J["bar"]))' $D $b)
+            s=$(date +%s); ~/blender/blender -b -P art/series/series.py -- $D "$PWD/out/${{ matrix.slug }}_$b-" ${{ inputs.res }} ${{ inputs.samples }} $t 0 0 2>&1 | grep -iE "error|traceback|line [0-9]|^FR" | tail -20; echo "$b $(( $(date +%s)-s ))s"
+          done; ls out
+      - uses: actions/upload-artifact@v4
+        with: { name: "s-${{ matrix.slug }}", path: out, retention-days: 3, compression-level: 0 }
