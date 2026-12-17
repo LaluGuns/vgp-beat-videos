@@ -14,18 +14,18 @@ S=bpy.context.scene; Z['S']=S; col=S.collection.objects
 def cfg(**k): return k
 DARK=lambda a,b,c,d:[(0,'#020106'),(.44,a),(.54,b),(.60,c),(.635,d),(.665,b),(.74,a),(1,'#020106')]
 C={
-'red-laser':cfg(head='red_laser',h=3.5,z=.55,grid='desk',bead='cube',jk='#0b0a0c',cols=['#ff2a12','#ffffff','#ff7a6a'],idle='#3a0d10',bg=DARK('#0a0203','#3d060a','#b3121a','#ffb8a8'),lt=['#ffe2dc','#ff2a12','#ff0a2a','#ff5a3a','#ff9a8a'],title='#ffffff'),
-'tablecloth':cfg(head='cloth',h=2.15,z=.0,grid='orbit',bead='coin',jk='#b5121b',cols=['#e3170d','#ffffff','#1c1c20'],idle='#b9d6e8',bg=['#cfeaf8','#7dbce0','#4a94c4'],lt=['#fff3df','#ffffff','#bfe2ff','#ffffff','#ffd9c4'],title='#d3141c',fg=1),
+'red-laser':cfg(head='red_laser',h=3.6,z=.78,gap=.85,grid='desk',bead='cube',jk='#0b0a0c',cols=['#ff2a12','#ffffff','#ff7a6a'],idle='#3a0d10',bg=DARK('#0a0203','#3d060a','#b3121a','#ffb8a8'),lt=['#ffe2dc','#ff2a12','#ff0a2a','#ff5a3a','#ff9a8a'],title='#ffffff'),
+'tablecloth':cfg(head='cloth',h=2.55,z=.02,gap=1.3,grid='orbit',bead='coin',jk='#b5121b',cols=['#e3170d','#ffffff','#1c1c20'],idle='#b9d6e8',bg=['#cfeaf8','#7dbce0','#4a94c4'],lt=['#fff3df','#ffffff','#bfe2ff','#ffffff','#ffd9c4'],title='#d3141c',fg=1),
 'steel-toe':cfg(head='steel_toe',h=2.9,z=.1,grid='halo',bead='ball',jk='#0a0a0c',cols=['#0b0b0e','#ffffff','#ffd0a8'],idle='#c93a08',bg=['#ff7a3a','#ff4a0c','#c22a00'],lt=['#fff1e0','#ffb070','#ffffff','#ff8a3a','#ffffff'],title='#0c0b0e',fg=1,ink=1),
-'late-checkout':cfg(head='late_checkout',h=3.2,z=.45,grid='halo',bead='coin',jk='#3a0512',cols=['#f0b950','#ffd9c8','#b3364c'],idle='#4a0d1c',bg=['#8a1230','#4a0718','#1c0208'],lt=['#ffe2c4','#ffb060','#ff3b5c','#fff0dc','#ff8a6a'],title='#ffd98a',metal=1),
-'second-helping':cfg(head='second_helping',h=2.5,z=.05,grid='orbit',bead='ball',jk='#f4efe4',cols=['#d3210c','#fff4dc','#2f8f3a'],idle='#e0a80a',bg=['#ffe06a','#ffc40c','#e09a00'],lt=['#fff6e6','#ffffff','#ffe9a0','#ffffff','#ffb060'],title='#d3210c',fg=1),
-'taxi-rank':cfg(head='taxi',h=1.75,z=-.15,grid='desk',bead='cube',jk='#ff5a1a',cols=['#ffd21f','#fffaf0','#1a1420'],idle='#c42450',bg=['#ff8aa8','#ff3f73','#c81a50'],lt=['#fff0dc','#ffd27a','#ffffff','#ffd0e0','#ffb060'],title='#fffaf0',fg=1),
-'fridge-light':cfg(head='fridge_light',h=2.75,z=.3,grid='desk',bead='cube',jk='#10181c',cols=['#b6ffdb','#ffffff','#3affa8'],idle='#0d2a26',bg=DARK('#020807','#062a28','#0e6a58','#b6ffdb'),lt=['#dffff0','#2affa0','#2d6bff','#a8ffd6','#60ffc0'],title='#dcfff0',inner='#b6ffdb',yaw=-30),
-'harmattan':cfg(head='cloth',h=2.15,z=.0,grid='halo',bead='ball',jk='#8a5a24',cols=['#1236e0','#fff4dc','#d3461a'],idle='#c98a34',bg=['#ffe9bf','#f0b65c','#cf7f22'],lt=['#ffdfae','#ffb050','#fff0d0','#ffe2b0','#ff9a50'],title='#1230b8',fg=1,sun='#fff6e0'),
-'flint-winter':cfg(head='flint_winter',h=3.3,z=.55,grid='helix',bead='ball',jk='#e9f1f8',cols=['#e0101c','#ffffff','#2d78c8'],idle='#a9cbe6',bg=['#ffffff','#cfe4f5','#86b4dc'],lt=['#ffffff','#9fd0ff','#ffffff','#dff0ff','#ffd9d0'],title='#d0101c',fg=1),
+'late-checkout':cfg(head='late_checkout',h=3.2,z=.72,roll=-31,gap=.95,grid='halo',bead='coin',jk='#3a0512',cols=['#f0b950','#ffd9c8','#b3364c'],idle='#4a0d1c',bg=['#8a1230','#4a0718','#1c0208'],lt=['#ffe2c4','#ffb060','#ff3b5c','#fff0dc','#ff8a6a'],title='#ffd98a',metal=1),
+'second-helping':cfg(head='second_helping',h=3.4,z=.62,gap=1.35,grid='orbit',bead='ball',jk='#1f5a34',cols=['#d3210c','#fff4dc','#2f8f3a'],idle='#e0a80a',bg=['#ffe06a','#ffc40c','#e09a00'],lt=['#fff6e6','#ffffff','#ffe9a0','#ffffff','#ffb060'],title='#d3210c',fg=1),
+'taxi-rank':cfg(head='taxi',h=1.75,z=-.12,gap=1.5,grid='desk',bead='cube',jk='#e8430c',cols=['#ffd21f','#fffaf0','#1a1420'],idle='#c42450',bg=['#ff8aa8','#ff3f73','#c81a50'],lt=['#fff0dc','#ffd27a','#ffffff','#ffd0e0','#ffb060'],title='#fffaf0',fg=1),
+'fridge-light':cfg(head='fridge_light',h=2.75,z=.3,gap=1.45,grid='desk',bead='cube',jk='#10181c',cols=['#b6ffdb','#ffffff','#3affa8'],idle='#0d2a26',bg=DARK('#020807','#062a28','#0e6a58','#b6ffdb'),lt=['#dffff0','#2affa0','#2d6bff','#a8ffd6','#60ffc0'],title='#dcfff0',inner='#b6ffdb',yaw=-30),
+'harmattan':cfg(head='cloth',h=2.2,z=-.10,over=1,grid='halo',bead='ball',jk='#8a5a24',cols=['#1236e0','#fff4dc','#d3461a'],idle='#c98a34',bg=['#ffe9bf','#f0b65c','#cf7f22'],lt=['#ffdfae','#ffb050','#fff0d0','#ffe2b0','#ff9a50'],title='#1230b8',fg=1,sun='#fff6e0'),
+'flint-winter':cfg(head='flint_winter',h=3.3,z=.55,grid='helix',bead='ball',jk='#b9d2e6',cols=['#e0101c','#ffffff','#2d78c8'],idle='#a9cbe6',bg=['#ffffff','#cfe4f5','#86b4dc'],lt=['#ffffff','#9fd0ff','#ffffff','#dff0ff','#ffd9d0'],title='#d0101c',fg=1),
 'back-burner':cfg(head='back_burner',h=3.1,z=.2,grid='halo',bead='ball',jk='#0c0d12',cols=['#2a5aff','#bfe9ff','#ff6a1a'],idle='#101a44',bg=DARK('#020308','#06103a','#1438c0','#8fe3ff'),lt=['#c9d8ff','#2a5aff','#1030ff','#8fc3ff','#ff7a2a'],title='#dff2ff',rad=[2.05,2.45,2.85]),
-'zinc-fence':cfg(head='zinc_fence',h=3.3,z=.55,grid='desk',bead='cube',jk='#0c3d24',cols=['#ffc60a','#ffffff','#e3170d'],idle='#0a5a30',bg=['#2fbf73','#0b8a4a','#045028'],lt=['#fff0d4','#ffd24a','#8affc0','#fff0d4','#ff8a4a'],title='#ffc60a'),
-'spare-chair':cfg(head='chair',h=2.9,z=.4,grid='helix',bead='cube',jk='#f6ecd6',cols=['#e3101a','#fff8ea','#5a2a10'],idle='#d98a10',bg=['#ffd27a','#f5a81c','#c97800'],lt=['#fff0d0','#ffffff','#ffd9a0','#ffffff','#ff9a50'],title='#b80d16',fg=1,yaw=24),
+'zinc-fence':cfg(head='zinc_fence',h=3.3,z=.55,gap=1.0,grid='desk',bead='cube',jk='#0c3d24',cols=['#ffc60a','#ffffff','#e3170d'],idle='#0a5a30',bg=['#2fbf73','#0b8a4a','#045028'],lt=['#fff0d4','#ffd24a','#8affc0','#fff0d4','#ff8a4a'],title='#ffc60a'),
+'spare-chair':cfg(head='chair',h=2.9,z=.4,gap=1.0,grid='helix',bead='cube',jk='#e2c79a',cols=['#e3101a','#fff8ea','#5a2a10'],idle='#d98a10',bg=['#ffd27a','#f5a81c','#c97800'],lt=['#fff0d0','#ffffff','#ffd9a0','#ffffff','#ff9a50'],title='#b80d16',fg=1,yaw=24),
 'kitchen-table':cfg(head='kitchen_table',h=2.9,z=.3,grid='orbit',bead='ball',jk='#1437c8',cols=['#ff7a0d','#fffaf0','#ff3d6e'],idle='#5fae8e',bg=['#c9f2de','#8fd8b6','#54a888'],lt=['#fff2da','#ffffff','#c9ffe6','#ffffff','#ffc890'],title='#ffffff',fg=1)}[SLUG]
 hexc=Z['hexc']; ramp=Z['ramp']
 def lerp(a,b,t): return tuple(p+(q-p)*t for p,q in zip(a,b))
@@ -48,7 +48,8 @@ def cloth_head():
             if q.type in('SUBSURF','SOLIDIFY'): o.modifiers.remove(q)
         e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; v=[c for p in e.vertices for c in (o.matrix_world@p.co)]; open(CL,'wb').write(struct.pack(f'{len(v)}f',*v)); print('BAKED',len(v)//3,flush=True); os._exit(0)
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=cut,y_subdivisions=cut,size=size); o=bpy.context.active_object; b=open(CL,'rb').read(); v=struct.unpack(f'{len(b)//4}f',b)
-    for i,p in enumerate(o.data.vertices): p.co=v[i*3:i*3+3]
+    for i,p in enumerate(o.data.vertices):
+        x,y,z=v[i*3:i*3+3]; R=math.hypot(x,y); k=min(1,max(0,(-.55-z)/.35)); m_=R+(min(R,.90)-R)*k; p.co=(x*m_/max(R,1e-6),y*m_/max(R,1e-6),z)
     Z['put'](o,m); t=o.modifiers.new('t','SOLIDIFY'); t.thickness=.022; Z['smooth'](o,1)
     if SLUG=='tablecloth':
         for r,l,c_,me in((.30,(.1,-.1,1.27),'#e0200f',0),(.17,(-.36,-.2,1.06),'#f4f4f6',1)): bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=48,radius=r,location=l); Z['put'](sm(bpy.context.active_object),mat(c_,me,.1,1))
@@ -80,8 +81,10 @@ def build_head():
     if flat: P.rotation_euler=(pi/2,0,0); c_=Vector((c_.x,-c_.z,c_.y))
     P.scale=(q,)*3; P.location=-c_*q; P.parent=E; return E
 HEAD=build_head()
+for m_ in bpy.data.materials:
+    if m_.name.startswith('fl#') and m_.use_nodes: m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.5 if '#0a3bff' in m_.name else 2.1
 for l in list(bpy.data.lights): bpy.data.lights.remove(l)
-S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=7; c.glossy_bounces=4; c.transmission_bounces=7; c.caustics_refractive=c.caustics_reflective=False; c.sample_clamp_indirect=5; c.seed=1
+S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=7; c.glossy_bounces=4; c.transmission_bounces=16 if SLUG=='flint-winter' else 7; c.max_bounces=18 if SLUG=='flint-winter' else 7; c.caustics_refractive=c.caustics_reflective=False; c.sample_clamp_indirect=5; c.seed=1
 S.render.resolution_x,S.render.resolution_y=W,H; S.view_settings.view_transform='Khronos PBR Neutral'; S.view_settings.exposure=0; S.render.image_settings.file_format='PNG'; S.render.use_persistent_data=True
 STUDIO=isinstance(C['bg'][0],str)
 # ---- world: what the glossy things reflect
@@ -137,19 +140,20 @@ for o in shock:
     if GR=='halo': o.rotation_euler=(pi/2,0,0); o.location=(0,.8,0)
     if GR=='desk': o.location=(0,0,-1.3)
 random.seed(4); dust=mat(COL[1],0,.5,0,.5 if STUDIO else .9)
-for _ in range(120 if STUDIO else 170):
+for _ in range(0 if STUDIO else 170):
     d=Vector((random.uniform(-9,9),random.uniform(-5,9),random.uniform(-5,5))); z_=random.uniform(.008,.024)
     if d.length<3.4: continue
     o=inst(BALL,dust); o.location=d; o.scale=(z_,)*3
 def area(l,s,p,cc):
     d=bpy.data.lights.new('A','AREA'); d.energy=p; d.size=s; d.color=hexc(cc)[:3]; o=bpy.data.objects.new('A',d); col.link(o); o.location=l; o.rotation_euler=(-Vector(l)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
-LT=C['lt']; kb=2.2 if STUDIO else 1; rb_=.55 if STUDIO else 1
+LT=C['lt']; kb=1.35 if STUDIO else 1; rb_=.36 if STUDIO else 1
 area((-3.6,-6,3.5),1.6,240*kb*1.3,LT[0]); area((5.5,3.2,-.6),2.2,1500*rb_,LT[1]); area((-5.5,3.4,0),2.2,900*rb_,LT[2]); area((0,4,6),3,320*kb,LT[3]); area((3.2,-5,-3.2),1.2,90*kb,LT[4])
 il=None
 if C.get('inner'): il=bpy.data.lights.new('IN','AREA'); il.size=1.1; il.color=hexc(C['inner'])[:3]; ilo=bpy.data.objects.new('IN',il); col.link(ilo); ilo.parent=HEAD; ilo.location=(0,-.25,.1); ilo.rotation_euler=(pi/2,0,0); ilo.visible_camera=False
 cd=bpy.data.cameras.new('C'); cam=bpy.data.objects.new('C',cd); col.link(cam); S.camera=cam; cd.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL'; cd.clip_end=300
 # ---- title, standing behind the figure
-TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.55/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=1.2
+TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.62 if OVER else 0
+if OVER: size=.98 if W>=H else .70; w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; tw_=(w0_+w1_+.13)*size
 for k_,W_ in enumerate(J['title']):
     for i_,g in enumerate(W_['g']):
         c_=bpy.data.curves.new('T','CURVE'); c_.dimensions='2D'; c_.fill_mode='BOTH'; c_.extrude=.17; c_.bevel_depth=.028; c_.bevel_resolution=3; c_.offset=-.028
@@ -157,7 +161,7 @@ for k_,W_ in enumerate(J['title']):
             q=c_.splines.new('POLY'); q.points.add(len(P_)-1); q.use_cyclic_u=True
             for i,(a_,b_) in enumerate(P_): q.points[i].co=(a_,b_-.5,0,1)
         o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(tmat); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; o.parent=TP
-        x=(-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(J['title'][0]['g']))))
+        x=(-tw_/2+(w0_/2 if k_==0 else w0_+.13+w1_/2)*size+g['x']*size) if OVER else (-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(J['title'][0]['g']))))
 tl=bpy.data.lights.new('TL','AREA'); tl.shape='RECTANGLE'; tl.size=8; tl.size_y=1.2; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(R_(44),0,0); tlo.visible_camera=False
 # ---- time
 EV=J['lanes']; TT={k:[e[0] for e in EV[k]] for k in LN}; ARM={k:{} for k in LN}
@@ -201,7 +205,7 @@ def playhead(x,op,ke):
 def frame(fr):
     t=T0+fr/FPS; op=openness(t); hk,since=hook(t); i_,sa,sb,sn=sect(t); live=max(hk,.55); bar=int((t+1e-3)//BAR); ph=(t/BAR)%1; kt=last('kick',t); st_=last('snare',t); ke=math.exp(-kt/.13); se=math.exp(-st_/.16); sub=J['sub'][min(len(J['sub'])-1,int(t*24))]
     nod=ke*live; br=math.sin(t*2*pi/(2*BAR)); q=1+.045*ke*live+.025*sub; HEAD.scale=(q,)*3
-    HEAD.location=(.03*math.sin(t*.9),-.05*nod,C['z']-.085*nod+.012*br); HEAD.rotation_euler=(R_(3.2*nod),R_(2.2*math.sin(t*pi/BAR)),R_(C.get('yaw',0)+(7 if C['head'] in('late_checkout','back_burner') else 12)*math.sin(t*.55)))
+    HEAD.location=(.03*math.sin(t*.9),-.05*nod,C['z']-.085*nod+.012*br); HEAD.rotation_euler=(R_(3.2*nod),R_(C.get('roll',0)+2.2*math.sin(t*pi/BAR)),R_(C.get('yaw',0)+(7 if C['head'] in('late_checkout','back_burner') else 12)*math.sin(t*.55)))
     BD.location=(0,0,-.03*nod+.02*br); BD.scale=(1+.006*br,1+.012*br,1); BD.rotation_euler=(R_(-.8*nod),0,R_(1.6*math.sin(t*.5)))
     if il: il.energy=140+260*sub*live+420*ke*live
     G.location=(0,-.03*nod,-.03*nod); G.rotation_euler=(R_(5*math.sin(t*.33)),R_(-9+5*math.sin(t*.27+1)),0) if GR=='orbit' else (0,R_(-4+3*math.sin(t*.27)),0) if GR=='helix' else (R_(1.5*math.sin(t*.3)),0,0)
@@ -222,23 +226,23 @@ def frame(fr):
     for q_,o in enumerate(shock):
         dt=st_ if q_==0 else since; x_=dt/(.75 if q_==0 else 1.1); vis=0<=x_<1 and hk>0; o.hide_render=not vis
         if vis: rr_=1.3+(3.2 if q_==0 else 7)*ease(x_); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x_)**2.5
-    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.12*max(0,C['h']-2.2)
-    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
-    elif sh_=='low': p=Vector((-2.9+1.4*u,-6.9+.5*u,-2.65+.35*u))*(1.2 if tall else 1); look=Vector((.15,0,-.25+up)); ln=32; fs=.5; foc=p.length-1.0
+    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.35 if OVER and sn=='Hook' and since<4*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
+    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)*(1+.35*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
+    elif sh_=='low': p=Vector((-2.9+1.4*u,-6.9+.5*u,-2.65+.35*u))*(1.2 if tall else 1)*tf; look=Vector((.15,0,-.05+up*1.5)); ln=32; fs=.5; foc=p.length-1.0
     elif sh_=='top': D=12.8-1.2*u; p=Vector((.4,-6.0+1.2*u,D*(1.5 if tall else 1))); look=Vector((0,-.1,-.2)); ln=46; fs=1.2; foc=p.length-.6
     elif sh_=='high': p=Vector((2.2-1.2*u,-8.4,5.4-.6*u))*(1.35 if tall else 1); look=Vector((0,-.6,-.9+up)); ln=42; fs=.8; foc=p.length-1.2
-    elif sh_=='desk': p=Vector((-2.6+5.2*u,-7.2,-.75))*(1.3 if tall else 1); look=Vector((-.35+.7*u,-.6,-1.35+up)); ln=38; fs=.5; foc=(p-Vector((0,-2.9,-1.9))).length
-    elif sh_=='front': p=Vector((.5-u,-8.6+1.1*u,.5))*(1.5 if tall else 1); look=Vector((0,0,.05+up*.6)); ln=50; fs=.8; foc=p.length-.8
-    elif sh_=='side': az=R_(48-16*u); D=8.2; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.0+up))*(1.35 if tall else 1); look=Vector((-.2,0,-.65+up)); ln=42; fs=.55; foc=D-.9
-    else: p=Vector((2.9-1.2*u,-5.3-.2*u,.95+up-.35*u))*(1.35 if tall else 1); look=Vector((.1,0,C['z']-.05)); ln=40; fs=.42; foc=p.length-1.15
+    elif sh_=='desk': p=Vector((-2.6+5.2*u,-7.2,-.75))*(1.3 if tall else 1)*tf; look=Vector((-.35+.7*u,-.6,-1.1+up*1.4)); ln=38; fs=.5; foc=(p-Vector((0,-2.9,-1.9))).length
+    elif sh_=='front': p=Vector((.5-u,-8.6+1.1*u,.5))*(1.5 if tall else 1)*tf; look=Vector((0,0,.05+up*.6)); ln=50; fs=.8; foc=p.length-.8
+    elif sh_=='side': az=R_(48-16*u); D=8.2; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.0+up))*(1.35 if tall else 1)*tf; look=Vector((-.2,0,-.65+up)); ln=42; fs=.55; foc=p.length-.9
+    else: p=Vector((2.9-1.2*u,-5.3-.2*u,.95+up-.35*u))*(1.35 if tall else 1)*tf; look=Vector((.1,0,C['z']-.05)); ln=40; fs=.42; foc=p.length-1.15
     cam.location=p*(1-push)+Vector((wob*math.sin(t*90),0,wob*math.cos(t*77))); f=(look-cam.location).normalized(); cam.rotation_euler=f.to_track_quat('-Z','Y').to_euler(); cam.rotation_euler.rotate_axis('Z',R_((16*u-8) if sh_=='top' else 2.2*math.sin(t*.21))); cd.lens=ln; cd.dof.use_dof=True; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fs; cd.shift_x=(.21 if not tall else 0) if sn=='Outro' else 0
-    tv=sn=='Hook' and since<2.05*BAR; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+.5*up)
+    tv=sn=='Hook' and since<2.05*BAR; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+.5*up+ZT)
     for o,x_,i in TT_:
         o.hide_render=not tv
         if tv: d_=since-.018*i; e=ease(d_/.30); ot=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x_*(1+.02*since),2.5+(1-e)*7+ot*16,ot*1.5-(1-e)*.6); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
     if tv: I(tmat,'Emission Strength').default_value=0 if C.get('ink') else 1.2*math.exp(-since/.28)+.30+.14*ke
     bd.location=look+f*(10 if sh_ in('top','high') else 13); bd.rotation_euler=(-f).to_track_quat('Z','Y').to_euler(); n1.inputs['W'].default_value=t*.045
     if sun: sun.location=look+f*12.6+Vector((2.6,0,1.9)); sun.rotation_euler=bd.rotation_euler
-    if STUDIO: em.inputs[1].default_value=.90+.08*se*hk+.5*math.exp(-since/.18)*hk; mu.inputs[1].default_value=.062-.012*ke*hk; bgn.inputs[1].default_value=.62+.10*hk+.1*se*hk; wm.inputs['Rotation'].default_value=(0,0,t*.12+.6)
+    if STUDIO: em.inputs[1].default_value=.90+.08*se*hk+.5*math.exp(-since/.18)*hk; mu.inputs[1].default_value=.062-.012*ke*hk; bgn.inputs[1].default_value=.50+.08*hk+.08*se*hk; wm.inputs['Rotation'].default_value=(0,0,t*.12+.6)
     else: em.inputs[1].default_value=(.5+.42*hk)+.12*se*hk+1.3*math.exp(-since/.2)*hk; bgn.inputs[1].default_value=1.0+.55*hk+.35*se*hk; wm.inputs['Rotation'].default_value=(t*.05,t*.03,t*.08)
 for fr in range(F0,F1+1,ST): frame(fr); S.render.filepath=f'{OUT}{fr:05d}.png'; bpy.ops.render.render(write_still=True); print('FR',fr,flush=True)
