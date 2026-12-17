@@ -1,0 +1,24 @@
+name: pack
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: "covers run id", required: true }
+permissions: { contents: write, actions: read }
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: pip install -q pillow; gh run download ${{ inputs.run }} --repo "$GITHUB_REPOSITORY" -D dl || true
+      - run: |
+          cat > p.py <<'P'
+          import glob,os
+          from PIL import Image
+          from multiprocessing import Pool
+          os.makedirs('w',exist_ok=True)
+          def f(p): Image.open(p).save('w/'+os.path.basename(p)[:-4]+'.webp',quality=94,method=4)
+          L=glob.glob('dl/**/*.png',recursive=True)
+          with Pool(4) as P: P.map(f,L)
+          print(len(L))
+          P
+          python3 p.py; tar -cf covers-webp.tar w; ls -la covers-webp.tar; gh release upload art covers-webp.tar --repo "$GITHUB_REPOSITORY" --clobber
