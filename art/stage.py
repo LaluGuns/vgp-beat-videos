@@ -28,6 +28,7 @@ def area(l,t,size,p,c='#ffffff',sy=None):
     o=bpy.data.objects.new('A',d); col().link(o); look(o,l,t); o.visible_camera=False; return o
 def sun(d,p,c='#ffffff',ang=.012):
     l=bpy.data.lights.new('S','SUN'); l.energy=p; l.angle=ang; l.color=hexc(c)[:3]; o=bpy.data.objects.new('S',l); col().link(o); o.rotation_euler=(-Vector(d)).to_track_quat('-Z','Y').to_euler(); return o
+def soft(L,X,Y,d,s,pw,k=1): area(L-X*s*3.6+d*s*1.4+Y*s*.6,L,s*2.4,pw*70*k,'#ffffff',s*3.4); area(L+d*s*6.5+Y*s*1.2+X*s*.8,L,s*5.5,pw*85*k,'#ffffff')
 def mixh(a,b,t): x=[int(a[i:i+2],16) for i in(1,3,5)]; y=[int(b[i:i+2],16) for i in(1,3,5)]; return '#%02x%02x%02x'%tuple(int(p+(q-p)*t) for p,q in zip(x,y))
 def bounds(os_):
     dg=bpy.context.evaluated_depsgraph_get(); P=[]
@@ -80,15 +81,22 @@ def run(j):
     if st=='pattern':
         cd.type='ORTHO'; cd.ortho_scale=dist*t2*2*j.get('zoom',2.6); bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0)); put(act(),mat(bg,rough=.9)); hdri(S,'studio.exr',.5,40); sun(Vector((-.5,-.55,1)),4.2,'#fff1dc')
     elif st=='sweep':
-        y=s*2.6; r=s*1.6; n=18; prof=[(-s*14,z0)]+[(y-r+r*math.sin(a*pi/2/n),z0+r-r*math.cos(a*pi/2/n)) for a in range(n+1)]+[(y,z0+s*18)]; k=len(prof); o=mesh([(x,p,q) for x in(-s*22,s*22) for p,q in prof],[(i,i+1,i+1+k,i+k) for i in range(k-1)],mat(bg,rough=.88)); o.location=(L.x,L.y,0); o.rotation_euler=(0,0,az); hdri(S,'studio.exr',.55,40); area(L+Vector((0,0,1))*s*3.4-X*s*2.6+d*s*2.6,L,s*.55,pw*130,'#fff3e2'); sun(-X*.9+Vector((0,0,1.25))+d*.7,1.5,'#fff3e2')
+        y=s*2.6; r=s*1.6; n=18; prof=[(-s*14,z0)]+[(y-r+r*math.sin(a*pi/2/n),z0+r-r*math.cos(a*pi/2/n)) for a in range(n+1)]+[(y,z0+s*18)]; k=len(prof); o=mesh([(x,p,q) for x in(-s*22,s*22) for p,q in prof],[(i,i+1,i+1+k,i+k) for i in range(k-1)],mat(bg,rough=.88)); o.location=(L.x,L.y,0); o.rotation_euler=(0,0,az); hdri(S,'studio.exr',.55,40); area(L+Vector((0,0,1))*s*3.4-X*s*2.6+d*s*2.6,L,s*.55,pw*110,'#fff3e2'); soft(L,X,Y,d,s,pw,.7); sun(-X*.9+Vector((0,0,1.25))+d*.7,1.5,'#fff3e2')
     elif st=='wall':
-        f=-d; bpy.ops.mesh.primitive_plane_add(size=s*60,location=L+f*s*1.25); o=act(); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); put(o,mat(bg,rough=.88)); hdri(S,'studio.exr',.5,120); area(L+Y*s*3.2-X*s*3.0+d*s*3.2,L,s*.5,pw*230,'#fff3e2'); sun(d*1.2-X*.5+Y*.7,.9,'#fff6ea',.02); area(L+X*s*3,L,s*1.5,pw*30,mixh(ca,'#ffffff',.4))
+        f=-d; bpy.ops.mesh.primitive_plane_add(size=s*60,location=L+f*s*1.25); o=act(); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); put(o,mat(bg,rough=.88)); hdri(S,'studio.exr',.5,120); area(L+Y*s*3.2-X*s*3.0+d*s*3.2,L,s*.5,pw*230,'#fff3e2'); soft(L,X,Y,d,s,pw,.8); sun(d*1.2-X*.5+Y*.7,.7,'#fff6ea',.02); area(L+X*s*3,L,s*1.5,pw*30,mixh(ca,'#ffffff',.4))
     elif st=='top':
-        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.01)); put(act(),mat(bg,rough=.85)); hdri(S,'studio.exr',.5,30); sun(Vector((-.75,.55,1)),4.0,'#fff1dc',.01)
+        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.01)); put(act(),mat(bg,rough=.85)); hdri(S,'studio.exr',.5,30); sun(Vector((-.75,.55,1)),3.6,'#fff1dc',.01); soft(L,X,Y,d,s,pw,.6)
     elif st=='dark':
-        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.005)); put(act(),mat(mixh(bg,'#000000',.45),rough=.2,coat=.3)); hdri(S,'studio.exr',.07,0); area(L+X*s*3+Y*s*1.2-d*s*1.2,L,s*1.2,pw*120,cb,s*3); area(L-X*s*3+Y*s*.6-d*s*.8,L,s*1.2,pw*95,cc,s*3); area(L+Y*s*4+d*s*1.2,L,s*1.2,pw*45,'#ffffff'); backdrop([(0,mixh(bg,'#000000',.6)),(.45,mixh(bg,'#000000',.35)),(1,bg)],c,s*9,s*40,0,.2)
+        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.005)); put(act(),mat(mixh(bg,'#000000',.45),rough=.2,coat=.3)); wb=S.world.node_tree.nodes['Background']; wb.inputs[0].default_value=hexc(mixh(bg,'#ffffff',.3)); wb.inputs[1].default_value=.05; q0=set(o.name for o in bpy.data.objects if o.type=='LIGHT'); area(L+X*s*6.5+Y*s*1.2-d*s*1.4,L,s*2.2,pw*560,cb,s*5); area(L-X*s*6.5+Y*s*.6-d*s*.9,L,s*2.2,pw*480,cc,s*5); area(L-X*s*4.5+d*s*3.5+Y*s*.8,L,s*2.6,pw*60,'#ffffff',s*3.4); area(L+d*s*6.5+Y*s*1.2+X*s*.8,L,s*5.5,pw*50,'#ffffff'); area(L+Y*s*3.4+d*s*2-X*s*1.5,L,s*.9,pw*110,'#fff6ea')
+        rc=bpy.data.collections.new('RC')
+        for o in sub:
+            try: rc.objects.link(o)
+            except Exception: pass
+        for o in bpy.data.objects:
+            if o.type=='LIGHT' and o.name not in q0: o.light_linking.receiver_collection=rc
+        area(L+Y*s*5+d*s*1.2,L,s*1.6,pw*60,'#ffffff').visible_glossy=False; backdrop([(0,mixh(bg,'#000000',.6)),(.45,mixh(bg,'#000000',.35)),(1,bg)],c,s*9,s*40,0,.2)
     elif st=='night': # only the thing's own light, wet floor
-        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.12*s)); put(act(),bump(mat('#08080b',rough=.12,coat=.5),3.5,.25,.05)); hdri(S,'studio.exr',.05,0,mixh(bg,'#ffffff',.5)); area(L+Y*s*4-d*s*1.5,L,s*1.5,pw*40,mixh(bg,'#ffffff',.35)); backdrop([(0,'#020203'),(.55,mixh(bg,'#000000',.75)),(1,mixh(bg,'#000000',.2))],c,s*9,s*40,0,.15)
+        bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.12*s)); put(act(),bump(mat('#08080b',rough=.12,coat=.5),3.5,.25,.05)); wb=S.world.node_tree.nodes['Background']; wb.inputs[0].default_value=hexc(mixh(bg,'#ffffff',.3)); wb.inputs[1].default_value=.05; area(L+Y*s*4-d*s*1.5,L,s*1.5,pw*40,mixh(bg,'#ffffff',.35)); backdrop([(0,'#020203'),(.55,mixh(bg,'#000000',.75)),(1,mixh(bg,'#000000',.2))],c,s*9,s*40,0,.15)
     elif st=='grad':
         g=j.get('grad') or [bg,ca,cb,cc]; gworld(S,[(0,mixh(g[0],'#000000',.6)),(.4,mixh(g[1],'#000000',.35)),(.48,g[2]),(.54,'#05030a'),(.62,'#ffffff'),(.67,'#05030a'),(.76,g[3]),(1,mixh(g[0],'#000000',.5))],1.45,1.0,.5); backdrop([(0,mixh(g[0],'#000000',.35)),(.34,g[0]),(.58,g[1]),(.76,g[2]),(1,mixh(g[0],'#000000',.2))],c,s*6,s*30,random.Random(P.seed).uniform(-1.2,1.2)+(0 if P.seed%2 else pi),.8); area(L-X*s*3+Y*s*3+d*s*3,L,s*1.2,pw*60)
     elif st=='sea':
@@ -100,7 +108,7 @@ def run(j):
                 v.append((x,y,h*s*.8))
         o=mesh(v,[(a*n+b,(a+1)*n+b,(a+1)*n+b+1,a*n+b+1) for a in range(n-1) for b in range(n-1)],mat(mixh(bg,'#000000',.35),metal=.5,rough=.1,coat=1)); o.location=(L.x,L.y,zz); o.rotation_euler=(0,0,az); g=j.get('grad') or [mixh(bg,'#ffffff',.55),mixh(bg,'#ffffff',.25),bg]; gworld(S,[(0,bg),(.5,mixh(bg,'#ffffff',.75)),(.65,g[1]),(1,mixh(bg,'#000000',.4))],.85,1.1,.2); bd=backdrop([(0,g[0]),(.5,g[0]),(.62,g[1]),(1,g[2])],c,s*26,s*110,0,.12); area(L-X*s*3+Y*s*4+d*s*2.5,L,s*1.4,pw*130,'#fff3e2')
     else: # cut: transparent, for the flat editorial layouts
-        S.render.film_transparent=True; S.render.image_settings.color_mode='RGBA'; hdri(S,'studio.exr',.75,40); area(L-X*s*3+Y*s*3.2+d*s*2.6,L,s*.7,pw*150,'#fff6ea'); area(L+X*s*3.2+Y*s*.4-d*s*.6,L,s*1.0,pw*60,'#ffffff')
+        S.render.film_transparent=True; S.render.image_settings.color_mode='RGBA'; hdri(S,'studio.exr',.75,40); area(L-X*s*3+Y*s*3.2+d*s*2.6,L,s*.7,pw*150,'#fff6ea'); area(L+X*s*3.2+Y*s*.4-d*s*.6,L,s*1.0,pw*60,'#ffffff'); soft(L,X,Y,d,s,pw,.8)
     S.view_settings.exposure=j.get('expo',0); S.render.filepath=f"{OUT}/{j['id']}.png"
     if not BUILD: bpy.ops.render.render(write_still=True)
 os.makedirs(OUT,exist_ok=True); todo=[j for i,j in enumerate(J) if (only is None or j['id'] in only)]; todo=[j for i,j in enumerate(todo) if i%tot==sh]

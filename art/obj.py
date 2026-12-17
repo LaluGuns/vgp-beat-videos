@@ -13,7 +13,7 @@ def mat(*a,**k):
 def mat_(c='#ffffff',metal=0,rough=.3,trans=0,ior=1.45,emit=0,coat=0,sheen=0,sss=0,film=0):
     N[0]+=1; m=bpy.data.materials.new('m%d'%N[0]); m.use_nodes=True; I=m.node_tree.nodes['Principled BSDF'].inputs
     I['Base Color'].default_value=hexc(c); I['Metallic'].default_value=metal; I['Roughness'].default_value=rough; I['Transmission Weight'].default_value=trans; I['IOR'].default_value=ior; I['Coat Weight'].default_value=coat; I['Coat Roughness'].default_value=.05; I['Sheen Weight'].default_value=sheen; I['Subsurface Weight'].default_value=sss; I['Thin Film Thickness'].default_value=film
-    if emit: I['Emission Color'].default_value=hexc(c); I['Emission Strength'].default_value=emit if emit<=1.2 else 1.2+(emit-1.2)*(.1 if c.lower() not in('#ffffff','#fff3df','#fff1cf','#fff3c4','#fff3c9') else .5)
+    if emit: I['Emission Color'].default_value=hexc(c); I['Emission Strength'].default_value=emit if emit<=1.2 else 1.2+(emit-1.2)*(.05 if c.lower() not in('#ffffff','#fff3df','#fff1cf','#fff3c4','#fff3c9') else .5)
     return m
 FIN=dict(gloss=dict(rough=.16,coat=1),satin=dict(rough=.38,coat=.4),matte=dict(rough=.85),chrome=dict(metal=1,rough=.05),metal=dict(metal=1,rough=.22),glass=dict(trans=1,rough=.02),glow=dict(emit=6),velvet=dict(rough=.8,sheen=1),wax=dict(rough=.4,sss=.25,coat=.2))
 def fin(c,f): return mat('#f4f4f6' if f=='chrome' and c is None else c,**FIN[f])
@@ -95,7 +95,8 @@ def grp(objs,l=(0,0,0),rot=(0,0,0),s=1):
     e.location=l; e.rotation_euler=rot; e.scale=(s,)*3 if not isinstance(s,tuple) else s; return e
 def since(k): return [o for o in list(col())[k:] if o.parent is None]
 def cnt(): return len(col())
-def font(b=True): return bpy.data.fonts.load(HERE+'/fonts/'+('Inter-700.ttf' if b is True else b),check_existing=True)
+def font(b=True): return bpy.data.fonts.load(b if ':' in str(b) else HERE+'/fonts/'+('Inter-700.ttf' if b is True else b),check_existing=True)
+ROUND='C:/Windows/Fonts/ARLRDBD.TTF'
 def text(t,m,size=1,d=.3,bev=.03,l=(0,0,0),rot=(0,0,0),f=True,off=0,sp=1,conv=False):
     c=bpy.data.curves.new('T','FONT'); c.body=t; c.font=font(f); c.size=size; c.extrude=d/2; c.bevel_depth=bev; c.bevel_resolution=4; c.align_x='CENTER'; c.align_y='CENTER'; c.offset=off; c.space_character=sp; c.space_line=.82; o=bpy.data.objects.new('T',c); col().link(o); c.materials.append(m); o.location=l; o.rotation_euler=(pi/2+rot[0],rot[1],rot[2])
     if conv: bpy.context.view_layer.objects.active=o; o.select_set(True); bpy.ops.object.convert(target='MESH'); o=act(); o.select_set(False)
@@ -117,7 +118,7 @@ def puff(src,m,size=1.0,r=None,k=1.15):
     D=[kd.find((v.co.x,v.co.y,0))[2] for v in o.data.vertices]; R=r or sorted(D)[int(len(D)*.985)]
     for v,d in zip(o.data.vertices,D): u=min(1,d/R); h=R*k*math.sqrt(max(0,1-(1-u)**2)); h*=1+.05*noise.noise((v.co.x*5/size,v.co.y*5/size,1)); v.co.z=math.copysign(h,v.co.z)
     sm_=o.modifiers.new('s','SMOOTH'); sm_.factor=.5; sm_.iterations=7; put(o,m); return sm(o)
-def balloon(t,m,size=1.6,l=(0,0,0),rot=(0,0,0),press=5): o=text(t,m,size,0,0,off=.02*size,sp=1.1); puff(o,m,size); o.location=l; o.rotation_euler=(pi/2+rot[0],rot[1],rot[2]); return o
+def balloon(t,m,size=1.6,l=(0,0,0),rot=(0,0,0),press=5): o=text(t,m,size,0,0,off=.035*size,sp=1.12,f=ROUND if os.path.exists(ROUND) else True); puff(o,m,size); o.location=l; o.rotation_euler=(pi/2+rot[0],rot[1],rot[2]); return o
 # ---------- things ----------
 def o_text(P): o_balloon(P)
 def o_balloon(P):
@@ -126,7 +127,7 @@ def o_neon(P): # neon sign: letters as glowing tubes on a dark board
     import json
     t=P.arg or 'OPEN'; box(len(t)*.95+.8,.12,1.9,(0,.25,0),mat('#0c0c12',rough=.25,coat=1),.1); o=text(t,mat(P.ca,emit=9),1.4,0,0,f='Inter-400.ttf'); o.data.fill_mode='NONE'; o.data.bevel_depth=.03; o.data.extrude=0
     tube([(x,0,z) for x,z in rnd(len(t)*.95+.5,1.6,.3)],.028,mat(P.cb,emit=9),True)
-def o_saber(P): tube([(0,0,-.6),(0,0,2.4)],.09,mat('#ffffff',emit=10)); tube([(0,0,-.6),(0,0,2.44)],.14,mat(P.ca,emit=5,trans=.6)); cyl(.15,1.1,(0,0,-1.2),mat('#c9c9cf',metal=1,rough=.2)); [tor(.155,.025,(0,0,-1.65+i*.12),mat('#111111',rough=.4)) for i in range(5)]
+def o_saber(P): tube([(0,0,-.6),(0,0,2.4)],.12,mat(P.ca,emit=9)); cyl(.15,1.1,(0,0,-1.2),mat('#c9c9cf',metal=1,rough=.2)); [tor(.155,.025,(0,0,-1.65+i*.12),mat('#111111',rough=.4)) for i in range(5)]
 def o_car(P): # wedge supercar, side three quarter
     prof=[(-2.1,.28),(-2.12,.62),(-1.95,.86),(-1.1,.92),(-.45,1.22),(.3,1.2),(1.1,.78),(2.0,.52),(2.2,.36),(2.15,.22),(1.75,.2),(-1.8,.2)]
     ext([prof],1.75,P.a,.09); ext([[(-.98,.9),(-.42,1.17),(.28,1.15),(.95,.8)]],1.79,mat('#08080c',rough=.06,coat=1),.02); ext([[(-.5,1.2),(.34,1.18),(1.12,.765),(.98,.72)]],1.5,mat('#08080c',rough=.06,coat=1),.02,(0.02,0,.018))
@@ -296,9 +297,9 @@ def o_speaker(P):
     box(2.1,1.5,3.3,(0,0,0),P.a,.1)
     for z,R in((-.5,.82),(.98,.42)): tor(R,.07,(0,-.76,z),P.b,(pi/2,0,0)); cyl(R*.97,.06,(0,-.74,z),mat('#131317',rough=.6),(pi/2,0,0)); tor(R*.72,.07,(0,-.78,z),mat('#1d1d22',rough=.35),(pi/2,0,0)); sph(R*.34,(0,-.76,z),P.c,(1,.5,1))
 def o_martini(P):
-    g=mat('#ffffff',trans=1,rough=.01); lathe([(1.15,1.5),(1.18,1.5),(.07,.3),(.05,-1.2),(.12,-1.32),(.75,-1.42),(.75,-1.46),(0,-1.46)],g,ang=50); lathe([(0,1.2),(.88,1.2),(.06,.36),(0,.33)],mat(P.ca,trans=.9,rough=.02),ang=40); tube([(-1.1,-.1,1.75),(.35,0,.75)],.025,mat('#e8e8ee',metal=1)); sph(.17,(-.1,-.05,1.05),P.b); sph(.17,(-.42,-.07,1.27),P.b)
+    g=mat('#ffffff',trans=1,rough=.01); lathe([(1.15,1.5),(1.18,1.5),(.07,.3),(.05,-1.2),(.12,-1.32),(.75,-1.42),(.75,-1.46),(0,-1.46)],g,ang=50); lathe([(0,1.2),(.88,1.2),(.06,.36),(0,.33)],mat(P.ca,trans=.5,rough=.02,emit=.25),ang=40); tube([(-1.1,-.1,1.75),(.35,0,.75)],.025,mat('#e8e8ee',metal=1)); sph(.17,(-.1,-.05,1.05),P.b); sph(.17,(-.42,-.07,1.27),P.b)
 def o_coupe(P):
-    g=mat('#ffffff',trans=1,rough=.01); lathe([(1.2,1.4),(1.23,1.4),(1.15,1.05),(.7,.72),(.07,.6),(.05,-1.2),(.12,-1.32),(.72,-1.42),(.72,-1.46),(0,-1.46)],g,ang=50); lathe([(0,1.22),(1.14,1.22),(1.06,1.02),(.6,.76),(0,.7)],mat(P.ca,trans=.85,rough=.02),ang=40); random.seed(3); [sph(random.uniform(.015,.05),(random.uniform(-.8,.8),random.uniform(-.8,.4),1.22+abs(random.gauss(0,.35))),mat('#fff3cf',trans=1,rough=0)) for _ in range(40)]
+    g=mat('#ffffff',trans=1,rough=.01); lathe([(1.2,1.4),(1.23,1.4),(1.15,1.05),(.7,.72),(.07,.6),(.05,-1.2),(.12,-1.32),(.72,-1.42),(.72,-1.46),(0,-1.46)],g,ang=50); lathe([(0,1.22),(1.14,1.22),(1.06,1.02),(.6,.76),(0,.7)],mat(P.ca,trans=.4,rough=.02,emit=.3),ang=40); random.seed(3); [sph(random.uniform(.015,.05),(random.uniform(-.8,.8),random.uniform(-.8,.4),1.22+abs(random.gauss(0,.35))),mat('#fff3cf',trans=1,rough=0)) for _ in range(40)]
 def o_bottle(P):
     lathe([(0,-1.8),(.55,-1.8),(.6,-1.72),(.6,.35),(.5,.75),(.2,1.15),(.18,1.75),(.22,1.76),(.22,1.88),(0,1.88)],mat(P.ca,trans=.85,rough=.03,coat=1),ang=45); lathe([(.612,-1.1),(.614,.1)],P.b); lathe([(0,2.05),(.2,2.05),(.21,1.8),(.2,1.8)],P.c); text(P.arg or 'VG',P.c,.5,.02,.004,(0,-.62,-.5))
 def o_shots(P):
@@ -471,7 +472,7 @@ def o_barrel(P):
 def o_katana(P):
     n=40; 
     def c(t): return (.16*math.sin(pi*t*.5)**2*-1,3.0*t)
-    L=[c(i/n) for i in range(n+1)]; e=[(x-.1*(1-(i/n)**14),z) for i,(x,z) in enumerate(L)]; w=[(x+.1,z-.0) for x,z in L]; ext([e+w[:-1][::-1]],.05,mat('#eef1f6',metal=1,rough=.07),.018)
+    L=[c(i/n) for i in range(n+1)]; e=[(x-.1*(1-(i/n)**14),z) for i,(x,z) in enumerate(L)]; w=[(x+.1,z-.0) for x,z in L]; ext([e+w[:-1][::-1]],.05,mat('#eef1f6',metal=1,rough=.34),.018)
     cyl(.34,.07,(0,0,-.02),P.b,bev=.02); cyl(.1,1.15,(0,0,-.62),P.a,bev=.03); [box(.05,.22,.2,(0,0,-.2-i*.17),P.c,.01,(0,pi/4,0)) for i in range(6)]; sph(.115,(0,0,-1.2),P.b)
 def o_katanas(P):
     for i,a in enumerate((-.62,0,.62)): k=cnt(); o_katana(P); grp(since(k),(0,-.2*i,-.4),(0,a,0))
@@ -640,8 +641,8 @@ def o_blocks(P): T=P.arg or 'ABC'; [(box(1.1,1.1,1.1,l,(P.a,P.b,P.c)[i%3],.1,r),
 def o_rings(P): [tor(1.7-.22*i,.055,(0,0,0),(P.a,P.b,P.c)[i%3],(pi/2+.32*i,.2*i,.25*i)) for i in range(7)]
 def o_links(P): [tor(.9,.15,(x,0,z),m,(pi/2+t,0,u)) for x,z,m,t,u in((-.75,.4,P.a,.18,.2),(.75,.4,P.b,-.18,-.2),(0,-.75,P.c,.2,.0))]
 def o_tangle(P):
-    random.seed(P.seed); f=[[(random.uniform(1,4.2),random.random()*6.28,random.uniform(.2,.75)) for _ in range(5)] for _ in range(3)]; T=[i/900*2*pi*1.0 for i in range(901)]; p=[tuple(sum(a*math.sin(round(w)*t+h) for w,h,a in q) for q in f) for t in T]; s=1.5/max(math.sqrt(x*x+y*y+z*z) for x,y,z in p); tube([(x*s,y*s,z*s) for x,y,z in p],.085,P.a,res=8)
-    f=[[(random.uniform(1,4.2),random.random()*6.28,random.uniform(.2,.75)) for _ in range(5)] for _ in range(3)]; p=[tuple(sum(a*math.sin(round(w)*t+h) for w,h,a in q) for q in f) for t in T]; s=1.4/max(math.sqrt(x*x+y*y+z*z) for x,y,z in p); tube([(x*s,y*s,z*s) for x,y,z in p],.06,P.b,res=8)
+    for p,q,R,k,m,rot in((3,7,.95,.5,P.a,(.5,.3,0)),(2,5,.8,.42,P.b,(1.3,.2,.6))):
+        T=[i/700*2*pi for i in range(700)]; o=tube([((R+k*math.cos(q*t))*math.cos(p*t),(R+k*math.cos(q*t))*math.sin(p*t),k*1.25*math.sin(q*t)) for t in T],.085,m,True,res=8); o.rotation_euler=rot
 def o_ribbons(P):
     for q in range(5):
         v=[];n=200
@@ -703,7 +704,7 @@ def o_tops(P): [(lathe([(0,-1.1),(.04,-1.05),(.2,-.6),(.85,.05),(.9,.2),(.7,.35)
 def o_cans(P): [(lathe([(0,-.5),(.45,-.5),(.48,-.45),(.45,-.4),(.45,.4),(.48,.5),(.43,.5),(.42,-.4),(0,-.4)],m,(x,0,z),(0,r,0),ang=40)) for x,z,r,m in((-1.7,.5,-1.2,P.a),(1.7,-.4,1.25,P.b))]; tube([(-1.25,0,.33),(0,0,-.25),(1.25,0,-.25)],.02,P.c) if False else tube([(-1.25+2.5*t,0,.33-.55*t-.35*math.sin(pi*t)) for t in [i/30 for i in range(31)]],.022,P.c)
 def o_siren(P): cyl(1.2,.4,(0,0,-1.0),P.b,bev=.08); lathe([(0,1.2),(.5,1.15),(.85,.8),(.92,.2),(.92,-.8)],mat(P.ca,trans=.85,rough=.05,emit=.9),ang=90); box(.3,.1,.8,(0,0,.0),mat('#fff3df',emit=22),.03); [tube([(1.35*math.cos(a),0,.3+1.35*math.sin(a)),(1.85*math.cos(a),0,.3+1.85*math.sin(a))],.06,P.a) for a in [.15+i*(pi-.3)/8 for i in range(9)]]
 def o_prism(P): ext([[(-1.3,-1.0),(1.3,-1.0),(0,1.25)]],1.0,mat('#ffffff',trans=1,rough=0,ior=1.5),.03); tube([(-3.4,-.1,-.75),(-.68,-.1,.1)],.035,mat('#ffffff',emit=12)); [tube([(.6,-.1,.15+.03*i),(3.4,-.1,-.2-.28*i)],.05,mat(c,emit=6)) for i,c in enumerate(('#ff2a1a','#ff8a12','#ffe11a','#2be04a','#1fa0ff','#7a2bff'))]
-def o_dragonball(P): sph(1.5,(0,0,0),mat(P.ca,trans=.7,rough=.02,ior=1.3,coat=1)); n=int(P.arg or 4); [ext([star(5,.3,.125)],.08,P.b,.02,(x,-.75,z)) for x,z in ((-.38,.35),(.38,.35),(-.38,-.4),(.38,-.4))[:n]]
+def o_dragonball(P): sph(1.5,(0,0,0),P.a); n=int(P.arg or 4); [ext([star(5,.3,.125)],.3,P.b,.02,(x,-1.33,z)) for x,z in ((-.38,.35),(.38,.35),(-.38,-.4),(.38,-.4))[:n]]
 def o_waves(P): # field of spheres
     for i in range(17):
         for j in range(17): x,y=(i-8)*.36,(j-8)*.36; r=math.hypot(x,y); sph(.13,(x,y,.42*math.cos(r*2.4)),P.a if math.cos(r*2.4)<.5 else P.b)
