@@ -65,8 +65,8 @@ def hud(t,SH):
     return np.asarray(L).astype(np.float32),dk
 def work(a0,a1,out):
     SH={} if BRIGHT else {'lease':shade(0,h if not tall else h*.75,w*(.62 if not tall else 1.1),h*(.62 if not tall else .4)),'sub':shade(w if not tall else w/2,h if not tall else h*.75,w*(.5 if not tall else .9),h*(.5 if not tall else .3)),'end':shade(w,h*.5,w*.62,h*1.1)}
-    rng=np.random.default_rng(1); G=[rng.normal(0,2.3,(h,w,1)).astype(np.float32) for _ in range(5)]
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','15','-preset','fast','-threads','1','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],stdin=subprocess.PIPE)
+    rng=np.random.default_rng(1); G=[rng.normal(0,1.5,(h,w,1)).astype(np.float32) for _ in range(5)]
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','19','-preset','medium','-maxrate','16M','-bufsize','32M','-threads','1','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],stdin=subprocess.PIPE)
     cur=None;r=None;pos=-1;img=None; k=.28 if BRIGHT else 1
     for i in range(a0,a1):
         f,n,t,bare=source(i)
