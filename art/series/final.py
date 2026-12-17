@@ -14,7 +14,7 @@ FG=BK if BRIGHT else CR; lum=lambda c:.3*c[0]+.59*c[1]+.11*c[2]; on=lambda c:BK 
 I4=lambda s:ImageFont.truetype(ART+'/fonts/Inter-400.ttf',int(s*u)); m=int((40 if not tall else 44)*u); ease=lambda x:1-(1-max(0.,min(1.,x)))**4
 TITLE=J.get('name') or J['words'].replace('|','' if SLUG in('harmattan','tablecloth') else ' '); INFO=f"{J['bpm']:g} BPM  {J['key'].upper()}"
 sec=J['sec']; hooks=[s for s in sec if s[2]=='Hook']; end=sec[-1]
-if tall: T0=hooks[0][0]; D=len(PL['tall'])*BLK*BAR; CTA=[['lease',T0+TB+.5 if D<22 else T0+.34*D,T0+.70*D],['sub',T0+.74*D,T0+D+1]]
+if tall: T0=PL['tall'][0]['t0']; D=len(PL['tall'])*BLK*BAR; CTA=[['lease',T0+TB+.5 if D<22 else T0+.34*D,T0+.70*D],['sub',T0+.74*D,T0+D+1]]
 else:
     T0=0; D=end[1]; CTA=[['sub',2*LU+1.6,2*LU+6.4],['lease',hooks[0][0]+(BLK+.6)*BAR,hooks[0][0]+(BLK+.6)*BAR+6.4],['end',end[0]+.9,end[1]+9]]
     if len(hooks)>1: CTA.append(['lease',hooks[-1][0]+(BLK+.6)*BAR,hooks[-1][0]+(BLK+.6)*BAR+6.4])
