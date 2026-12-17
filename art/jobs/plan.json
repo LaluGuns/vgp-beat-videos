@@ -1,0 +1,10058 @@
+[
+{
+"id": "26756259",
+"title": "Nochebuena",
+"bpm": 95,
+"key": "E minor",
+"genre": "Reggaeton",
+"obj": "bauble",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 20.0,
+"el": 8.0,
+"fill": 0.552,
+"seed": 1,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "26756073",
+"title": "Snow Globe",
+"bpm": 132,
+"key": "E minor",
+"genre": "Christmas trap",
+"obj": "snowglobe",
+"arg": "",
+"pal": [
+"#14206e",
+"#0b5d3b",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.7,
+"seed": 2,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "26755885",
+"title": "Suling Senja",
+"bpm": 123,
+"key": "Bb major",
+"genre": "Hipdut",
+"obj": "flute",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#d99a2b",
+"#5a2d14",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "grad",
+"lay": "swiss",
+"az": 15.0,
+"el": 12.0,
+"fill": 0.741,
+"seed": 3,
+"grad": [
+"#0a1030",
+"#ff3d7f",
+"#ff5a1f",
+"#ffc60a"
+],
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "26755878",
+"title": "Porch Light",
+"bpm": 77,
+"key": "Ab minor",
+"genre": "Boom bap",
+"obj": "porch",
+"arg": "",
+"pal": [
+"#14206e",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 22.0,
+"el": 10.0,
+"fill": 0.72,
+"seed": 4,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "26755869",
+"title": "Woodward Ave",
+"bpm": 102,
+"key": "D minor",
+"genre": "Detroit trap",
+"obj": "signpost",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#0b5d3b",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 5
+},
+{
+"id": "26755860",
+"title": "Velvet Rope",
+"bpm": 132,
+"key": "E minor",
+"genre": "Melodic trap",
+"obj": "rope",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"velvet",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.703,
+"seed": 6,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "26755847",
+"title": "Night Bus",
+"bpm": 67,
+"key": "G minor",
+"genre": "Jazz rap",
+"obj": "bus",
+"arg": "",
+"pal": [
+"#14206e",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 32.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 7
+},
+{
+"id": "26755756",
+"title": "Rain Check",
+"bpm": 92,
+"key": "F# minor",
+"genre": "Boom bap",
+"obj": "umbrella",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#e3210c",
+"#f7f5f0",
+"#5a2d14",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 18.0,
+"el": 18.0,
+"fill": 0.6649999999999999,
+"seed": 8,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "26755737",
+"title": "Kasbah",
+"bpm": 120,
+"key": "B minor",
+"genre": "Arabic reggaeton",
+"obj": "arches",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#ff5a1f",
+"#ffc60a",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 8.0,
+"el": 6.0,
+"fill": 0.627,
+"seed": 9,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "26715439",
+"title": "Last Requiem",
+"bpm": 140,
+"key": "E minor",
+"genre": "UK underground",
+"obj": "pipes",
+"arg": "",
+"pal": [
+"#17161b",
+"#ffc60a",
+"#5a2d14",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"satin",
+"gloss"
+],
+"stage": "cut",
+"lay": "engrave",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 10
+},
+{
+"id": "26715408",
+"title": "Fallen Seraph",
+"bpm": 97,
+"key": "C# minor",
+"genre": "UK underground",
+"obj": "halo",
+"arg": "",
+"pal": [
+"#14206e",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"glow",
+"satin",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 8.0,
+"el": 8.0,
+"fill": 0.6992,
+"seed": 11,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "26715014",
+"title": "Ninth Bell",
+"bpm": 140,
+"key": "E minor",
+"genre": "UK underground",
+"obj": "bell",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#ffc60a",
+"#5a2d14",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 12
+},
+{
+"id": "26714738",
+"title": "Grey Lullaby",
+"bpm": 97,
+"key": "C# minor",
+"genre": "UK underground",
+"obj": "piano",
+"arg": "",
+"pal": [
+"#b9bec7",
+"#f7f5f0",
+"#17161b",
+"#b9bec7",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 28.0,
+"el": 32.0,
+"fill": 0.6624,
+"seed": 13,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "26714702",
+"title": "Mersey Fog",
+"bpm": 97,
+"key": "C# minor",
+"genre": "UK underground",
+"obj": "lighthouse",
+"arg": "beam",
+"pal": [
+"#b9bec7",
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "deco",
+"az": 15.0,
+"el": 6.0,
+"fill": 0.57,
+"seed": 14,
+"sink": 0.3,
+"shift": [
+0,
+-0.036
+]
+},
+{
+"id": "26714503",
+"title": "Jerk Season",
+"bpm": 180,
+"key": "A# minor",
+"genre": "Jerk",
+"obj": "spring",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#b9bec7",
+"#e3210c",
+"#f7f5f0",
+"#e3210c"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6839999999999999,
+"seed": 15,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "26714414",
+"title": "Pluto Nights",
+"bpm": 145,
+"key": "G minor",
+"genre": "Trap",
+"obj": "planet",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#ff5a1f",
+"#e8d3b0",
+"#ff3d7f",
+"#e8d3b0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "grad",
+"lay": "low",
+"az": 14.0,
+"el": 12.0,
+"fill": 0.6808000000000001,
+"seed": 16,
+"grad": [
+"#0a1030",
+"#5b2bd9",
+"#ff3d7f",
+"#ffc9a0"
+],
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "26664258",
+"title": "Lowlight",
+"bpm": 101,
+"key": "A minor",
+"genre": "Dark trap",
+"obj": "lamp",
+"arg": "",
+"pal": [
+"#17161b",
+"#ffc60a",
+"#5a2d14",
+"#17161b",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "edge",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.6080000000000001,
+"seed": 17,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "26664242",
+"title": "Saving Grace",
+"bpm": 140,
+"key": "G# minor",
+"genre": "Techno",
+"obj": "hypno",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "slice",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 18
+},
+{
+"id": "26664210",
+"title": "Tell Me Twice",
+"bpm": 150,
+"key": "G minor",
+"genre": "Acid techno",
+"obj": "cans",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#2b4bff",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.72,
+"seed": 19,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "26664189",
+"title": "Evil Jersey",
+"bpm": 154,
+"key": "C# minor",
+"genre": "Rage",
+"obj": "jersey",
+"arg": "66",
+"pal": [
+"#08080c",
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "mag",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.6649999999999999,
+"seed": 20,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "26646028",
+"title": "Waltz Protocol",
+"bpm": 144,
+"key": "G minor",
+"genre": "Hard techno",
+"obj": "three",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 10.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 21
+},
+{
+"id": "26646012",
+"title": "Mesmer",
+"bpm": 150,
+"key": "F minor",
+"genre": "Acid techno",
+"obj": "spiral",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 22
+},
+{
+"id": "24276595",
+"title": "Hardcore Phonk 2098",
+"bpm": 90,
+"key": "Eb major",
+"genre": "Phonk",
+"obj": "cowbell",
+"arg": "1",
+"pal": [
+"#ff5a1f",
+"#ffc60a",
+"#e3210c",
+"#17161b",
+"#111114"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 23,
+"roll": -12.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "24233863",
+"title": "808 Danger Line",
+"bpm": 90,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "barrier",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#ffc60a",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "module",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 24
+},
+{
+"id": "24225531",
+"title": "808s and Dance",
+"bpm": 90,
+"key": "D minor",
+"genre": "Club house",
+"obj": "pads",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#17161b",
+"#ff5a1f",
+"#b9bec7",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "gal",
+"az": 28.0,
+"el": 58.0,
+"fill": 0.68,
+"seed": 25,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "24198649",
+"title": "808 Commander",
+"bpm": 90,
+"key": "C minor",
+"genre": "Rage",
+"obj": "king",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 26
+},
+{
+"id": "24175250",
+"title": "Endless Sacrifice",
+"bpm": 90,
+"key": "E minor",
+"genre": "Cyberpunk trap",
+"obj": "stairs",
+"arg": "",
+"pal": [
+"#c9b8ff",
+"#f7f5f0",
+"#ff3d7f",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 28.0,
+"el": 14.0,
+"fill": 0.76,
+"seed": 27,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "24147773",
+"title": "Bladephonk 2098",
+"bpm": 120,
+"key": "E minor",
+"genre": "Cyberpunk phonk",
+"obj": "katana",
+"arg": "",
+"pal": [
+"#08080c",
+"#17161b",
+"#ffc60a",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.84,
+"seed": 28,
+"roll": 32.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "24140060",
+"title": "Shogun's Daughter",
+"bpm": 90,
+"key": "F minor",
+"genre": "Japanese trap",
+"obj": "fan",
+"arg": "sun",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#f7f5f0",
+"#5a2d14",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 8.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 29
+},
+{
+"id": "24097008",
+"title": "SYN808",
+"bpm": 122,
+"key": "Bb minor",
+"genre": "Synthwave",
+"obj": "synth",
+"arg": "",
+"pal": [
+"#3fc6c6",
+"#17161b",
+"#ff5a1f",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 26.0,
+"el": 40.0,
+"fill": 0.7176,
+"seed": 30,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "24082291",
+"title": "Cyber Runner",
+"bpm": 122,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "road",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 18.0,
+"el": 22.0,
+"fill": 0.6839999999999999,
+"seed": 31,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "24047819",
+"title": "DESYNC",
+"bpm": 122,
+"key": "F minor",
+"genre": "Synthwave",
+"obj": "desync",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "scan",
+"az": 24.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 32
+},
+{
+"id": "24017418",
+"title": "Christmas Synth",
+"bpm": 150,
+"key": "E minor",
+"genre": "Synthwave",
+"obj": "tree",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#0b5d3b",
+"#ffc60a",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.703,
+"seed": 33,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "21646949",
+"title": "SYNTHSTAR",
+"bpm": 141,
+"key": "G minor",
+"genre": "Synthwave drill",
+"obj": "star",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "grad",
+"lay": "mag",
+"az": 16.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 34,
+"grad": [
+"#0a1030",
+"#5b2bd9",
+"#ff3d7f",
+"#ffc60a"
+],
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "21646915",
+"title": "City of Light",
+"bpm": 150,
+"key": "Bb minor",
+"genre": "Synthwave drill",
+"obj": "bulb",
+"arg": "",
+"pal": [
+"#17161b",
+"#ffc60a",
+"#b9bec7",
+"#ff5a1f",
+"#b9bec7"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 12.0,
+"el": 4.0,
+"fill": 0.68,
+"seed": 35,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "21646885",
+"title": "Neon Drill",
+"bpm": 150,
+"key": "A minor",
+"genre": "Synthwave drill",
+"obj": "drill",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#b9bec7",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 12.0,
+"el": 5.0,
+"fill": 0.94,
+"seed": 36
+},
+{
+"id": "19817756",
+"title": "CYBERCA$H",
+"bpm": 171,
+"key": "G minor",
+"genre": "Cyberpunk trap",
+"obj": "coins",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#ffc60a",
+"#5a2d14",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 22.0,
+"el": 14.0,
+"fill": 0.608,
+"seed": 37,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "19572842",
+"title": "Phonk Raptor",
+"bpm": 150,
+"key": "E minor",
+"genre": "Phonk",
+"obj": "claw",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#17161b",
+"#c8e86a",
+"#f7f5f0",
+"#c8e86a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.6072000000000001,
+"seed": 38,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "19299471",
+"title": "AUTOPILOT",
+"bpm": 150,
+"key": "F# minor",
+"genre": "Synthwave",
+"obj": "steer",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.608,
+"seed": 39,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "18851145",
+"title": "War N Furious",
+"bpm": 151,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "car",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#17161b",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 38.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 40
+},
+{
+"id": "18774230",
+"title": "Waiting for The Lover",
+"bpm": 118,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "phone",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 12.0,
+"el": 12.0,
+"fill": 0.6256,
+"seed": 41,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "18754224",
+"title": "Highway",
+"bpm": 106,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "road",
+"arg": "",
+"pal": [
+"#d99a2b",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "arch",
+"az": 18.0,
+"el": 22.0,
+"fill": 0.94,
+"seed": 42
+},
+{
+"id": "18754146",
+"title": "SYNTHWAR",
+"bpm": 172,
+"key": "F minor",
+"genre": "Synthwave",
+"obj": "king",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#f7f5f0",
+"#ff3d7f",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6808000000000001,
+"seed": 43,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "18602173",
+"title": "SynthPhonk 2077",
+"bpm": 171,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "synth",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#ff5a1f",
+"#ff3d7f",
+"#ff3d7f"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 26.0,
+"el": 40.0,
+"fill": 0.94,
+"seed": 44
+},
+{
+"id": "18574041",
+"title": "Dystopian World",
+"bpm": 172,
+"key": "Ab minor",
+"genre": "Synthwave",
+"obj": "globe",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#e3210c",
+"#b9bec7",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "mag",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.532,
+"seed": 45,
+"sink": 0.5,
+"shift": [
+0,
+0.03
+]
+},
+{
+"id": "18555518",
+"title": "Netrunner",
+"bpm": 106,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "plug",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#f7f5f0",
+"#b9bec7",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 12.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 46
+},
+{
+"id": "18529216",
+"title": "Summer Beach Party",
+"bpm": 106,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "ball",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 25.0,
+"el": 16.0,
+"fill": 0.532,
+"seed": 47,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "18511269",
+"title": "Lost Memory",
+"bpm": 106,
+"key": "B minor",
+"genre": "Synthwave",
+"obj": "floppy",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#2b4bff",
+"#f7f5f0",
+"#17161b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 48
+},
+{
+"id": "18475399",
+"title": "Street Race",
+"bpm": 172,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "flag",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.7,
+"seed": 49,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "18422142",
+"title": "Cyberpunk Tokyo Trip",
+"bpm": 172,
+"key": "G minor",
+"genre": "Cyberpunk trap",
+"obj": "suitcase",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#17161b",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 24.0,
+"el": 12.0,
+"fill": 0.64,
+"seed": 50,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "18404240",
+"title": "Cyber Arcade",
+"bpm": 172,
+"key": "C minor",
+"genre": "Cyberpunk trap",
+"obj": "arcade",
+"arg": "",
+"pal": [
+"#14206e",
+"#5b2bd9",
+"#17161b",
+"#ff5a1f",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "edge",
+"az": 32.0,
+"el": 12.0,
+"fill": 0.592,
+"seed": 51,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "18385383",
+"title": "Cyberpunk Night City",
+"bpm": 172,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "city",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#0a1030",
+"#ff3d7f",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "mag",
+"az": 40.0,
+"el": 32.0,
+"fill": 1.0924999999999998,
+"seed": 52,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "18375810",
+"title": "Retro Memory",
+"bpm": 106,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "polaroid",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#8fd0ee",
+"#ff3d7f",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 53,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "18359100",
+"title": "Summertime",
+"bpm": 106,
+"key": "E minor",
+"genre": "Synthwave",
+"obj": "popsicle",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#ff3d7f",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.5599999999999999,
+"seed": 54,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "18351018",
+"title": "G.O.A.T",
+"bpm": 140,
+"key": "G minor",
+"genre": "Trap",
+"obj": "balloon",
+"arg": "GOAT",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#ffc60a",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.7,
+"seed": 55,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "18341340",
+"title": "Sweet Night",
+"bpm": 106,
+"key": "Ab major",
+"genre": "Synthwave",
+"obj": "lollipop",
+"arg": "",
+"pal": [
+"#14206e",
+"#ff3d7f",
+"#f7f5f0",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 56
+},
+{
+"id": "18322099",
+"title": "Night Rider",
+"bpm": 106,
+"key": "F minor",
+"genre": "Synthwave",
+"obj": "mhelmet",
+"arg": "",
+"pal": [
+"#08080c",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 30.0,
+"el": 10.0,
+"fill": 0.6,
+"seed": 57,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "18295331",
+"title": "Stranger Echoes",
+"bpm": 172,
+"key": "B minor",
+"genre": "Synthwave",
+"obj": "ghost",
+"arg": "3",
+"pal": [
+"#7a0c14",
+"#f7f5f0",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.5704,
+"seed": 58,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "18258097",
+"title": "Night Hustler",
+"bpm": 106,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "eightball",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "corner",
+"az": 20.0,
+"el": 50.0,
+"fill": 0.58,
+"seed": 59,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "18200057",
+"title": "Night in Cyber City",
+"bpm": 106,
+"key": "A minor",
+"genre": "Cyberpunk trap",
+"obj": "towers",
+"arg": "",
+"pal": [
+"#14206e",
+"#5b2bd9",
+"#ff3d7f",
+"#3fc6c6",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 30.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 60
+},
+{
+"id": "18153252",
+"title": "Synthwave in The Rain",
+"bpm": 106,
+"key": "Bb major",
+"genre": "Synthwave",
+"obj": "cloud",
+"arg": "rain",
+"pal": [
+"#ff3d7f",
+"#f7f5f0",
+"#2b4bff",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 61,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "18152827",
+"title": "WARDRILL",
+"bpm": 148,
+"key": "F minor",
+"genre": "Drill",
+"obj": "drill",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#e3210c"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 12.0,
+"el": 5.0,
+"fill": 0.741,
+"seed": 62,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "18134395",
+"title": "Moonlight Synthwave",
+"bpm": 106,
+"key": "F minor",
+"genre": "Synthwave",
+"obj": "moon",
+"arg": "",
+"pal": [
+"#14206e",
+"#f2eadb",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"matte",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "spine",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.552,
+"seed": 63,
+"sink": 0.5,
+"shift": [
+0.12,
+0.0
+]
+},
+{
+"id": "18114985",
+"title": "delusion",
+"bpm": 106,
+"key": "F# minor",
+"genre": "Synthwave",
+"obj": "penrose",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 135.0,
+"el": 35.264,
+"fill": 0.6808000000000001,
+"seed": 64,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "18069675",
+"title": "Cosmic Wave",
+"bpm": 106,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "waves",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#ff3d7f",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "mag",
+"az": 30.0,
+"el": 44.0,
+"fill": 0.7979999999999999,
+"seed": 65,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "18048543",
+"title": "Cyber Sunset",
+"bpm": 86,
+"key": "Eb minor",
+"genre": "Cyberpunk trap",
+"obj": "sun",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#ff3d7f",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"glow",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "corner",
+"az": 0.0,
+"el": 4.0,
+"fill": 0.7,
+"seed": 66,
+"grad": [
+"#ffc60a",
+"#ff3d7f",
+"#2a0a3d"
+],
+"shift": [
+0,
+-0.009
+]
+},
+{
+"id": "18012478",
+"title": "Take It Slow",
+"bpm": 106,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "snail",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#ff5a1f",
+"#e8d3b0",
+"#17161b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.6649999999999999,
+"seed": 67,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "17991814",
+"title": "Moon Dance",
+"bpm": 148,
+"key": "D minor",
+"genre": "Jersey drill",
+"obj": "moon",
+"arg": "",
+"pal": [
+"#c9b8ff",
+"#f2eadb",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"matte",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 68
+},
+{
+"id": "17982351",
+"title": "Lovewave Lullaby",
+"bpm": 110,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "heart",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.64,
+"seed": 69,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17961827",
+"title": "Dragon Ball Phonk",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "dragonball",
+"arg": "4",
+"pal": [
+"#2b4bff",
+"#ff5a1f",
+"#e3210c",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.5509999999999999,
+"seed": 70,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "17932971",
+"title": "Synthwave Party",
+"bpm": 171,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "partyhat",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#2b4bff",
+"#ffc60a",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 71
+},
+{
+"id": "17932134",
+"title": "CyberPhonk War Zone",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "pawns",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#5c6b2a",
+"#e3210c",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.6256,
+"seed": 72,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "17911854",
+"title": "Neon Nightscape",
+"bpm": 110,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "neon",
+"arg": "NIGHT",
+"pal": [
+"#2a0a3d",
+"#ff3d7f",
+"#3fc6c6",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "mag",
+"az": -12.0,
+"el": 2.0,
+"fill": 0.88,
+"seed": 73
+},
+{
+"id": "17911182",
+"title": "HYPERDRIVE",
+"bpm": 140,
+"key": "F# minor",
+"genre": "Hip hop",
+"obj": "rocket",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#e3210c",
+"#ff5a1f",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 74
+},
+{
+"id": "17891494",
+"title": "CyberPhonk Tesla",
+"bpm": 148,
+"key": "Eb minor",
+"genre": "Jersey drill",
+"obj": "bolt",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.528,
+"seed": 75,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17891411",
+"title": "Tokyo Vice City",
+"bpm": 140,
+"key": "A minor",
+"genre": "Japanese trap",
+"obj": "palm",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#17161b",
+"#e3210c",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 16.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 76
+},
+{
+"id": "17882313",
+"title": "Laser Dreams",
+"bpm": 110,
+"key": "Eb minor",
+"genre": "Synthwave",
+"obj": "prism",
+"arg": "",
+"pal": [
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.78,
+"seed": 77,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17881978",
+"title": "Satoru is DEAD",
+"bpm": 140,
+"key": "G minor",
+"genre": "Rage",
+"obj": "eye",
+"arg": "",
+"pal": [
+"#f7f5f0",
+"#8fd0ee",
+"#14206e",
+"#e3210c",
+"#14206e"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "engrave",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 78
+},
+{
+"id": "17861522",
+"title": "Red Alert",
+"bpm": 148,
+"key": "D minor",
+"genre": "Jersey drill",
+"obj": "siren",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 12.0,
+"el": 10.0,
+"fill": 0.644,
+"seed": 79,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "17861460",
+"title": "Miami Night",
+"bpm": 110,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "palm",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ff3d7f",
+"#ff5a1f",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 16.0,
+"el": 8.0,
+"fill": 0.703,
+"seed": 80,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "17851700",
+"title": "Whispers in The Night",
+"bpm": 110,
+"key": "D major",
+"genre": "Synthwave",
+"obj": "cans",
+"arg": "",
+"pal": [
+"#14206e",
+"#e3210c",
+"#2b4bff",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 81
+},
+{
+"id": "17841279",
+"title": "Stay With Me",
+"bpm": 110,
+"key": "A major",
+"genre": "Synthwave",
+"obj": "links",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.64,
+"seed": 82,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17840831",
+"title": "CyberPhonk Turbo",
+"bpm": 148,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "turbine",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#b9bec7",
+"#17161b",
+"#ff5a1f",
+"#111114"
+],
+"fin": [
+"metal",
+"gloss",
+"metal"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 20.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 83,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17824915",
+"title": "Lazy Sunday",
+"bpm": 110,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "friedegg",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "gal",
+"az": 20.0,
+"el": 62.0,
+"fill": 0.74,
+"seed": 84,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17795787",
+"title": "Ghost Echoes",
+"bpm": 172,
+"key": "D major",
+"genre": "Synthwave",
+"obj": "ghost",
+"arg": "1",
+"pal": [
+"#2b4bff",
+"#f7f5f0",
+"#17161b",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 85
+},
+{
+"id": "17795709",
+"title": "Marathoner, not Sprinter",
+"bpm": 143,
+"key": "Db minor",
+"genre": "Drill",
+"obj": "snail",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 86
+},
+{
+"id": "17785497",
+"title": "Dance With Me",
+"bpm": 172,
+"key": "Eb minor",
+"genre": "Club house",
+"obj": "tops",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#e3210c",
+"#2b4bff",
+"#f7f5f0",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 14.0,
+"el": 14.0,
+"fill": 0.68,
+"seed": 87,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17775812",
+"title": "Night Drive with Me",
+"bpm": 86,
+"key": "F minor",
+"genre": "Synthwave",
+"obj": "car",
+"arg": "",
+"pal": [
+"#0a1030",
+"#ff3d7f",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "edge",
+"az": 38.0,
+"el": 6,
+"fill": 0.8,
+"seed": 88
+},
+{
+"id": "17765192",
+"title": "Neon Detective",
+"bpm": 172,
+"key": "E minor",
+"genre": "Synthwave",
+"obj": "magnifier",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#ffc60a",
+"#5a2d14",
+"#5a2d14"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.6256,
+"seed": 89,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "17737271",
+"title": "Neon Ninja",
+"bpm": 142,
+"key": "Bb minor",
+"genre": "Japanese trap",
+"obj": "kunai",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#b9bec7",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.703,
+"seed": 90,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "17690577",
+"title": "Mikasa in Action",
+"bpm": 172,
+"key": "Eb minor",
+"genre": "Synthwave",
+"obj": "scarf",
+"arg": "",
+"pal": [
+"#b9bec7",
+"#e3210c",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"velvet",
+"velvet",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.646,
+"seed": 91,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "17660624",
+"title": "Cyberpunk Vision Pro",
+"bpm": 171,
+"key": "E minor",
+"genre": "Cyberpunk trap",
+"obj": "goggles",
+"arg": "",
+"pal": [
+"#c9b8ff",
+"#f7f5f0",
+"#b9bec7",
+"#2b4bff",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 28.0,
+"el": 12.0,
+"fill": 0.6839999999999999,
+"seed": 92,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "17649470",
+"title": "Pool Party",
+"bpm": 172,
+"key": "B minor",
+"genre": "Synthwave",
+"obj": "float",
+"arg": "",
+"pal": [
+"#3fc6c6",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "corner",
+"az": 22.0,
+"el": 52.0,
+"fill": 0.68,
+"seed": 93,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17639065",
+"title": "CyberPhonk DrillChemy",
+"bpm": 148,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "flask",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#c8e86a",
+"#c8e86a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6649999999999999,
+"seed": 94,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "17628269",
+"title": "Dream On",
+"bpm": 146,
+"key": "Eb minor",
+"genre": "Jersey club synthwave",
+"obj": "pillow",
+"arg": "z",
+"pal": [
+"#14206e",
+"#f7f5f0",
+"#2b4bff",
+"#2b4bff",
+"#ffffff"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 16.0,
+"el": 10.0,
+"fill": 0.6256,
+"seed": 95,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "17619156",
+"title": "Astral Echoes",
+"bpm": 171,
+"key": "E minor",
+"genre": "Synthwave",
+"obj": "rings",
+"arg": "",
+"pal": [
+"#14206e",
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "grad",
+"lay": "swiss",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 96,
+"grad": [
+"#08080c",
+"#14206e",
+"#5b2bd9",
+"#8fd0ee"
+],
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "17597757",
+"title": "Neon Light",
+"bpm": 172,
+"key": "F# minor",
+"genre": "Synthwave",
+"obj": "neon",
+"arg": "LIGHT",
+"pal": [
+"#17161b",
+"#3fc6c6",
+"#ff3d7f",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "gald",
+"az": -12.0,
+"el": 2.0,
+"fill": 0.88,
+"seed": 97
+},
+{
+"id": "17566468",
+"title": "Sins City",
+"bpm": 172,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "apple",
+"arg": "",
+"pal": [
+"#17161b",
+"#e3210c",
+"#5a2d14",
+"#0b5d3b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 25.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 98
+},
+{
+"id": "17536071",
+"title": "The Queen of Synthwave",
+"bpm": 146,
+"key": "B minor",
+"genre": "Jersey club synthwave",
+"obj": "queen",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#f7f5f0",
+"#ffc60a",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.703,
+"seed": 99,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "17515925",
+"title": "The Angel of Synthwave",
+"bpm": 146,
+"key": "D minor",
+"genre": "Jersey club synthwave",
+"obj": "halo",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"glow",
+"satin",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 8.0,
+"el": 8.0,
+"fill": 0.6992,
+"seed": 100,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "17504213",
+"title": "CyberPhonk Sanji",
+"bpm": 148,
+"key": "A minor",
+"genre": "Jersey drill",
+"obj": "pan",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#5a2d14",
+"#f7f5f0",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 22.0,
+"el": 20.0,
+"fill": 0.72,
+"seed": 101,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17482944",
+"title": "Gotham Night City",
+"bpm": 106,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "city",
+"arg": "",
+"pal": [
+"#17161b",
+"#17161b",
+"#b9bec7",
+"#ffc60a",
+"#b9bec7"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "edge",
+"az": 20.0,
+"el": 24.0,
+"fill": 0.9199999999999999,
+"seed": 102,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17472741",
+"title": "CyberPhonk Hacker",
+"bpm": 147,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "cursor",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#c8e86a",
+"#17161b",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 103
+},
+{
+"id": "17463091",
+"title": "Invasion",
+"bpm": 146,
+"key": "B minor",
+"genre": "Jersey club synthwave",
+"obj": "ufo",
+"arg": "",
+"pal": [
+"#14206e",
+"#b9bec7",
+"#c8e86a",
+"#ffc60a",
+"#c8e86a"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "mag",
+"az": 10.0,
+"el": 10.0,
+"fill": 0.703,
+"seed": 104,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "17452970",
+"title": "Vice City",
+"bpm": 86,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "palm",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#ff3d7f",
+"#3fc6c6",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 16.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 105
+},
+{
+"id": "17442123",
+"title": "Phonk Dance",
+"bpm": 140,
+"key": "F minor",
+"genre": "Phonk",
+"obj": "cowbell",
+"arg": "2",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#e3210c",
+"#17161b",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 106,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17431718",
+"title": "Jakarta Night City",
+"bpm": 102,
+"key": "Bb minor",
+"genre": "Synthwave",
+"obj": "monas",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#f7f5f0",
+"#ffc60a",
+"#0b5d3b",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"metal",
+"matte"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 35.0,
+"el": 14.0,
+"fill": 0.644,
+"seed": 107,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "17421098",
+"title": "Shake Your Booty",
+"bpm": 150,
+"key": "F# major",
+"genre": "Jersey club",
+"obj": "jelly",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#ff3d7f",
+"#f7f5f0",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 20.0,
+"el": 14.0,
+"fill": 0.627,
+"seed": 108,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "17410408",
+"title": "Fat A$$",
+"bpm": 150,
+"key": "F# minor",
+"genre": "Jersey club",
+"obj": "peach",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#ffc9a0",
+"#ff3d7f",
+"#0b5d3b",
+"#0b5d3b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.627,
+"seed": 109,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "17400697",
+"title": "TWERK that ASS",
+"bpm": 146,
+"key": "C minor",
+"genre": "Jersey club",
+"obj": "peach",
+"arg": "two",
+"pal": [
+"#ff3d7f",
+"#ffc9a0",
+"#ff3d7f",
+"#0b5d3b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 110
+},
+{
+"id": "17381119",
+"title": "Healing Soul",
+"bpm": 110,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "bandaid",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ffc9a0",
+"#f7f5f0",
+"#c4475f",
+"#c4475f"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 111,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17349434",
+"title": "Big Booty",
+"bpm": 146,
+"key": "C minor",
+"genre": "Drill",
+"obj": "peach",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc9a0",
+"#ff3d7f",
+"#0b5d3b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 112
+},
+{
+"id": "17248431",
+"title": "Gear 5",
+"bpm": 106,
+"key": "F minor",
+"genre": "Japanese trap",
+"obj": "gear",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#f7f5f0",
+"#ff3d7f",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 113
+},
+{
+"id": "17231558",
+"title": "Nico Robin One Piece",
+"bpm": 140,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "daisy",
+"arg": "12",
+"pal": [
+"#5b2bd9",
+"#c9b8ff",
+"#ffc60a",
+"#ffffff",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.544,
+"seed": 114,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17175596",
+"title": "Praise God",
+"bpm": 64,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "candle",
+"arg": "5",
+"pal": [
+"#17161b",
+"#f7f5f0",
+"#ffc60a",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"wax",
+"wax",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 8.0,
+"el": 8.0,
+"fill": 0.66,
+"seed": 115,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17157840",
+"title": "Christmas Trap 2.0",
+"bpm": 140,
+"key": "F minor",
+"genre": "Trap",
+"obj": "gift",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#0b5d3b",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 28.0,
+"el": 20.0,
+"fill": 0.94,
+"seed": 116
+},
+{
+"id": "17115025",
+"title": "Sukuna",
+"bpm": 90,
+"key": "",
+"genre": "Japanese trap",
+"obj": "torii",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.7,
+"seed": 117,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "17096317",
+"title": "Tokyo Midnight",
+"bpm": 70,
+"key": "Bb minor",
+"genre": "Synthwave",
+"obj": "lantern",
+"arg": "",
+"pal": [
+"#14206e",
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.6624,
+"seed": 118,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "17086692",
+"title": "Blade Runner",
+"bpm": 126,
+"key": "B minor",
+"genre": "Synthwave",
+"obj": "origami",
+"arg": "",
+"pal": [
+"#b9bec7",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 25.0,
+"el": 20.0,
+"fill": 0.6839999999999999,
+"seed": 119,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "17060391",
+"title": "Cyberpunk Tokyo City",
+"bpm": 100,
+"key": "D minor",
+"genre": "Cyberpunk trap",
+"obj": "torii",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#5b2bd9",
+"#14206e",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "deco",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.6649999999999999,
+"seed": 120,
+"sink": 0.2,
+"grad": [
+"#ffc60a",
+"#ff3d7f",
+"#5b2bd9"
+],
+"shift": [
+0,
+-0.036
+]
+},
+{
+"id": "17051561",
+"title": "Christmas Trap Synthwave",
+"bpm": 140,
+"key": "Ab minor",
+"genre": "Synthwave",
+"obj": "candycane",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#e3210c",
+"#f7f5f0",
+"#0b5d3b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "slice",
+"az": 15.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 121
+},
+{
+"id": "17042244",
+"title": "Memory Road",
+"bpm": 144,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "road",
+"arg": "",
+"pal": [
+"#e8d3b0",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 18.0,
+"el": 22.0,
+"fill": 0.6624,
+"seed": 122,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "17031821",
+"title": "Jujutsu Phonk",
+"bpm": 148,
+"key": "Bb major",
+"genre": "Cyberpunk phonk",
+"obj": "beads",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#5a2d14",
+"#e3210c",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 8.0,
+"el": 5.0,
+"fill": 0.66,
+"seed": 123,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "17005379",
+"title": "Cyber Rap Battle",
+"bpm": 106,
+"key": "G minor",
+"genre": "Cyberpunk trap",
+"obj": "mic",
+"arg": "",
+"pal": [
+"#e3210c",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 124
+},
+{
+"id": "16942830",
+"title": "CyberFight",
+"bpm": 90,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "bell",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.589,
+"seed": 125,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "16934626",
+"title": "RetroDrill 2.0",
+"bpm": 150,
+"key": "E minor",
+"genre": "Synthwave drill",
+"obj": "drill",
+"arg": "",
+"pal": [
+"#3fc6c6",
+"#ff5a1f",
+"#f7f5f0",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 12.0,
+"el": 5.0,
+"fill": 0.94,
+"seed": 126
+},
+{
+"id": "16916687",
+"title": "RetroDrill",
+"bpm": 150,
+"key": "A minor",
+"genre": "Synthwave drill",
+"obj": "drill",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#e3210c",
+"#2b4bff",
+"#f7f5f0",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 12.0,
+"el": 5.0,
+"fill": 0.741,
+"seed": 127,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "16872716",
+"title": "Cyber Godzilla",
+"bpm": 100,
+"key": "B minor",
+"genre": "Synthwave",
+"obj": "ridge",
+"arg": "",
+"pal": [
+"#14206e",
+"#0b5d3b",
+"#c8e86a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "mag",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.76,
+"seed": 128,
+"shift": [
+0,
+0.03
+]
+},
+{
+"id": "16797718",
+"title": "Slave Of Freedom",
+"bpm": 140,
+"key": "A# minor",
+"genre": "Synthwave",
+"obj": "chainbreak",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#b9bec7",
+"#ffc60a",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 20.0,
+"el": 14.0,
+"fill": 0.74,
+"seed": 129,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "16791044",
+"title": "Money For Fun",
+"bpm": 150,
+"key": "B minor",
+"genre": "Cyberpunk trap",
+"obj": "duck",
+"arg": "",
+"pal": [
+"#1d8fd0",
+"#ffc60a",
+"#ff5a1f",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "pattern",
+"lay": "gal",
+"az": 35,
+"el": 38,
+"fill": 0.62,
+"seed": 130,
+"zoom": 3.2
+},
+{
+"id": "16754817",
+"title": "Cyber Rapper",
+"bpm": 94,
+"key": "E minor",
+"genre": "Cyberpunk trap",
+"obj": "mic",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#b9bec7"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "grad",
+"lay": "low",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.6992,
+"seed": 131,
+"roll": 24.0,
+"grad": [
+"#0a1030",
+"#5b2bd9",
+"#3fc6c6",
+"#f7f5f0"
+],
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "16578585",
+"title": "Drug Phonk",
+"bpm": 128,
+"key": "E minor",
+"genre": "House phonk",
+"obj": "pills",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.6256,
+"seed": 132,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "16543035",
+"title": "CyberPhonk Dead",
+"bpm": 128,
+"key": "E minor",
+"genre": "House phonk",
+"obj": "cowbell",
+"arg": "1",
+"pal": [
+"#17161b",
+"#ffc60a",
+"#e3210c",
+"#17161b",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 133
+},
+{
+"id": "16412193",
+"title": "The Hacker",
+"bpm": 102,
+"key": "E minor",
+"genre": "Club house",
+"obj": "keycap",
+"arg": "esc",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 28.0,
+"el": 40.0,
+"fill": 0.62,
+"seed": 134,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "16367477",
+"title": "Rap Queen",
+"bpm": 90,
+"key": "D major",
+"genre": "Trap",
+"obj": "crown",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#ffc60a",
+"#e3210c",
+"#2b4bff",
+"#ffffff"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 20.0,
+"el": 14.0,
+"fill": 0.5704,
+"seed": 135,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "16343907",
+"title": "Back to The Future",
+"bpm": 102,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "clock",
+"arg": "10:04",
+"pal": [
+"#ff5a1f",
+"#b9bec7",
+"#f7f5f0",
+"#17161b",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "grad",
+"lay": "mag",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 136,
+"grad": [
+"#0a1030",
+"#2b4bff",
+"#ff5a1f",
+"#ffc60a"
+],
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "16333109",
+"title": "Phonk Party",
+"bpm": 128,
+"key": "F minor",
+"genre": "House phonk",
+"obj": "popper",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#e3210c",
+"#ffc60a",
+"#2b4bff",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6649999999999999,
+"seed": 137,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "16305711",
+"title": "Night Runner",
+"bpm": 92,
+"key": "Eb major",
+"genre": "Synthwave",
+"obj": "gauge",
+"arg": "",
+"pal": [
+"#14206e",
+"#ff5a1f",
+"#b9bec7",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "edge",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.528,
+"seed": 138,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "16297975",
+"title": "Night Drive",
+"bpm": 110,
+"key": "Db minor",
+"genre": "Synthwave",
+"obj": "tail",
+"arg": "bar",
+"pal": [
+"#0a1030",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "corner",
+"az": 0.0,
+"el": 5.0,
+"fill": 0.86,
+"seed": 139
+},
+{
+"id": "16287311",
+"title": "Pirate Phonk 2.0",
+"bpm": 128,
+"key": "F minor",
+"genre": "House phonk",
+"obj": "chest",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#5a2d14",
+"#ffc60a",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 28.0,
+"el": 18.0,
+"fill": 0.627,
+"seed": 140,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "16275701",
+"title": "Tokyo Night City",
+"bpm": 98,
+"key": "F# minor",
+"genre": "Synthwave",
+"obj": "lantern",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "arch",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.94,
+"seed": 141
+},
+{
+"id": "16266459",
+"title": "Pirate Phonk",
+"bpm": 128,
+"key": "A minor",
+"genre": "House phonk",
+"obj": "boat",
+"arg": "x",
+"pal": [
+"#0f4c5c",
+"#f7f5f0",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"satin",
+"gloss"
+],
+"stage": "sea",
+"lay": "spine",
+"az": 22.0,
+"el": 16.0,
+"fill": 0.46,
+"seed": 142,
+"sink": 0.28,
+"shift": [
+0.12,
+0.0
+]
+},
+{
+"id": "16248751",
+"title": "Cyber Zoro",
+"bpm": 126,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "katanas",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#17161b",
+"#ffc60a",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.76,
+"seed": 143,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "16228184",
+"title": "Nami One Piece",
+"bpm": 106,
+"key": "E minor",
+"genre": "Synthwave",
+"obj": "citrus",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ff5a1f",
+"#0b5d3b",
+"#f7f5f0",
+"#0b5d3b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 20.0,
+"el": 12.0,
+"fill": 0.608,
+"seed": 144,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "16190905",
+"title": "One Piece",
+"bpm": 86,
+"key": "Db major",
+"genre": "Synthwave",
+"obj": "puzzle",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.5888,
+"seed": 145,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "16168733",
+"title": "Just Wanna Fight",
+"bpm": 136,
+"key": "F# minor",
+"genre": "Jersey drill",
+"obj": "bell",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 146
+},
+{
+"id": "16160739",
+"title": "Cyber Party",
+"bpm": 148,
+"key": "Eb minor",
+"genre": "Jersey drill",
+"obj": "disco",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#f7f5f0",
+"#b9bec7",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "grad",
+"lay": "swiss",
+"az": 0.0,
+"el": 2.0,
+"fill": 0.589,
+"seed": 147,
+"grad": [
+"#2a0a3d",
+"#5b2bd9",
+"#ff3d7f",
+"#ffc60a"
+],
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "16138364",
+"title": "Cyber Rock",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "rock",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#b9bec7",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"chrome",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 25.0,
+"el": 12.0,
+"fill": 0.627,
+"seed": 148,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "16117759",
+"title": "TGIF",
+"bpm": 126,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "balloon",
+"arg": "TG/IF",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#f7f5f0",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.5599999999999999,
+"seed": 149,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "16099355",
+"title": "CyberPhonk Z",
+"bpm": 148,
+"key": "D minor",
+"genre": "Jersey drill",
+"obj": "bolt",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#2b4bff",
+"#f7f5f0",
+"#e3210c",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "scan",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 150
+},
+{
+"id": "16088821",
+"title": "import numpy as np",
+"bpm": 96,
+"key": "C minor",
+"genre": "Synthwave",
+"obj": "cubes",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#2b4bff",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 35.0,
+"el": 26.0,
+"fill": 0.6,
+"seed": 151,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "16077445",
+"title": "CyberPhonk 3.0",
+"bpm": 128,
+"key": "G minor",
+"genre": "House phonk",
+"obj": "cowbell",
+"arg": "3",
+"pal": [
+"#ffc9a0",
+"#2b4bff",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 152,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "16066585",
+"title": "Cyber Drifter",
+"bpm": 150,
+"key": "F minor",
+"genre": "Drift phonk",
+"obj": "wheel",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#b9bec7",
+"#e3210c",
+"#f7f5f0",
+"#e3210c"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 26.0,
+"el": 8.0,
+"fill": 0.5704,
+"seed": 153,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "16047291",
+"title": "Just Wanna Gun",
+"bpm": 136,
+"key": "Eb minor",
+"genre": "Jersey drill",
+"obj": "banana",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ffc60a",
+"#5a2d14",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 8.0,
+"el": 8.0,
+"fill": 0.62,
+"seed": 154,
+"roll": 38.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "16038003",
+"title": "CyberPhonk X",
+"bpm": 128,
+"key": "D minor",
+"genre": "House phonk",
+"obj": "shuriken",
+"arg": "",
+"pal": [
+"#e3210c",
+"#b9bec7",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.627,
+"seed": 155,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "16027725",
+"title": "CyberPhonk 2.0",
+"bpm": 128,
+"key": "C minor",
+"genre": "House phonk",
+"obj": "cowbell",
+"arg": "2",
+"pal": [
+"#c8e86a",
+"#ff3d7f",
+"#2b4bff",
+"#17161b",
+"#17161b"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 156
+},
+{
+"id": "16017383",
+"title": "Nuke Girl",
+"bpm": 90,
+"key": "G minor",
+"genre": "Cyberpunk trap",
+"obj": "barrel",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#17161b",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 25.0,
+"el": 12.0,
+"fill": 0.57,
+"seed": 157,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "16006752",
+"title": "Cyber Flex",
+"bpm": 140,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "dumbbell",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#b9bec7",
+"#b9bec7",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 24.0,
+"el": 16.0,
+"fill": 0.646,
+"seed": 158,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "15996050",
+"title": "CyberPhonk",
+"bpm": 150,
+"key": "E minor",
+"genre": "House phonk",
+"obj": "cowbell",
+"arg": "1",
+"pal": [
+"#ff5a1f",
+"#f7f5f0",
+"#17161b",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "pattern",
+"lay": "gal",
+"az": 35,
+"el": 38,
+"fill": 0.64,
+"seed": 159,
+"zoom": 3.2
+},
+{
+"id": "15969636",
+"title": "Edgerunner",
+"bpm": 110,
+"key": "D minor",
+"genre": "Synthwave",
+"obj": "stairs",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 28.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 160
+},
+{
+"id": "15968535",
+"title": "Cyber Samurai",
+"bpm": 125,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "katanasun",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.644,
+"seed": 161,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "15957019",
+"title": "Just Wanna Phonk",
+"bpm": 148,
+"key": "E minor",
+"genre": "Jersey drill",
+"obj": "cassette",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#ff5a1f",
+"#f7f5f0",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.646,
+"seed": 162,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "15956090",
+"title": "SUPRA",
+"bpm": 148,
+"key": "Eb minor",
+"genre": "Jersey drill",
+"obj": "tail",
+"arg": "supra",
+"pal": [
+"#7a0c14",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "mag",
+"az": 0.0,
+"el": 5.0,
+"fill": 0.86,
+"seed": 163
+},
+{
+"id": "15940173",
+"title": "Miami Vice City",
+"bpm": 140,
+"key": "A minor",
+"genre": "Synthwave",
+"obj": "shades",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 24.0,
+"el": 12.0,
+"fill": 0.6624,
+"seed": 164,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "15926674",
+"title": "X Corp Agent",
+"bpm": 125,
+"key": "C minor",
+"genre": "Cyberpunk trap",
+"obj": "briefcase",
+"arg": "",
+"pal": [
+"#b9bec7",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 25.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 165
+},
+{
+"id": "15908636",
+"title": "Cyber Ninja",
+"bpm": 126,
+"key": "Eb minor",
+"genre": "Cyberpunk trap",
+"obj": "shuriken",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#b9bec7",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "slice",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 166
+},
+{
+"id": "15896925",
+"title": "Jersey Phonk Drill",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "jersey",
+"arg": "148",
+"pal": [
+"#ff5a1f",
+"#2b4bff",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.7,
+"seed": 167,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "15880417",
+"title": "BMW E30",
+"bpm": 148,
+"key": "E minor",
+"genre": "Jersey drill",
+"obj": "tail",
+"arg": "e30",
+"pal": [
+"#2b4bff",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "edge",
+"az": 0.0,
+"el": 5.0,
+"fill": 0.86,
+"seed": 168
+},
+{
+"id": "15876378",
+"title": "SKYLINE",
+"bpm": 148,
+"key": "E minor",
+"genre": "Cyberpunk phonk",
+"obj": "tail",
+"arg": "gtr",
+"pal": [
+"#5b2bd9",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "gald",
+"az": -18.0,
+"el": 8.0,
+"fill": 0.86,
+"seed": 169
+},
+{
+"id": "15868597",
+"title": "MUSTANG",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "tail",
+"arg": "mustang",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "corner",
+"az": 0.0,
+"el": 5.0,
+"fill": 0.86,
+"seed": 170
+},
+{
+"id": "15845154",
+"title": "GTR",
+"bpm": 148,
+"key": "F minor",
+"genre": "Jersey drill",
+"obj": "tail",
+"arg": "gtr",
+"pal": [
+"#14206e",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "mag",
+"az": 0.0,
+"el": 5.0,
+"fill": 1.5,
+"seed": 171
+},
+{
+"id": "15826574",
+"title": "Utopia",
+"bpm": 121,
+"key": "G minor",
+"genre": "Synthwave",
+"obj": "island",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#0b5d3b",
+"#5a2d14",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 25.0,
+"el": 16.0,
+"fill": 0.576,
+"seed": 172,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "15807005",
+"title": "Just Wanna Kill",
+"bpm": 106,
+"key": "F minor",
+"genre": "Cyberpunk trap",
+"obj": "target",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.608,
+"seed": 173,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "15784882",
+"title": "Just Wanna Flex",
+"bpm": 148,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "dumbbell",
+"arg": "hex",
+"pal": [
+"#ff3d7f",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 24.0,
+"el": 16.0,
+"fill": 0.94,
+"seed": 174
+},
+{
+"id": "15768827",
+"title": "Leo Messi",
+"bpm": 149,
+"key": "B minor",
+"genre": "Jersey club synthwave",
+"obj": "soccer",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#2b4bff",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.58,
+"seed": 175,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "15756797",
+"title": "Just Wanna Death Race",
+"bpm": 148,
+"key": "F minor",
+"genre": "Cyberpunk phonk",
+"obj": "flag",
+"arg": "",
+"pal": [
+"#08080c",
+"#f7f5f0",
+"#17161b",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 176
+},
+{
+"id": "15739906",
+"title": "Just Wanna Swag",
+"bpm": 148,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "shades",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 24.0,
+"el": 12.0,
+"fill": 0.72,
+"seed": 177,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "15726873",
+"title": "Just Wanna Space",
+"bpm": 151,
+"key": "A minor",
+"genre": "Cyberpunk phonk",
+"obj": "planet",
+"arg": "",
+"pal": [
+"#0a1030",
+"#ff5a1f",
+"#e8d3b0",
+"#ff3d7f",
+"#e8d3b0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 14.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 178
+},
+{
+"id": "15715611",
+"title": "Just Wanna Tesla",
+"bpm": 148,
+"key": "D minor",
+"genre": "Cyberpunk phonk",
+"obj": "plug",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#b9bec7",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 12.0,
+"el": 10.0,
+"fill": 0.6624,
+"seed": 179,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "15689815",
+"title": "Viper Valorant",
+"bpm": 150,
+"key": "D minor",
+"genre": "Cyberpunk trap",
+"obj": "snake",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#c8e86a",
+"#17161b",
+"#ffc60a",
+"#c8e86a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 10.0,
+"el": 12.0,
+"fill": 0.646,
+"seed": 180,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "15687176",
+"title": "Just Wanna W",
+"bpm": 148,
+"key": "Eb minor",
+"genre": "Cyberpunk phonk",
+"obj": "trophy",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6649999999999999,
+"seed": 181,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "15668270",
+"title": "Just Wanna Race",
+"bpm": 148,
+"key": "E minor",
+"genre": "Cyberpunk phonk",
+"obj": "car",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ff5a1f",
+"#17161b",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 38.0,
+"el": 12.0,
+"fill": 0.703,
+"seed": 182,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "15647655",
+"title": "Just Wanna Drift",
+"bpm": 148,
+"key": "E minor",
+"genre": "Drift phonk",
+"obj": "wheel",
+"arg": "",
+"pal": [
+"#e3210c",
+"#b9bec7",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "engrave",
+"az": 26.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 183
+},
+{
+"id": "15618931",
+"title": "Just Wanna Punk",
+"bpm": 148,
+"key": "G minor",
+"genre": "Jersey drill",
+"obj": "pin",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#b9bec7",
+"#ff3d7f",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.76,
+"seed": 184,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "15589499",
+"title": "No Way Back",
+"bpm": 150,
+"key": "E minor",
+"genre": "Cyberpunk trap",
+"obj": "door",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 18.0,
+"el": 6.0,
+"fill": 0.6624,
+"seed": 185,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "15578526",
+"title": "Mafia",
+"bpm": 148,
+"key": "B minor",
+"genre": "Jersey drill",
+"obj": "fedora",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#5a2d14",
+"#17161b",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"velvet",
+"satin",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 20.0,
+"el": 16.0,
+"fill": 0.6649999999999999,
+"seed": 186,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "15561632",
+"title": "Genshin",
+"bpm": 150,
+"key": "E minor",
+"genre": "Japanese trap",
+"obj": "lotus",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#f3b9c8",
+"#ff3d7f",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "mag",
+"az": 10.0,
+"el": 48.0,
+"fill": 0.6839999999999999,
+"seed": 187,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "15543234",
+"title": "Cyberpunk Dystopia",
+"bpm": 148,
+"key": "C minor",
+"genre": "Jersey drill",
+"obj": "towers",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "scan",
+"az": 30.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 188
+},
+{
+"id": "15532263",
+"title": "Princess Grahhh",
+"bpm": 148,
+"key": "E minor",
+"genre": "Club house",
+"obj": "crown",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#ffc60a",
+"#ff3d7f",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 20.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 189
+},
+{
+"id": "15514517",
+"title": "Chill",
+"bpm": 128,
+"key": "Eb minor",
+"genre": "Club house",
+"obj": "ice",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#8fd0ee",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 25.0,
+"el": 16.0,
+"fill": 0.64,
+"seed": 190,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "15479947",
+"title": "Mando",
+"bpm": 150,
+"key": "F# minor",
+"genre": "Club house",
+"obj": "pod",
+"arg": "",
+"pal": [
+"#e8d3b0",
+"#f7f5f0",
+"#e8d3b0",
+"#c8e86a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 10.0,
+"el": 12.0,
+"fill": 0.64,
+"seed": 191,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "15479236",
+"title": "The Last Of Us",
+"bpm": 140,
+"key": "F minor",
+"genre": "Trap",
+"obj": "mushroom",
+"arg": "",
+"pal": [
+"#5c6b2a",
+"#ff5a1f",
+"#f2eadb",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.644,
+"seed": 192,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "15412255",
+"title": "GodDamn",
+"bpm": 126,
+"key": "Db minor",
+"genre": "Trap",
+"obj": "bolt",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 193,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "15398849",
+"title": "Spyder Dance",
+"bpm": 148,
+"key": "B minor",
+"genre": "Club house",
+"obj": "web",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.6649999999999999,
+"seed": 194,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "15398734",
+"title": "Tokyo Dance",
+"bpm": 140,
+"key": "G minor",
+"genre": "Tech house",
+"obj": "fan",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#ffc60a",
+"#e3210c",
+"#17161b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 8.0,
+"el": 6.0,
+"fill": 0.6624,
+"seed": 195,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "15398654",
+"title": "Summer Vibes",
+"bpm": 128,
+"key": "D minor",
+"genre": "Club house",
+"obj": "umbrella",
+"arg": "",
+"pal": [
+"#e8d3b0",
+"#ff5a1f",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "gal",
+"az": 18.0,
+"el": 68.0,
+"fill": 0.7,
+"seed": 196,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "15392564",
+"title": "Scarlett Lamborghini",
+"bpm": 128,
+"key": "G minor",
+"genre": "Club house",
+"obj": "car",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 38.0,
+"el": 12.0,
+"fill": 0.703,
+"seed": 197,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "15391748",
+"title": "Joker Dance",
+"bpm": 90,
+"key": "A# minor",
+"genre": "Club house",
+"obj": "cards",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#5b2bd9",
+"#17161b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.627,
+"seed": 198,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "15391482",
+"title": "Captain Marvel",
+"bpm": 128,
+"key": "E minor",
+"genre": "Club house",
+"obj": "star",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 16.0,
+"el": 8.0,
+"fill": 0.6072000000000001,
+"seed": 199,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "15391142",
+"title": "cyberpsycho",
+"bpm": 154,
+"key": "B minor",
+"genre": "Cyberpunk trap",
+"obj": "eye",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#ff3d7f",
+"#14206e",
+"#f7f5f0",
+"#ff3d7f"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.5509999999999999,
+"seed": 200,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "15391031",
+"title": "This is the way",
+"bpm": 126,
+"key": "C# minor",
+"genre": "Trap",
+"obj": "signpost",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#f7f5f0",
+"#17161b",
+"#5a2d14",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.74,
+"seed": 201,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "14643816",
+"title": "Night Dance",
+"bpm": 128,
+"key": "E minor",
+"genre": "Club house",
+"obj": "disco",
+"arg": "",
+"pal": [
+"#14206e",
+"#8fd0ee",
+"#ff3d7f",
+"#ffc60a",
+"#8fd0ee"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 0.0,
+"el": 2.0,
+"fill": 0.94,
+"seed": 202
+},
+{
+"id": "14595235",
+"title": "One Night Stand",
+"bpm": 128,
+"key": "F minor",
+"genre": "Club house",
+"obj": "lamp",
+"arg": "table",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#5a2d14",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.76,
+"seed": 203,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "14587624",
+"title": "Bebe Rexha Type Beat",
+"bpm": 140,
+"key": "E minor",
+"genre": "Bass house",
+"obj": "lipstick",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.644,
+"seed": 204,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "14533739",
+"title": "Crazy Night",
+"bpm": 140,
+"key": "F minor",
+"genre": "Club house",
+"obj": "marbles",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#ff3d7f",
+"#ffc60a",
+"#3fc6c6",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 20.0,
+"el": 20.0,
+"fill": 0.6839999999999999,
+"seed": 205,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "14483000",
+"title": "Chainsaw Devil",
+"bpm": 140,
+"key": "F minor",
+"genre": "Club house",
+"obj": "gear",
+"arg": "",
+"pal": [
+"#e3210c",
+"#b9bec7",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"chrome",
+"metal",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.66,
+"seed": 206,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "14435255",
+"title": "Thanos Burn The World",
+"bpm": 140,
+"key": "B minor",
+"genre": "Club house",
+"obj": "globe",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#ff5a1f",
+"#17161b",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 207
+},
+{
+"id": "14405381",
+"title": "Final Rumbl",
+"bpm": 135,
+"key": "F minor",
+"genre": "Trap",
+"obj": "dice",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 25.0,
+"el": 18.0,
+"fill": 0.589,
+"seed": 208,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "14342926",
+"title": "Drugs",
+"bpm": 125,
+"key": "A# minor",
+"genre": "Club house",
+"obj": "pills",
+"arg": "one",
+"pal": [
+"#8fd0ee",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.646,
+"seed": 209,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "14310335",
+"title": "Lover",
+"bpm": 120,
+"key": "Ab minor",
+"genre": "Club house",
+"obj": "ring",
+"arg": "",
+"pal": [
+"#c4475f",
+"#ffc60a",
+"#8fd0ee",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 24.0,
+"el": 10.0,
+"fill": 0.6256,
+"seed": 210,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "14309875",
+"title": "Dancing Dead",
+"bpm": 135,
+"key": "B minor",
+"genre": "Jersey drill",
+"obj": "ghost",
+"arg": "2",
+"pal": [
+"#ff5a1f",
+"#f7f5f0",
+"#17161b",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.496,
+"seed": 211,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "13382494",
+"title": "Football Party",
+"bpm": 128,
+"key": "F major",
+"genre": "Club house",
+"obj": "soccer",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "module",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 212
+},
+{
+"id": "13175871",
+"title": "Best Day",
+"bpm": 128,
+"key": "B minor",
+"genre": "Club house",
+"obj": "daisy",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#ff5a1f",
+"#0b5d3b",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 213
+},
+{
+"id": "13145511",
+"title": "Halloween Party",
+"bpm": 140,
+"key": "F minor",
+"genre": "Club house",
+"obj": "pumpkin",
+"arg": "",
+"pal": [
+"#2a0a3d",
+"#ff5a1f",
+"#0b5d3b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 10.0,
+"el": 10.0,
+"fill": 0.627,
+"seed": 214,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "13117227",
+"title": "Christmas Murder",
+"bpm": 128,
+"key": "C# minor",
+"genre": "Trap",
+"obj": "bauble",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "mag",
+"az": 20.0,
+"el": 8.0,
+"fill": 0.57,
+"seed": 215,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "13107603",
+"title": "MOVE",
+"bpm": 128,
+"key": "B minor",
+"genre": "Club house",
+"obj": "arrow",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "module",
+"az": 25.0,
+"el": 18.0,
+"fill": 0.94,
+"seed": 216
+},
+{
+"id": "13086139",
+"title": "Madara Uchiha",
+"bpm": 134,
+"key": "D minor",
+"genre": "Hard trap",
+"obj": "fan",
+"arg": "sun",
+"pal": [
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#17161b",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 8.0,
+"el": 6.0,
+"fill": 0.72,
+"seed": 217,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "13024167",
+"title": "Smokin' Dope",
+"bpm": 150,
+"key": "A# minor",
+"genre": "Hard trap",
+"obj": "cig",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#ff5a1f",
+"#17161b",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 25.0,
+"el": 24.0,
+"fill": 0.64,
+"seed": 218,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "13024086",
+"title": "W",
+"bpm": 152,
+"key": "C minor",
+"genre": "Trap",
+"obj": "balloon",
+"arg": "W",
+"pal": [
+"#ffc60a",
+"#2b4bff",
+"#2b4bff",
+"#2b4bff",
+"#2b4bff"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.6649999999999999,
+"seed": 219,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "13024011",
+"title": "Hype",
+"bpm": 156,
+"key": "C minor",
+"genre": "Trap",
+"obj": "balloon",
+"arg": "HY/PE",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.644,
+"seed": 220,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "13023944",
+"title": "Take Me!",
+"bpm": 128,
+"key": "C# minor",
+"genre": "Club house",
+"obj": "ufo",
+"arg": "nobeam",
+"pal": [
+"#ff3d7f",
+"#b9bec7",
+"#ffc60a",
+"#c8e86a",
+"#111114"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 10.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 221
+},
+{
+"id": "13016213",
+"title": "L",
+"bpm": 158,
+"key": "C minor",
+"genre": "Trap",
+"obj": "balloon",
+"arg": "L",
+"pal": [
+"#b9bec7",
+"#e3210c",
+"#e3210c",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.7,
+"seed": 222,
+"roll": 12.0,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "13016136",
+"title": "Satoru Gojo",
+"bpm": 162,
+"key": "A minor",
+"genre": "Trap",
+"obj": "infinity",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#2b4bff",
+"#f7f5f0",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.5599999999999999,
+"seed": 223,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "13015916",
+"title": "Kaneki 2",
+"bpm": 158,
+"key": "B minor",
+"genre": "Trap",
+"obj": "eye",
+"arg": "",
+"pal": [
+"#e3210c",
+"#e3210c",
+"#08080c",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "arch",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 224
+},
+{
+"id": "13015698",
+"title": "Resident Evil",
+"bpm": 131,
+"key": "B minor",
+"genre": "Trap",
+"obj": "umbrella",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#f7f5f0",
+"#5a2d14",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "corner",
+"az": 18.0,
+"el": 72.0,
+"fill": 0.7,
+"seed": 225,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "12207241",
+"title": "Vodka",
+"bpm": 128,
+"key": "E minor",
+"genre": "Club house",
+"obj": "shots",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#8fd0ee",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 14.0,
+"el": 12.0,
+"fill": 0.76,
+"seed": 226,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "12197191",
+"title": "Cyber Pussy",
+"bpm": 128,
+"key": "E minor",
+"genre": "Cyberpunk trap",
+"obj": "cat",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#b9bec7",
+"#ff3d7f",
+"#17161b",
+"#111114"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 15.0,
+"el": 8.0,
+"fill": 0.5888,
+"seed": 227,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "12170011",
+"title": "DRUNK",
+"bpm": 128,
+"key": "G minor",
+"genre": "Club house",
+"obj": "bottle",
+"arg": "XXX",
+"pal": [
+"#d99a2b",
+"#0b5d3b",
+"#f7f5f0",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.74,
+"seed": 228,
+"roll": 34.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "12135719",
+"title": "Mid + Ratio",
+"bpm": 108,
+"key": "G minor",
+"genre": "Guitar trap",
+"obj": "spiral",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#ff5a1f",
+"#14206e",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.608,
+"seed": 229,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "12124456",
+"title": "Kaneki Ken",
+"bpm": 131,
+"key": "B minor",
+"genre": "Hard trap",
+"obj": "eye",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#08080c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.58,
+"seed": 230,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "12110366",
+"title": "Good Vibes",
+"bpm": 128,
+"key": "B minor",
+"genre": "Club house",
+"obj": "smiley",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.57,
+"seed": 231,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "12103091",
+"title": "Champagne",
+"bpm": 128,
+"key": "F minor",
+"genre": "Club house",
+"obj": "coupe",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#0b5d3b",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.646,
+"seed": 232,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "12082598",
+"title": "SUMMER",
+"bpm": 128,
+"key": "D minor",
+"genre": "Club house",
+"obj": "melon",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#0b5d3b",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.6256,
+"seed": 233,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "12063167",
+"title": "Night Party",
+"bpm": 128,
+"key": "D minor",
+"genre": "Club house",
+"obj": "popper",
+"arg": "",
+"pal": [
+"#14206e",
+"#e3210c",
+"#ffc60a",
+"#2b4bff",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 234
+},
+{
+"id": "12024590",
+"title": "BEAUTY",
+"bpm": 128,
+"key": "A minor",
+"genre": "Club house",
+"obj": "lipstick",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#ff3d7f",
+"#17161b",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 235
+},
+{
+"id": "11940208",
+"title": "why so serious",
+"bpm": 152,
+"key": "C# minor",
+"genre": "Trap",
+"obj": "clownnose",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#e3210c",
+"#c8e86a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.6649999999999999,
+"seed": 236,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "11930051",
+"title": "Fake Gucci",
+"bpm": 154,
+"key": "B minor",
+"genre": "Trap",
+"obj": "bag",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e8d3b0",
+"#e3210c",
+"#ffc60a",
+"#e8d3b0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 22.0,
+"el": 10.0,
+"fill": 0.5704,
+"seed": 237,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "11883202",
+"title": "beat with hook",
+"bpm": 95,
+"key": "D# minor",
+"genre": "Guitar trap",
+"obj": "hook",
+"arg": "",
+"pal": [
+"#3fc6c6",
+"#b9bec7",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.74,
+"seed": 238,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11849134",
+"title": "Forget",
+"bpm": 154,
+"key": "D minor",
+"genre": "Guitar trap",
+"obj": "eraser",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#ff3d7f",
+"#f7f5f0",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 22.0,
+"el": 20.0,
+"fill": 0.589,
+"seed": 239,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "11837289",
+"title": "SAMURAI",
+"bpm": 90,
+"key": "A# minor",
+"genre": "Japanese trap",
+"obj": "katanasun",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#e3210c",
+"#ffc60a",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 240
+},
+{
+"id": "11810006",
+"title": "Pain Akatsuki",
+"bpm": 126,
+"key": "F# minor",
+"genre": "Trap",
+"obj": "cloud",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.528,
+"seed": 241,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11778613",
+"title": "GLOCK",
+"bpm": 142,
+"key": "F# minor",
+"genre": "Trap",
+"obj": "clock",
+"arg": "9:19",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#17161b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.66,
+"seed": 242,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "11723553",
+"title": "Stranger Drake",
+"bpm": 136,
+"key": "E minor",
+"genre": "Trap",
+"obj": "duck",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ffc60a",
+"#ff5a1f",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "corner",
+"az": -28.0,
+"el": 14.0,
+"fill": 0.5,
+"seed": 243,
+"sink": 0.3,
+"shift": [
+0,
+-0.009
+]
+},
+{
+"id": "11713441",
+"title": "Darth Vader",
+"bpm": 175,
+"key": "B minor",
+"genre": "Hip hop",
+"obj": "saber",
+"arg": "",
+"pal": [
+"#7a0c14",
+"#e3210c",
+"#b9bec7",
+"#f7f5f0",
+"#b9bec7"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "night",
+"lay": "edge",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.86,
+"seed": 244,
+"roll": 38.0
+},
+{
+"id": "11671368",
+"title": "KAWAII",
+"bpm": 90,
+"key": "Bb minor",
+"genre": "Club house",
+"obj": "cat",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#f7f5f0",
+"#17161b",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 15.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 245,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11650567",
+"title": "chaos",
+"bpm": 150,
+"key": "B minor",
+"genre": "Hard trap",
+"obj": "tangle",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#2b4bff",
+"#f7f5f0",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.66,
+"seed": 246,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "11594645",
+"title": "RRRRGGGGGH",
+"bpm": 120,
+"key": "E minor",
+"genre": "Rage",
+"obj": "balloon",
+"arg": "RR/GH",
+"pal": [
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": -10.0,
+"el": 5.0,
+"fill": 0.6649999999999999,
+"seed": 247,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "11573446",
+"title": "Commander",
+"bpm": 150,
+"key": "B minor",
+"genre": "Trap",
+"obj": "king",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#17161b",
+"#ffc60a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.6808000000000001,
+"seed": 248,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "11558089",
+"title": "Jack Harlow",
+"bpm": 110,
+"key": "A major",
+"genre": "Club house",
+"obj": "basketball",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#ff5a1f",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 25.0,
+"el": 12.0,
+"fill": 0.532,
+"seed": 249,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "11547308",
+"title": "Mikasa Ackerman",
+"bpm": 139,
+"key": "C minor",
+"genre": "Trap",
+"obj": "scarf",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#e3210c",
+"#e3210c",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"velvet",
+"velvet",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 250
+},
+{
+"id": "11534507",
+"title": "FLOW",
+"bpm": 128,
+"key": "G# minor",
+"genre": "Hip hop",
+"obj": "ribbons",
+"arg": "",
+"pal": [
+"#3fc6c6",
+"#2b4bff",
+"#f7f5f0",
+"#ff3d7f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 14.0,
+"el": 12.0,
+"fill": 0.6808000000000001,
+"seed": 251,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "11484224",
+"title": "Cat Woman",
+"bpm": 90,
+"key": "C# minor",
+"genre": "Club house",
+"obj": "cat",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#17161b",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 15.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 252
+},
+{
+"id": "11474888",
+"title": "Scarlet Witch",
+"bpm": 180,
+"key": "B minor",
+"genre": "Trap",
+"obj": "witchhat",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"velvet",
+"satin",
+"metal"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.6649999999999999,
+"seed": 253,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "11436167",
+"title": "Madness",
+"bpm": 150,
+"key": "G minor",
+"genre": "Trap",
+"obj": "hypno",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.608,
+"seed": 254,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "11427945",
+"title": "Dr Strange",
+"bpm": 150,
+"key": "G minor",
+"genre": "Hip hop",
+"obj": "rings",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#0b5d3b",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.66,
+"seed": 255,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11416769",
+"title": "You Were Just A Child",
+"bpm": 140,
+"key": "D major",
+"genre": "Drill",
+"obj": "blocks",
+"arg": "YOU",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 18.0,
+"el": 14.0,
+"fill": 0.552,
+"seed": 256,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "11386885",
+"title": "Moon Knight",
+"bpm": 150,
+"key": "C# minor",
+"genre": "Trap",
+"obj": "moon",
+"arg": "",
+"pal": [
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"matte",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "engrave",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 257
+},
+{
+"id": "11361205",
+"title": "Idontneedyou",
+"bpm": 160,
+"key": "A minor",
+"genre": "R&B",
+"obj": "plug",
+"arg": "",
+"pal": [
+"#c9b8ff",
+"#ff3d7f",
+"#f7f5f0",
+"#17161b",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 12.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 258
+},
+{
+"id": "11349944",
+"title": "F*** The World",
+"bpm": 150,
+"key": "F minor",
+"genre": "Guitar trap",
+"obj": "globe",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#2b4bff",
+"#0b5d3b",
+"#17161b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.6649999999999999,
+"seed": 259,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "11340380",
+"title": "420",
+"bpm": 140,
+"key": "D minor",
+"genre": "Hip hop",
+"obj": "clock",
+"arg": "4:20",
+"pal": [
+"#0b5d3b",
+"#c8e86a",
+"#f7f5f0",
+"#0b5d3b",
+"#c8e86a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.66,
+"seed": 260,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "11329345",
+"title": "pussy talk",
+"bpm": 90,
+"key": "F minor",
+"genre": "Hip hop",
+"obj": "cat",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#c8e86a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 15.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 261,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11310234",
+"title": "Sad Dance",
+"bpm": 110,
+"key": "D# minor",
+"genre": "Club house",
+"obj": "cloud",
+"arg": "rain",
+"pal": [
+"#b9bec7",
+"#f7f5f0",
+"#2b4bff",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.6072000000000001,
+"seed": 262,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "11284713",
+"title": "Vibe",
+"bpm": 128,
+"key": "F minor",
+"genre": "Guitar trap",
+"obj": "lava",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#ff3d7f",
+"#b9bec7",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.76,
+"seed": 263,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11271260",
+"title": "Maniac",
+"bpm": 128,
+"key": "F minor",
+"genre": "Trap",
+"obj": "smiley",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#ffc60a",
+"#17161b",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 264
+},
+{
+"id": "11271227",
+"title": "SHAMAN",
+"bpm": 128,
+"key": "D# minor",
+"genre": "Trap",
+"obj": "mushroom",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#2b4bff",
+"#f7f5f0",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "arch",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 265
+},
+{
+"id": "11260689",
+"title": "Timeless",
+"bpm": 90,
+"key": "B minor",
+"genre": "R&B",
+"obj": "hourglass",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#5a2d14",
+"#ffc60a",
+"#f7f5f0",
+"#5a2d14"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.6649999999999999,
+"seed": 266,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "11241051",
+"title": "Money Talk $$",
+"bpm": 145,
+"key": "C minor",
+"genre": "Rage",
+"obj": "coins",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#5a2d14",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 22.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 267
+},
+{
+"id": "11203473",
+"title": "NUCLEAR",
+"bpm": 120,
+"key": "A minor",
+"genre": "Trap",
+"obj": "barrel",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#ffc60a",
+"#17161b",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 25.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 268
+},
+{
+"id": "11191865",
+"title": "NEEDY",
+"bpm": 140,
+"key": "A minor",
+"genre": "R&B",
+"obj": "heart",
+"arg": "",
+"pal": [
+"#e3210c",
+"#ff3d7f",
+"#f7f5f0",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "echo",
+"az": 10.0,
+"el": 4.0,
+"fill": 0.94,
+"seed": 269
+},
+{
+"id": "11143689",
+"title": "No More",
+"bpm": 146,
+"key": "G major",
+"genre": "Trap",
+"obj": "barrier",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.627,
+"seed": 270,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "11133693",
+"title": "Unity",
+"bpm": 146,
+"key": "D major",
+"genre": "Drill",
+"obj": "links",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#e3210c",
+"#2b4bff",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 271
+},
+{
+"id": "11118508",
+"title": "Gotham City",
+"bpm": 144,
+"key": "C# minor",
+"genre": "Guitar trap",
+"obj": "towers",
+"arg": "",
+"pal": [
+"#17161b",
+"#17161b",
+"#b9bec7",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 30.0,
+"el": 14.0,
+"fill": 0.644,
+"seed": 272,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "11110536",
+"title": "Nico Robin",
+"bpm": 144,
+"key": "B minor",
+"genre": "Pop",
+"obj": "daisy",
+"arg": "9",
+"pal": [
+"#ffc60a",
+"#5b2bd9",
+"#ffc60a",
+"#0b5d3b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.646,
+"seed": 273,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "11110144",
+"title": "HUSTLE",
+"bpm": 140,
+"key": "G# minor",
+"genre": "Trap",
+"obj": "grinder",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#5a2d14",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.6256,
+"seed": 274,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "11093039",
+"title": "Exclusive Gremlin",
+"bpm": 89,
+"key": "A# minor",
+"genre": "Trap",
+"obj": "gift",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#5b2bd9",
+"#ffc60a",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 28.0,
+"el": 20.0,
+"fill": 0.608,
+"seed": 275,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "11084454",
+"title": "Iron Man",
+"bpm": 160,
+"key": "F minor",
+"genre": "Trap",
+"obj": "iron",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 25.0,
+"el": 16.0,
+"fill": 0.68,
+"seed": 276,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "11071863",
+"title": "Deadpool",
+"bpm": 127,
+"key": "F major",
+"genre": "Pop",
+"obj": "float",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "top",
+"lay": "mag",
+"az": 22.0,
+"el": 60.0,
+"fill": 0.646,
+"seed": 277,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "11052008",
+"title": "The Batman",
+"bpm": 140,
+"key": "D# minor",
+"genre": "Club house",
+"obj": "towers",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#08080c",
+"#17161b",
+"#b9bec7",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "duo",
+"az": 30.0,
+"el": 14.0,
+"fill": 0.94,
+"seed": 278
+},
+{
+"id": "11017041",
+"title": "PAIN",
+"bpm": 90,
+"key": "G minor",
+"genre": "Hip hop",
+"obj": "cactus",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#0b5d3b",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"satin",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.7,
+"seed": 279,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11006117",
+"title": "PRAY",
+"bpm": 150,
+"key": "",
+"genre": "Drill",
+"obj": "candle",
+"arg": "3",
+"pal": [
+"#7a0c14",
+"#f7f5f0",
+"#ffc60a",
+"#e3210c",
+"#ffc60a"
+],
+"fin": [
+"wax",
+"wax",
+"gloss"
+],
+"stage": "dark",
+"lay": "edge",
+"az": 8.0,
+"el": 8.0,
+"fill": 0.528,
+"seed": 280,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "11005991",
+"title": "World War III",
+"bpm": 120,
+"key": "D# minor",
+"genre": "Trap",
+"obj": "dominoes",
+"arg": "",
+"pal": [
+"#e3210c",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 35.0,
+"el": 18.0,
+"fill": 0.6992,
+"seed": 281,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "11005790",
+"title": "Numb",
+"bpm": 76,
+"key": "A minor",
+"genre": "Rage",
+"obj": "bandaid",
+"arg": "",
+"pal": [
+"#17161b",
+"#f3b9c8",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 282
+},
+{
+"id": "10586777",
+"title": "FAINT",
+"bpm": 120,
+"key": "A# major",
+"genre": "Guitar trap",
+"obj": "ghost",
+"arg": "1",
+"pal": [
+"#c9b8ff",
+"#f7f5f0",
+"#17161b",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.496,
+"seed": 283,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "9741032",
+"title": "Dark Light",
+"bpm": 140,
+"key": "E minor",
+"genre": "Trap",
+"obj": "bulb",
+"arg": "black",
+"pal": [
+"#ffc60a",
+"#ffc60a",
+"#b9bec7",
+"#ff5a1f",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 12.0,
+"el": 4.0,
+"fill": 0.646,
+"seed": 284,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "9721472",
+"title": "FRONTMAN",
+"bpm": 140,
+"key": "F# minor",
+"genre": "Trap",
+"obj": "monolith",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "deco",
+"az": 28.0,
+"el": 10.0,
+"fill": 0.627,
+"seed": 285,
+"sink": 0.25,
+"shift": [
+0,
+-0.036
+]
+},
+{
+"id": "9696095",
+"title": "Bad Bitches",
+"bpm": 174,
+"key": "B minor",
+"genre": "Club house",
+"obj": "cherry",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#0b5d3b",
+"#2b4bff",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "pattern",
+"lay": "gal",
+"az": 35,
+"el": 38,
+"fill": 0.64,
+"seed": 286,
+"zoom": 3.2
+},
+{
+"id": "9677701",
+"title": "Asian Gangster",
+"bpm": 140,
+"key": "C# minor",
+"genre": "Trap",
+"obj": "fan",
+"arg": "",
+"pal": [
+"#e3210c",
+"#08080c",
+"#ffc60a",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 8.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 287
+},
+{
+"id": "9653134",
+"title": "Uzi",
+"bpm": 142,
+"key": "C# minor",
+"genre": "Hard trap",
+"obj": "cactus",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#0b5d3b",
+"#5a2d14",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"satin",
+"satin",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 288
+},
+{
+"id": "9636278",
+"title": "I am WEED",
+"bpm": 76,
+"key": "A minor",
+"genre": "Trap",
+"obj": "leaf",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#0b5d3b",
+"#0b5d3b",
+"#f7f5f0",
+"#0b5d3b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.68,
+"seed": 289,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "9627172",
+"title": "Freedom",
+"bpm": 94,
+"key": "C major",
+"genre": "Guitar trap",
+"obj": "origami",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"satin",
+"satin",
+"satin"
+],
+"stage": "wall",
+"lay": "swiss",
+"az": 25.0,
+"el": 20.0,
+"fill": 0.6839999999999999,
+"seed": 290,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "9603085",
+"title": "Halloween Necromancer",
+"bpm": 120,
+"key": "D minor",
+"genre": "Trap",
+"obj": "pumpkin",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#08080c",
+"#0b5d3b",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "engrave",
+"az": 10.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 291
+},
+{
+"id": "9550166",
+"title": "Sae Byeok",
+"bpm": 162,
+"key": "",
+"genre": "Trap",
+"obj": "shapes",
+"arg": "",
+"pal": [
+"#17161b",
+"#ff3d7f",
+"#ff3d7f",
+"#ff3d7f",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "mag",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.741,
+"seed": 292,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "9550039",
+"title": "Squid Game Rap",
+"bpm": 162,
+"key": "Ab minor",
+"genre": "Trap",
+"obj": "marbles",
+"arg": "",
+"pal": [
+"#8fd8b4",
+"#2b4bff",
+"#e3210c",
+"#ffc60a",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 20.0,
+"el": 20.0,
+"fill": 0.6839999999999999,
+"seed": 293,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "9549916",
+"title": "Squid Game Drill",
+"bpm": 140,
+"key": "Ab minor",
+"genre": "UK drill",
+"obj": "shapes",
+"arg": "",
+"pal": [
+"#ff3d7f",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "bitmap",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.94,
+"seed": 294
+},
+{
+"id": "9549897",
+"title": "Squid Game Trap",
+"bpm": 120,
+"key": "Ab minor",
+"genre": "Trap",
+"obj": "shapes",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#ff3d7f",
+"#f7f5f0",
+"#ff3d7f",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "low",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.7176,
+"seed": 295,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "9549810",
+"title": "JAWS",
+"bpm": 90,
+"key": "C# minor",
+"genre": "Hip hop",
+"obj": "fin",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#0a1030",
+"#2b4bff",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "mag",
+"az": 20.0,
+"el": 5.0,
+"fill": 0.5225,
+"seed": 296,
+"shift": [
+0,
+0.03
+]
+},
+{
+"id": "9549760",
+"title": "DRACARYS",
+"bpm": 150,
+"key": "D minor",
+"genre": "UK drill",
+"obj": "egg",
+"arg": "",
+"pal": [
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "corner",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.64,
+"seed": 297,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "9549703",
+"title": "Tokyo Night",
+"bpm": 100,
+"key": "G minor",
+"genre": "Japanese trap",
+"obj": "torii",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#e3210c",
+"#08080c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "arch",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.94,
+"seed": 298
+},
+{
+"id": "9549587",
+"title": "RYUK",
+"bpm": 90,
+"key": "B minor",
+"genre": "Trap",
+"obj": "apple",
+"arg": "",
+"pal": [
+"#08080c",
+"#e3210c",
+"#5a2d14",
+"#0b5d3b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "dark",
+"lay": "gald",
+"az": 25.0,
+"el": 14.0,
+"fill": 0.6,
+"seed": 299,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "9549461",
+"title": "Innocent",
+"bpm": 128,
+"key": "C minor",
+"genre": "Trap",
+"obj": "pin",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#b9bec7",
+"#f3b9c8",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"chrome",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.722,
+"seed": 300,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "8868943",
+"title": "Cyber Club",
+"bpm": 100,
+"key": "F# minor",
+"genre": "Cyberpunk trap",
+"obj": "disco",
+"arg": "",
+"pal": [
+"#17161b",
+"#3fc6c6",
+"#ff3d7f",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"chrome",
+"chrome",
+"gloss"
+],
+"stage": "cut",
+"lay": "scan",
+"az": 0.0,
+"el": 2.0,
+"fill": 0.94,
+"seed": 301
+},
+{
+"id": "8841401",
+"title": "Bubble Bowl",
+"bpm": 126,
+"key": "E minor",
+"genre": "R&B",
+"obj": "bowl",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#8fd0ee",
+"#ff5a1f",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 15.0,
+"el": 10.0,
+"fill": 0.552,
+"seed": 302,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "8814116",
+"title": "BROOKLYN",
+"bpm": 140,
+"key": "D minor",
+"genre": "Drill",
+"obj": "bridge",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#ff5a1f",
+"#b9bec7",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sea",
+"lay": "spine",
+"az": 35.0,
+"el": 14.0,
+"fill": 0.7544,
+"seed": 303,
+"sink": 0.2,
+"shift": [
+0.12,
+0.0
+]
+},
+{
+"id": "8795993",
+"title": "GRIND",
+"bpm": 181,
+"key": "D# minor",
+"genre": "Hard trap",
+"obj": "grinder",
+"arg": "",
+"pal": [
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 304
+},
+{
+"id": "8779769",
+"title": "Black",
+"bpm": 98,
+"key": "G# minor",
+"genre": "Hard trap",
+"obj": "monolith",
+"arg": "",
+"pal": [
+"#f2eadb",
+"#17161b",
+"#f7f5f0",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 28.0,
+"el": 10.0,
+"fill": 0.608,
+"seed": 305,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "8751663",
+"title": "SCHIZOPHRENIA",
+"bpm": 140,
+"key": "C minor",
+"genre": "Hard trap",
+"obj": "desync",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#ff3d7f",
+"#2b4bff",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "slice",
+"az": 24.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 306
+},
+{
+"id": "8751306",
+"title": "UK NY Drill",
+"bpm": 110,
+"key": "G# minor",
+"genre": "UK drill",
+"obj": "drill",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 12.0,
+"el": 5.0,
+"fill": 0.78,
+"seed": 307,
+"roll": 28.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "8751043",
+"title": "FALL",
+"bpm": 130,
+"key": "B minor",
+"genre": "UK drill",
+"obj": "dominoes",
+"arg": "",
+"pal": [
+"#d99a2b",
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "riso",
+"az": 35.0,
+"el": 18.0,
+"fill": 0.94,
+"seed": 308
+},
+{
+"id": "8735698",
+"title": "HANGOVER",
+"bpm": 164,
+"key": "F# minor",
+"genre": "R&B",
+"obj": "pills",
+"arg": "one",
+"pal": [
+"#f7f5f0",
+"#8fd0ee",
+"#f7f5f0",
+"#e3210c",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 8.0,
+"el": 4.0,
+"fill": 0.94,
+"seed": 309
+},
+{
+"id": "8680847",
+"title": "EVELYN",
+"bpm": 184,
+"key": "B minor",
+"genre": "Guitar trap",
+"obj": "perfume",
+"arg": "EVELYN",
+"pal": [
+"#c9b8ff",
+"#f3b9c8",
+"#ff3d7f",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 18.0,
+"el": 8.0,
+"fill": 0.66,
+"seed": 310,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "8664023",
+"title": "SYLVIE",
+"bpm": 162,
+"key": "D# minor",
+"genre": "Drill",
+"obj": "rose",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#0b5d3b",
+"#f7f5f0",
+"#e3210c"
+],
+"fin": [
+"velvet",
+"satin",
+"gloss"
+],
+"stage": "wall",
+"lay": "gal",
+"az": 10.0,
+"el": 18.0,
+"fill": 0.78,
+"seed": 311,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "8630086",
+"title": "Euro 2020",
+"bpm": 100,
+"key": "D# minor",
+"genre": "Hard trap",
+"obj": "soccer",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#17161b",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.5336,
+"seed": 312,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "8606248",
+"title": "SMOKE",
+"bpm": 140,
+"key": "A minor",
+"genre": "UK drill",
+"obj": "cig",
+"arg": "",
+"pal": [
+"#e3210c",
+"#f7f5f0",
+"#17161b",
+"#e3210c",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "split",
+"az": 25.0,
+"el": 24.0,
+"fill": 0.94,
+"seed": 313
+},
+{
+"id": "8599998",
+"title": "HOT",
+"bpm": 180,
+"key": "B minor",
+"genre": "Club house",
+"obj": "chili",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#0b5d3b",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 15.0,
+"el": 14.0,
+"fill": 0.646,
+"seed": 314,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "8567368",
+"title": "LAMBORGHINI",
+"bpm": 184,
+"key": "F# minor",
+"genre": "Club house",
+"obj": "car",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#ffc60a",
+"#17161b",
+"#17161b",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "mast",
+"az": 38.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 315
+},
+{
+"id": "8550374",
+"title": "BEAT",
+"bpm": 180,
+"key": "G major",
+"genre": "Hard trap",
+"obj": "metronome",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#5a2d14",
+"#f7f5f0",
+"#ffc60a",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 20.0,
+"el": 8.0,
+"fill": 0.6649999999999999,
+"seed": 316,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "8550334",
+"title": "Cyberpunk",
+"bpm": 70,
+"key": "C minor",
+"genre": "Hard trap",
+"obj": "crt",
+"arg": "bars",
+"pal": [
+"#ff3d7f",
+"#ffc60a",
+"#f7f5f0",
+"#17161b",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 24.0,
+"el": 10.0,
+"fill": 0.646,
+"seed": 317,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "8550277",
+"title": "QUEEN",
+"bpm": 100,
+"key": "E minor",
+"genre": "R&B",
+"obj": "queen",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#111114"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 14.0,
+"el": 8.0,
+"fill": 0.94,
+"seed": 318
+},
+{
+"id": "8550252",
+"title": "Cyberwar",
+"bpm": 90,
+"key": "D# minor",
+"genre": "Cyberpunk trap",
+"obj": "joystick",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#ff5a1f",
+"#f7f5f0",
+"#ffc60a",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 28.0,
+"el": 22.0,
+"fill": 0.5888,
+"seed": 319,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "8536963",
+"title": "Last Blood",
+"bpm": 130,
+"key": "G minor",
+"genre": "UK drill",
+"obj": "drop",
+"arg": "1",
+"pal": [
+"#f7f5f0",
+"#e3210c",
+"#f7f5f0",
+"#ffc60a",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "edge",
+"az": 8.0,
+"el": 5.0,
+"fill": 0.528,
+"seed": 320,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "8536887",
+"title": "DEATH",
+"bpm": 127,
+"key": "F# minor",
+"genre": "UK drill",
+"obj": "rose",
+"arg": "",
+"pal": [
+"#17161b",
+"#7a0c14",
+"#5c6b2a",
+"#f7f5f0",
+"#ffffff"
+],
+"fin": [
+"velvet",
+"satin",
+"gloss"
+],
+"stage": "dark",
+"lay": "low",
+"az": 10.0,
+"el": 18.0,
+"fill": 0.7176,
+"seed": 321,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "8536796",
+"title": "FREESTYLE",
+"bpm": 126,
+"key": "C minor",
+"genre": "Club house",
+"obj": "mic",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 18.0,
+"el": 10.0,
+"fill": 0.722,
+"seed": 322,
+"roll": -20.0,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "8523931",
+"title": "NIRVANA",
+"bpm": 140,
+"key": "C# minor",
+"genre": "UK drill",
+"obj": "lotus",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#f3b9c8",
+"#ff3d7f",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 10.0,
+"el": 24.0,
+"fill": 0.72,
+"seed": 323,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "8523884",
+"title": "Bad Girl",
+"bpm": 128,
+"key": "D minor",
+"genre": "UK drill",
+"obj": "cherry",
+"arg": "bomb",
+"pal": [
+"#14206e",
+"#e3210c",
+"#0b5d3b",
+"#ff5a1f",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 12.0,
+"el": 8.0,
+"fill": 0.64,
+"seed": 324,
+"shift": [
+0,
+0
+]
+},
+{
+"id": "8500249",
+"title": "Evil Hymn",
+"bpm": 140,
+"key": "F minor",
+"genre": "UK drill",
+"obj": "pipes",
+"arg": "",
+"pal": [
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"satin",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 14.0,
+"el": 6.0,
+"fill": 0.6624,
+"seed": 325,
+"shift": [
+0.04,
+0.14
+]
+},
+{
+"id": "8374625",
+"title": "Game On",
+"bpm": 140,
+"key": "F# minor",
+"genre": "Hard trap",
+"obj": "joystick",
+"arg": "",
+"pal": [
+"#c9b8ff",
+"#17161b",
+"#b9bec7",
+"#e3210c",
+"#e3210c"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "grid",
+"az": 28.0,
+"el": 22.0,
+"fill": 0.94,
+"seed": 326
+},
+{
+"id": "8337940",
+"title": "RAPSTAR",
+"bpm": 76,
+"key": "D minor",
+"genre": "Guitar trap",
+"obj": "mic2",
+"arg": "",
+"pal": [
+"#5b2bd9",
+"#ffc60a",
+"#f7f5f0",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"metal",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "deco",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.703,
+"seed": 327,
+"shift": [
+0,
+-0.12
+]
+},
+{
+"id": "8291991",
+"title": "savage",
+"bpm": 190,
+"key": "A minor",
+"genre": "Club house",
+"obj": "snake",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17161b",
+"#f7f5f0",
+"#ffc60a",
+"#111114"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "crop",
+"az": 10.0,
+"el": 12.0,
+"fill": 0.94,
+"seed": 328
+},
+{
+"id": "7949789",
+"title": "CLOWN",
+"bpm": 90,
+"key": "Eb major",
+"genre": "Hard trap",
+"obj": "clownnose",
+"arg": "",
+"pal": [
+"#ffc60a",
+"#e3210c",
+"#f7f5f0",
+"#2b4bff",
+"#2b4bff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "right",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.6649999999999999,
+"seed": 329,
+"shift": [
+-0.08,
+-0.08
+]
+},
+{
+"id": "7949687",
+"title": "Jedag Jedug",
+"bpm": 126,
+"key": "G# minor",
+"genre": "Club house",
+"obj": "speaker",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#ff3d7f",
+"#f7f5f0",
+"#17161b",
+"#17161b"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 24.0,
+"el": 8.0,
+"fill": 0.703,
+"seed": 330,
+"shift": [
+0,
+0.1
+]
+},
+{
+"id": "7949534",
+"title": "PTSD",
+"bpm": 140,
+"key": "D# minor",
+"genre": "UK drill",
+"obj": "tangle",
+"arg": "",
+"pal": [
+"#5c6b2a",
+"#f7f5f0",
+"#ff5a1f",
+"#17161b",
+"#ffffff"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "cut",
+"lay": "plate",
+"az": 20.0,
+"el": 10.0,
+"fill": 0.94,
+"seed": 331
+},
+{
+"id": "7949483",
+"title": "ILLUMINATI",
+"bpm": 140,
+"key": "C# minor",
+"genre": "Drill",
+"obj": "pyramid",
+"arg": "",
+"pal": [
+"#14206e",
+"#e8d3b0",
+"#5a2d14",
+"#ffc60a",
+"#e8d3b0"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 28.0,
+"el": 10.0,
+"fill": 0.644,
+"seed": 332,
+"shift": [
+0.12,
+0
+]
+},
+{
+"id": "7949406",
+"title": "TRICK",
+"bpm": 126,
+"key": "C major",
+"genre": "Hard trap",
+"obj": "tophat",
+"arg": "rabbit",
+"pal": [
+"#5b2bd9",
+"#17161b",
+"#e3210c",
+"#f7f5f0",
+"#f7f5f0"
+],
+"fin": [
+"velvet",
+"satin",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.627,
+"seed": 333,
+"shift": [
+0.06,
+-0.1
+]
+},
+{
+"id": "7949350",
+"title": "KATANA",
+"bpm": 90,
+"key": "A# minor",
+"genre": "Japanese trap",
+"obj": "katana",
+"arg": "",
+"pal": [
+"#e3210c",
+"#17161b",
+"#ffc60a",
+"#f7f5f0",
+"#ffc60a"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "wall",
+"lay": "corner",
+"az": 10.0,
+"el": 6.0,
+"fill": 0.84,
+"seed": 334,
+"roll": -34.0,
+"shift": [
+0,
+-0.03
+]
+},
+{
+"id": "7949265",
+"title": "Taj Mahal",
+"bpm": 126,
+"key": "A minor",
+"genre": "Hard trap",
+"obj": "dome",
+"arg": "",
+"pal": [
+"#ffc9a0",
+"#f7f5f0",
+"#ffc60a",
+"#2b4bff",
+"#2b4bff"
+],
+"fin": [
+"satin",
+"metal",
+"gloss"
+],
+"stage": "sea",
+"lay": "corner",
+"az": 22.0,
+"el": 8.0,
+"fill": 0.72,
+"seed": 335,
+"sink": 0.12,
+"grad": [
+"#ffc9a0",
+"#f3b9c8",
+"#c9b8ff"
+],
+"shift": [
+0,
+-0.009
+]
+}
+]

@@ -13,7 +13,7 @@ def mat(*a,**k):
 def mat_(c='#ffffff',metal=0,rough=.3,trans=0,ior=1.45,emit=0,coat=0,sheen=0,sss=0,film=0):
     N[0]+=1; m=bpy.data.materials.new('m%d'%N[0]); m.use_nodes=True; I=m.node_tree.nodes['Principled BSDF'].inputs
     I['Base Color'].default_value=hexc(c); I['Metallic'].default_value=metal; I['Roughness'].default_value=rough; I['Transmission Weight'].default_value=trans; I['IOR'].default_value=ior; I['Coat Weight'].default_value=coat; I['Coat Roughness'].default_value=.05; I['Sheen Weight'].default_value=sheen; I['Subsurface Weight'].default_value=sss; I['Thin Film Thickness'].default_value=film
-    if emit: I['Emission Color'].default_value=hexc(c); I['Emission Strength'].default_value=emit
+    if emit: I['Emission Color'].default_value=hexc(c); I['Emission Strength'].default_value=emit if emit<=1.2 else 1.2+(emit-1.2)*(.1 if c.lower() not in('#ffffff','#fff3df','#fff1cf','#fff3c4','#fff3c9') else .5)
     return m
 FIN=dict(gloss=dict(rough=.16,coat=1),satin=dict(rough=.38,coat=.4),matte=dict(rough=.85),chrome=dict(metal=1,rough=.05),metal=dict(metal=1,rough=.22),glass=dict(trans=1,rough=.02),glow=dict(emit=6),velvet=dict(rough=.8,sheen=1),wax=dict(rough=.4,sss=.25,coat=.2))
 def fin(c,f): return mat('#f4f4f6' if f=='chrome' and c is None else c,**FIN[f])
@@ -52,7 +52,14 @@ def box(sx,sy,sz,l,m,bev=.06,rot=(0,0,0),seg=5):
 def mesh(v,f,m,smooth=True,ang=None):
     d=bpy.data.meshes.new('x'); d.from_pydata(v,[],f); d.update(); o=bpy.data.objects.new('x',d); col().link(o); d.materials.append(m)
     return sm(o,0,ang) if smooth else o
+def crv(P,k=8):
+    Q=[]
+    for i in range(len(P)-1):
+        p0,p1,p2,p3=P[max(0,i-1)],P[i],P[i+1],P[min(len(P)-1,i+2)]
+        for j in range(k): t=j/k; Q.append(tuple(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for a,b,c,d in zip(p0,p1,p2,p3)))
+    return Q+[tuple(P[-1])]
 def lathe(prof,m,l=(0,0,0),rot=(0,0,0),n=128,ang=38,sub=0):
+    if ang>=60 and 4<len(prof)<24: prof=[(max(0,r),z) for r,z in crv(prof)]
     v=[];f=[];k=len(prof)
     for i in range(n):
         a=2*pi*i/n
@@ -61,13 +68,16 @@ def lathe(prof,m,l=(0,0,0),rot=(0,0,0),n=128,ang=38,sub=0):
         j=(i+1)%n
         for q in range(k-1): f.append((i*k+q,j*k+q,j*k+q+1,i*k+q+1))
     o=mesh(v,f,m,True,ang); w=o.modifiers.new('wd','WELD'); w.merge_threshold=.0005; o.modifiers.move(len(o.modifiers)-1,0); o.location=l; o.rotation_euler=rot; return o
-def tube(pts,r,m,cyc=False,res=10,radii=None):
+def tube(pts,r,m,cyc=False,res=10,radii=None,raw=False):
+    if 2<len(pts)<=12 and not cyc and not raw:
+        if radii: radii=[max(.01,x[0]) for x in crv([(q,) for q in radii])]
+        pts=crv([tuple(p) for p in pts])
     c=bpy.data.curves.new('t','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=res; s=c.splines.new('POLY'); s.points.add(len(pts)-1)
     for i,p in enumerate(pts): s.points[i].co=(*p,1); s.points[i].radius=radii[i] if radii else 1
     s.use_cyclic_u=cyc; s.use_smooth=True; c.use_fill_caps=True; o=bpy.data.objects.new('t',c); col().link(o); c.materials.append(m); return o
 def ext(polys,d,m,bev=.04,l=(0,0,0),rot=(0,0,0)):
     """extrude 2D outlines (XZ plane, holes allowed) along Y"""
-    c=bpy.data.curves.new('e','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=max(0,d/2-bev); c.bevel_depth=bev; c.bevel_resolution=4; c.offset=-bev
+    c=bpy.data.curves.new('e','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=max(0,d/2-bev); c.bevel_depth=bev; c.bevel_resolution=4; c.offset=-bev if bev else 0
     for P in polys:
         s=c.splines.new('POLY'); s.points.add(len(P)-1); s.use_cyclic_u=True
         for i,(x,y) in enumerate(P): s.points[i].co=(x,y,0,1)
@@ -99,18 +109,17 @@ def cloth(o,frames,press=0,grav=1,mass=.3,bend=.4,stiff=20,coll=[],self_=True,sh
     S.frame_start=1; S.frame_end=frames; c.point_cache.frame_end=frames
     for f in range(1,frames+1): S.frame_set(f)
     return o
-def balloon(t,m,size=1.6,l=(0,0,0),rot=(0,0,0),press=5):
-    """mylar letter balloons: two flat sheets welded at the edge, then inflated"""
-    R=[]
-    xs=[]; f=font(); 
-    tmp=text(t,m,size,.0,0,off=.012*size,sp=1.12); bpy.context.view_layer.update(); tmp2=tmp
-    bpy.context.view_layer.objects.active=tmp; tmp.select_set(True); tmp.data.extrude=.05*size; bpy.ops.object.convert(target='MESH'); o=act(); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    r=o.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.028*size; bpy.ops.object.modifier_apply(modifier='r'); o.select_set(False)
-    cloth(o,22,press=press,grav=0,mass=.25,bend=.08,stiff=12,self_=False,shrink=.02); put(o,m); sm(o,1); e=grp([o],l,rot); return e
+def puff(src,m,size=1.0,r=None,k=1.15):
+    """turn a flat curve object (text or outline) into an inflated foil shape"""
+    from mathutils import kdtree
+    c=src.data; c.bevel_depth=0; c.extrude=.03*size; bpy.context.view_layer.objects.active=src; src.select_set(True); bpy.ops.object.convert(target='MESH'); o=act(); o.select_set(False); rm=o.modifiers.new('r','REMESH'); rm.mode='VOXEL'; rm.voxel_size=.016*size; bpy.context.view_layer.objects.active=o; bpy.ops.object.modifier_apply(modifier='r')
+    pts=[v.co for v in o.data.vertices if abs(v.normal.z)<.6]; kd=kdtree.KDTree(len(pts)); [kd.insert((p.x,p.y,0),i) for i,p in enumerate(pts)]; kd.balance()
+    D=[kd.find((v.co.x,v.co.y,0))[2] for v in o.data.vertices]; R=r or sorted(D)[int(len(D)*.985)]
+    for v,d in zip(o.data.vertices,D): u=min(1,d/R); h=R*k*math.sqrt(max(0,1-(1-u)**2)); h*=1+.05*noise.noise((v.co.x*5/size,v.co.y*5/size,1)); v.co.z=math.copysign(h,v.co.z)
+    sm_=o.modifiers.new('s','SMOOTH'); sm_.factor=.5; sm_.iterations=7; put(o,m); return sm(o)
+def balloon(t,m,size=1.6,l=(0,0,0),rot=(0,0,0),press=5): o=text(t,m,size,0,0,off=.02*size,sp=1.1); puff(o,m,size); o.location=l; o.rotation_euler=(pi/2+rot[0],rot[1],rot[2]); return o
 # ---------- things ----------
-def o_text(P): # chunky extruded word
-    L=P.arg.split('/'); 
-    for i,w in enumerate(L): text(w,P.a if i%2==0 else P.b,1.5,.9,.05,(0,0,-i*1.22))
+def o_text(P): o_balloon(P)
 def o_balloon(P):
     for i,w in enumerate(P.arg.split('/')): balloon(w,P.a if i%2==0 else P.b,1.7,(0,i*-.1,-i*1.35),rot=(0,0,(.08,-.06)[i%2]))
 def o_neon(P): # neon sign: letters as glowing tubes on a dark board
@@ -313,7 +322,7 @@ def leaflet(L,w,m,a,l=(0,0,0),teeth=9):
         rng=range(1,teeth*2+1) if s>0 else range(teeth*2,0,-1)
         for i in rng: t=i/(teeth*2); q=w*math.sin(pi*t**.8)*(1 if i%2 else .78); P.append((s*q,L*t-(0 if i%2 else .04)))
         if s>0: P.append((0,L*1.03))
-    P=[(x*math.cos(a)+y*math.sin(a),-x*math.sin(a)+y*math.cos(a)) for x,y in P]; return ext([P],.07,m,.02,l)
+    P=[(x*math.cos(a)+y*math.sin(a),-x*math.sin(a)+y*math.cos(a)) for x,y in P]; return ext([P],.06,m,0,l)
 def o_leaf(P):
     for i,a in enumerate((0,.62,-.62,1.2,-1.2,1.85,-1.85)): leaflet((2.1,1.85,1.85,1.35,1.35,.8,.8)[i],(.27,.25,.25,.2,.2,.14,.14)[i],P.a,a,(0,-.02*i,0))
     tube([(0,0,0),(.03,0,-.5),(.1,0,-.95)],.045,P.a)
@@ -351,8 +360,8 @@ def o_lollipop(P):
 def o_melon(P): A=[(1.6*math.cos(a),-1.6*math.sin(a)) for a in [i*pi/40 for i in range(41)]]; q=lambda r:[(x*r,z*r) for x,z in A]; ext([q(1)],.7,P.a,.05); ext([q(.9)],.73,mat('#f5f7dc',rough=.5),.02); ext([q(.84)],.76,P.b,.03); [sph(.075,(r*math.cos(a),-.39,-r*math.sin(a)),mat('#120c0c',rough=.2,coat=1),(.7,.4,1.2)) for r,a in((.5,.6),(.55,1.5),(.5,2.5),(.98,.45),(1.05,1.05),(1.0,1.75),(1.02,2.35),(1.0,2.8))]
 def heart(s=1,n=80): return [(s*1.0*math.sin(t)**3,s*(.8125*math.cos(t)-.3125*math.cos(2*t)-.125*math.cos(3*t)-.0625*math.cos(4*t))) for t in [2*pi*i/n for i in range(n)]]
 def o_heart(P):
-    o=ext([heart(1.5)],.14,P.a,0); bpy.context.view_layer.objects.active=o; o.select_set(True); bpy.ops.object.convert(target='MESH'); o=act(); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); r=o.modifiers.new('r','REMESH'); r.mode='VOXEL'; r.voxel_size=.04; bpy.ops.object.modifier_apply(modifier='r'); o.select_set(False); cloth(o,26,press=4.5,grav=0,mass=.25,bend=.08,stiff=12,self_=False); put(o,P.a); sm(o,1)
-    if P.arg!='plain': tube([(.06*math.sin(i*.25),0,-1.4-i*.035) for i in range(60)],.018,P.b)
+    o=ext([heart(1.5)],.1,P.a,0); o.data.dimensions='2D'; puff(o,P.a,1.5,k=.8)
+    if P.arg!='plain': tube([(.06*math.sin(i*.25),0,-1.45-i*.035) for i in range(60)],.018,P.b)
 def o_rose(P):
     random.seed(2); ga=2.39996
     for k in range(34):
@@ -469,7 +478,7 @@ def o_katanas(P):
 def o_katanasun(P): cyl(1.35,.1,(0,.5,.4),P.a,(pi/2,0,0),.02); k=cnt(); o_katana(P); grp(since(k),(-1.1,0,-.9),(0,.7,0))
 def o_shuriken(P):
     n=int(P.arg or 4); pts=star(n,1.6,.42); ext([pts,circ(.24)],.16,P.a,.05)
-def o_kunai(P): v=[(0,0,2.0),(-.42,0,.55),(0,-.13,.5),(.42,0,.55),(0,.13,.5),(0,0,-.05)]; mesh(v,[(0,1,2),(0,2,3),(0,3,4),(0,4,1),(5,2,1),(5,3,2),(5,4,3),(5,1,4)],P.a,False); cyl(.09,1.1,(0,0,-.55),P.b,bev=.02); tor(.22,.06,(0,0,-1.3),P.a,(pi/2,0,0)); [tube([(-1.5+.25*i,-.2,1.6-.1*i),(-1.2+.25*i,-.2,.9),(-1.35+.25*i,-.2,.85),(-.95+.25*i,-.2,-.1)],.03,mat(P.cc,emit=9)) for i in(0,)] 
+def o_kunai(P): v=[(0,0,2.0),(-.42,0,.55),(0,-.13,.5),(.42,0,.55),(0,.13,.5),(0,0,-.05)]; mesh(v,[(0,1,2),(0,2,3),(0,3,4),(0,4,1),(5,2,1),(5,3,2),(5,4,3),(5,1,4)],P.a,False); cyl(.09,1.1,(0,0,-.55),P.b,bev=.02); tor(.22,.06,(0,0,-1.3),P.a,(pi/2,0,0)); [tube([(-1.5+.25*i,-.2,1.6-.1*i),(-1.2+.25*i,-.2,.9),(-1.35+.25*i,-.2,.85),(-.95+.25*i,-.2,-.1)],.03,mat(P.cc,emit=9),raw=True) for i in(0,)] 
 def o_torii(P):
     [cyl(.17,2.9,(s*1.05,0,-.3),P.a,(0,-s*.04,0),.02) for s in(-1,1)]; [cyl(.23,.3,(s*1.11,0,-1.65),P.b,bev=.03) for s in(-1,1)]; box(2.7,.2,.2,(0,0,.55),P.a,.03); box(.16,.2,.4,(0,0,.86),P.a,.02)
     for z,h,w,m in((1.16,.2,1.75,P.a),(1.36,.16,1.95,P.b)): up=[(x,z+.16*(abs(x)/w)**3*1.6) for x in [w*(i/20-1) for i in range(41)]]; ext([up+[(x,zz+h) for x,zz in up[::-1]]],.4,m,.03)
@@ -531,7 +540,8 @@ def o_egg(P): # scaled egg
     for j in range(17):
         p=.12+j*.17; r=1.1*math.sin(p)*(1-.16*math.cos(p)); z=1.5*math.cos(p); n=max(3,int(2*pi*r/.3))
         for i in range(n): a=2*pi*(i+.5*(j%2))/n; sph(.19,(r*math.cos(a),r*math.sin(a),z),P.a if (i+j)%7 else P.c,(.45,.95,1.15),(0,p-pi/2+.25,a)) if p<3.05 else None
-def o_claw(P): [ext([[(-.16+x,1.6),(.16+x,1.6)]+[(x+.16-.35*t*t-.16*t,1.6-3.2*t) for t in [i/16 for i in range(1,17)]]+[(x-.16-.35*t*t+.16*t,1.6-3.2*t) for t in [i/16 for i in range(15,0,-1)]]],.5,P.a,.12,(0,0,.2*(1-abs(i-1)))) for i,x in enumerate((-.85,0,.85))]
+def o_claw(P):
+    for i,x in enumerate((-.95,0,.95)): tube([(x+.55*(t-.3)**2*1.6,-.5*math.sin(t*2.4),1.6-3.1*t) for t in [k/30 for k in range(31)]],.34,P.a,res=16,radii=[(1-(k/30)**1.7)**.8*(.7+.3*min(1,k/5))+.005 for k in range(31)]); lathe([(0,.5),(.3,.42),(.4,.1),(.36,-.18),(0,-.2)],P.b,(x+.08,.12,1.6),(.2,0,0),ang=70)
 def o_soccer(P):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1.5); o=act(); V=[v.co.normalized() for v in o.data.vertices]; bpy.data.objects.remove(o); sph(1.46,(0,0,0),P.b); 
     for v in V:
@@ -662,7 +672,7 @@ def o_ball(P): # beach ball
     for s in range(n): v=[(1.5*math.sin(pi*j/40)*math.cos(2*pi*(s+i/12)/n),1.5*math.sin(pi*j/40)*math.sin(2*pi*(s+i/12)/n),1.5*math.cos(pi*j/40)) for j in range(41) for i in range(13)]; mesh(v,[(j*13+i,(j+1)*13+i,(j+1)*13+i+1,j*13+i+1) for j in range(40) for i in range(12)],(P.a,mat('#fbf8f1',rough=.2,coat=1),P.b,mat('#fbf8f1',rough=.2,coat=1),P.c,mat('#fbf8f1',rough=.2,coat=1))[s])
     cyl(.22,.06,(0,0,1.49),P.a)
 def o_lamp(P): lathe([(.55,1.7),(1.15,.6),(1.12,.6),(.52,1.7)],mat(P.ca,emit=1.1,rough=.8),ang=60); tube([(0,0,.9),(0,0,-1.1)],.05,P.b); lathe([(0,-1.0),(.35,-1.1),(.6,-1.35),(0,-1.35)],P.b,ang=60); sph(.25,(0,0,.95),mat('#fff1cf',emit=12)); tube([(.35,-.1,.75),(.35,-.1,.2)],.012,P.b); sph(.04,(.35,-.1,.18),P.b); P.arg=='table' and (box(2.2,1.5,.14,(0,0,-1.45),P.c,.04),box(1.9,1.3,.6,(0,0,-1.85),P.c,.04),box(1.6,.06,.4,(0,-.67,-1.85),P.c,.03),sph(.07,(0,-.74,-1.85),P.b),[box(.12,.12,.8,(x,y,-2.5),P.c,.02) for x in(-.85,.85) for y in(-.5,.5)])
-def o_pod(P): sph(1.3,(0,0,0),P.a,(1.15,1.0,.85)); o=sph(1.06,(0,-.42,.18),mat('#15120f',rough=.9),(1.05,.8,.7)); tor(1.0,.09,(0,-.62,.2),P.b,(pi/2+.1,0,0),(1.06,.72,1)); sph(.45,(0,-.75,.1),P.c); [sph(.28,(s*.72,-.75,.15),P.c,(1.7,.35,.6),(0,-s*.12,0)) for s in(-1,1)]; [sph(.09,(s*.17,-1.16,.13),mat('#080808',rough=.02,coat=1)) for s in(-1,1)]
+def o_pod(P): sph(1.3,(0,0,0),P.a,(1.15,1.0,.85)); o=sph(1.06,(0,-.42,.18),mat('#15120f',rough=.9),(1.05,.8,.7)); tor(1.0,.09,(0,-.62,.2),P.b,(pi/2+.1,0,0),(1.06,.72,1)); sph(.5,(0,-1.0,.12),P.c); [sph(.3,(s*.78,-1.0,.2),P.c,(1.7,.35,.6),(0,-s*.12,0)) for s in(-1,1)]; [sph(.1,(s*.2,-1.45,.17),mat('#080808',rough=.02,coat=1)) for s in(-1,1)]
 def o_signpost(P): cyl(.09,3.6,(0,0,-.2),P.c); [ext([[(-1.3*s,-.25),(.9*s,-.25),(1.3*s,0),(.9*s,.25),(-1.3*s,.25)]],.16,m,.04,(.25*s,-.12,z),(0,r,.12*s)) for s,z,m,r in((1,1.1,P.a,.05),(-1,.45,P.b,-.06),(1,-.2,P.a,.1))]
 def o_stairs(P): n=9; [box(1.5,.5,.16+.0*i,(0,i*.42-1.6,i*.3-1.3),P.a if i%2 else P.b,.02) for i in range(n)]; [box(1.5,.06,.3,(0,i*.42-1.82,i*.3-1.45),P.a,.01) for i in range(n)]; box(1.2,.08,2.0,(0,2.05,2.2),P.c,.03); box(1.5,.14,2.3,(0,2.15,2.3),P.b,.03); sph(.06,(.42,1.98,2.1),P.b)
 def o_door(P): box(1.9,.24,3.3,(0,.1,0),P.b,.03); box(1.55,.3,3.0,(0,.06,-.1),mat(P.cc,emit=2.5),.0); k=cnt(); box(1.5,.12,2.95,(.75,0,0),P.a,.03); [box(1.05,.16,z,(.75,0,c),P.a,.05) for c,z in((.75,1.0),(-.65,1.2))]; sph(.09,(1.35,-.12,-.05),P.b); grp(since(k),(-.77,-.12,-.1),(0,0,-1.0))
@@ -697,11 +707,11 @@ def o_dragonball(P): sph(1.5,(0,0,0),mat(P.ca,trans=.7,rough=.02,ior=1.3,coat=1)
 def o_waves(P): # field of spheres
     for i in range(17):
         for j in range(17): x,y=(i-8)*.36,(j-8)*.36; r=math.hypot(x,y); sph(.13,(x,y,.42*math.cos(r*2.4)),P.a if math.cos(r*2.4)<.5 else P.b)
-def o_penrose(P): # impossible triangle, valid from the iso camera
-    s=.5; L=4
-    for i in range(L+1): box(s*.98,s*.98,s*.98,(0,i*s,0),P.a,.01)
-    for i in range(1,L+1): box(s*.98,s*.98,s*.98,(0,0,0+i*s),P.b,.01)
-    for i in range(1,L): box(s*.98,s*.98,s*.98,(i*s,L*s,0) if False else (-i*s,0,L*s),P.c,.01)
+def o_penrose(P): # impossible triangle, only from az 135 el 35.26 in ortho
+    s=.5; L=5; q=s*1.0
+    for i in range(L): box(q,q,q,(i*s,0,0),P.a,.0)
+    for i in range(L): box(q,q,q,(L*s,i*s,0),P.b,.0)
+    for i in range(L): box(q,q,q,(L*s,L*s,i*s),P.c,.0)
 def o_eightball(P): sph(1.5,(0,0,0),P.a); k=cnt(); lathe([(0,1.515),(.35,1.475),(.72,1.335)],mat('#fbf8f1',rough=.15,coat=1),ang=90); t=text('8',mat('#0a0a0c'),.95,.01,.0,(0,0,1.53)); t.rotation_euler=(0,0,0); grp(since(k),(0,0,0),(pi/2-.12,0,-.22))
 def o_mhelmet(P): sph(1.4,(0,0,0),P.a,(1,1.1,1.02)); k=mat('#07070a',rough=.02,coat=1,film=320,metal=.6); o=sph(1.2,(0,-.36,.12),k,(1.02,1.02,.5)); box(1.1,.6,.35,(0,-1.25,-.75),P.a,.14); [box(.2,.06,.06,(x,-1.57,-.75),mat('#0a0a0c'),.02) for x in(-.3,0,.3)]; box(.22,2.6,.05,(0,0,1.0),P.b,.02) if False else tube([(0,1.5*math.sin(a)*1.04,1.43*math.cos(a)) for a in [-.95+2.2*i/24 for i in range(25)]],.09,P.b)
 def o_suitcase(P): box(2.6,.95,1.8,(0,0,0),P.a,.2); [box(2.66,1.0,.07,(0,0,z),P.b,.02) for z in(-.5,0,.5)] if P.arg=='ribs' else [box(.16,1.0,1.84,(x,0,0),P.b,.03) for x in(-.8,.8)]; tube([(-.4,0,.9),(-.4,0,1.25),(.4,0,1.25),(.4,0,.9)],.08,P.b); [box(.2,.12,.24,(x,-.48,.2),P.c,.04) for x in(-.8,.8)]; box(.7,.03,.45,(.1,-.49,-.35),P.c,.02,(0,.2,0))

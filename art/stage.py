@@ -74,13 +74,15 @@ def run(j):
     az,el=math.radians(j.get('az',25)),math.radians(j.get('el',12)); d=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el))); cd=bpy.data.cameras.new('C'); c=bpy.data.objects.new('C',cd); col().link(c); cd.lens=j.get('lens',72); S.camera=c; fill=j.get('fill',.62); t2=cd.sensor_width/2/cd.lens; dist=R/t2*1.4
     for _ in range(7):
         look(c,LOOK+d*dist,LOOK); bpy.context.view_layer.update(); M=c.matrix_world.inverted(); q=[M@p for p in pts]; u=[v.x/-v.z/t2 for v in q]; w_=[v.y/-v.z/t2 for v in q]; cx,cy=(max(u)+min(u))/2,(max(w_)+min(w_))/2; ext_=max(max(u)-min(u),max(w_)-min(w_))/2; rt=c.matrix_world.to_3x3(); LOOK=LOOK+rt@Vector((cx*t2*dist,cy*t2*dist,0)); dist*=ext_/fill
-    sx,sy=j.get('shift',[0,0]); cd.shift_x=-sx/2; cd.shift_y=-sy/2; look(c,LOOK+d*dist,LOOK); cd.clip_end=dist*20; cd.clip_start=dist*.01; s=R; rt=c.matrix_world.to_3x3(); X,Y=rt@Vector((1,0,0)),rt@Vector((0,1,0)); L=LOOK; pw=s*s
+    ortho=j.get('ortho') or j['obj']=='penrose'
+    if ortho: cd.type='ORTHO'; cd.ortho_scale=dist*t2*2
+    sx,sy=j.get('shift',[0,0]); cd.shift_x=-sx/2; cd.shift_y=-sy/2; look(c,LOOK+d*dist*(8 if st=='pattern' or ortho else 1),LOOK); cd.clip_end=dist*60; cd.clip_start=dist*.01; s=R; rt=c.matrix_world.to_3x3(); X,Y=rt@Vector((1,0,0)),rt@Vector((0,1,0)); L=LOOK; pw=s*s
     if st=='pattern':
         cd.type='ORTHO'; cd.ortho_scale=dist*t2*2*j.get('zoom',2.6); bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0)); put(act(),mat(bg,rough=.9)); hdri(S,'studio.exr',.5,40); sun(Vector((-.5,-.55,1)),4.2,'#fff1dc')
     elif st=='sweep':
         y=s*2.6; r=s*1.6; n=18; prof=[(-s*14,z0)]+[(y-r+r*math.sin(a*pi/2/n),z0+r-r*math.cos(a*pi/2/n)) for a in range(n+1)]+[(y,z0+s*18)]; k=len(prof); o=mesh([(x,p,q) for x in(-s*22,s*22) for p,q in prof],[(i,i+1,i+1+k,i+k) for i in range(k-1)],mat(bg,rough=.88)); o.location=(L.x,L.y,0); o.rotation_euler=(0,0,az); hdri(S,'studio.exr',.55,40); area(L+Vector((0,0,1))*s*3.4-X*s*2.6+d*s*2.6,L,s*.55,pw*130,'#fff3e2'); sun(-X*.9+Vector((0,0,1.25))+d*.7,1.5,'#fff3e2')
     elif st=='wall':
-        f=-d; bpy.ops.mesh.primitive_plane_add(size=s*60,location=L+f*s*1.25); o=act(); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); put(o,mat(bg,rough=.88)); hdri(S,'studio.exr',.5,120); area(L+Y*s*3.2-X*s*3.0+d*s*3.2,L,s*.5,pw*150,'#fff3e2'); area(L+X*s*3,L,s*1.5,pw*22,mixh(ca,'#ffffff',.4))
+        f=-d; bpy.ops.mesh.primitive_plane_add(size=s*60,location=L+f*s*1.25); o=act(); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); put(o,mat(bg,rough=.88)); hdri(S,'studio.exr',.5,120); area(L+Y*s*3.2-X*s*3.0+d*s*3.2,L,s*.5,pw*230,'#fff3e2'); sun(d*1.2-X*.5+Y*.7,.9,'#fff6ea',.02); area(L+X*s*3,L,s*1.5,pw*30,mixh(ca,'#ffffff',.4))
     elif st=='top':
         bpy.ops.mesh.primitive_plane_add(size=s*80,location=(0,0,z0-.01)); put(act(),mat(bg,rough=.85)); hdri(S,'studio.exr',.5,30); sun(Vector((-.75,.55,1)),4.0,'#fff1dc',.01)
     elif st=='dark':
