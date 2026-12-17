@@ -1,0 +1,61 @@
+name: series
+run-name: "series ${{ inputs.slug }} ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { required: true }
+      mode: { default: "wide", description: "wide or tall" }
+      res: { default: "1600x900" }
+      samples: { default: "20" }
+permissions: { contents: read }
+env: { BV: "4.5.16" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          python3 - "${{ inputs.slug }}" "${{ inputs.mode }}" >> "$GITHUB_OUTPUT" <<'E'
+          import json,sys
+          P=json.load(open(f'art/series/data/{sys.argv[1]}.plan.json')); C=P['clips'] if sys.argv[2]=='wide' else P['tall']; L=[]; p='w' if sys.argv[2]=='wide' else 't'
+          tot=sum(c['n'] for c in C); step=max(24,-(-tot//200))
+          for i,c in enumerate(C):
+              k=max(1,round(c['n']/step)); L+=[f"{p}{i:02d} {c['t0']} {c['n']*j//k} {c['n']*(j+1)//k-1}" for j in range(k)]
+          print('list='+json.dumps(L))
+          E
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { job: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - run: for i in 1 2 3; do (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null && break; sleep 15; done
+      - id: r
+        run: |
+          set -- ${{ matrix.job }}; mkdir out; S=$(python3 -c 'import json,sys; P=json.load(open(sys.argv[1])); print("art/"+P["script"],"art/"+P["data"])' art/series/data/${{ inputs.slug }}.plan.json)
+          ~/blender/blender -b -P ${S% *} -- ${S#* } "$PWD/out/$1_" ${{ inputs.res }} ${{ inputs.samples }} $2 $3 $4 2>&1 | grep -iE "error|traceback|line [0-9]|^FR" | tail -8
+          n=$(ls out | wc -l); echo "$n frames"; echo "n=$1-$3" >> "$GITHUB_OUTPUT"; [ $n -eq $(( $4 - $3 + 1 )) ]
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ steps.r.outputs.n }}", path: out, retention-days: 2, compression-level: 0 }
+  edit:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true, pattern: "f-*" }
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null); pip install -q pillow numpy shapely; mkdir clips
+          for c in $(ls all | sed 's/_.*//' | sort -u); do a=$(ls all | grep -c "^${c}_"); l=$(ls all | grep "^${c}_" | tail -1 | sed 's/.*_0*//; s/.png//'); echo "$c $a/$((l+1))"; [ $a -eq $((l+1)) ] || { echo "missing frames in $c"; exit 1; }; ffmpeg -v error -y -framerate 24 -i all/${c}_%05d.png -c:v libx264 -crf 10 -preset fast -g 12 -pix_fmt yuv444p clips/$c.mp4; done
+          python3 art/series/final.py art ${{ inputs.slug }} clips art/series/data/logo-1080.mp4 ${{ inputs.slug }}-${{ inputs.mode }}.mp4 ${{ inputs.mode }} 4; ls -la *.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: "${{ inputs.slug }}-${{ inputs.mode }}.mp4", retention-days: 14, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: clips, path: clips, retention-days: 14, compression-level: 0 }
