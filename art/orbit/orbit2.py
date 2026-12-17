@@ -66,6 +66,11 @@ def build_title(size):
             o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(tmat); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; o.parent=TP; gap=1.14
             x=(-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(w0['g']))))
 build_title(.94 if W>=H else .72)
+if W<H:
+    k=0; NEW=[]; sz_=min(1.75,7.5/max(x['w'] for x in J['title']))
+    for wi,W_ in enumerate(J['title']):
+        for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=1.75+sz_*(.5 if wi else 1.78); NEW.append((o,g['x']*sz_,i)); k+=1
+    TT_=NEW
 tl=bpy.data.lights.new('TL','AREA'); tl.size=8; tl.size_y=1.2; tl.shape='RECTANGLE'; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(math.radians(44),0,0); tlo.visible_camera=False
 EV={k:J['lanes'][k] for k in LN}; TT={k:[e[0] for e in EV[k]] for k in LN}; ARM={k:{} for k in LN}
 for k in LN:
@@ -109,7 +114,7 @@ def frame(fr):
         dt=st_ if q_==0 else since; D=.75 if q_==0 else 1.1; x=dt/D; vis=0<=x<1 and hk>0; o.hide_render=not vis
         if vis: rr_=1.1+(3.4 if q_==0 else 7)*ease(x); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x)**2.5
     sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H
-    if sh_=='wide': az=math.radians(-20+u*15); el=math.radians(13+u*4); D=12.4-1.5*u; look=Vector((0,0,-.95)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)+Vector((0,0,-.9)); ln=46; fs=.9; foc=D-.9
+    if sh_=='wide': az=math.radians(-20+u*15); el=math.radians(13+u*4); D=12.4-1.5*u; look=Vector((0,0,-.95+(2.2 if tall else 0))); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.52 if tall else 1)+Vector((0,0,-.9)); ln=46; fs=.9; foc=D-.9
     elif sh_=='low': p=Vector((-2.7+1.3*u,-6.2+.5*u,-2.75+.35*u))*(1.15 if tall else 1); look=Vector((.15,0,-.42)); ln=34; fs=.45; foc=p.length-1.0
     elif sh_=='top': D=12.4-1.2*u; p=Vector((.4,-5.2+1.2*u,D*(1.5 if tall else 1))); look=Vector((0,-.1,-.2)); ln=46; fs=1.2; foc=p.length-.6
     elif sh_=='side': az=math.radians(52-16*u); D=7.6; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.1)); look=Vector((-.2,0,-.75)); ln=42; fs=.5; foc=D-.9
@@ -120,7 +125,7 @@ def frame(fr):
     TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); ta_=TP.rotation_euler.z; TP.location=(-.34*math.cos(ta_),-.34*math.sin(ta_),.05)
     for o,x,i in TT_:
         o.hide_render=not tv
-        if tv: d_=since-.018*i; e=ease(d_/.30); out_=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x*(1+.02*since),2.5+(1-e)*7+out_*16,out_*1.5-(1-e)*.6); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
+        if tv: d_=since-.018*i; e=ease(d_/.30); out_=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x*(1+.02*since),2.5+(1-e)*7+out_*16,out_*1.5-(1-e)*.6+o.get('dz',0)); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
     if tv: I(tmat,'Emission Strength').default_value=1.6*math.exp(-since/.28)+.42+.16*ke
     bd.location=look+f*(13 if sh_!='top' else 9); bd.rotation_euler=(-f).to_track_quat('Z','Y').to_euler(); n1.inputs['W'].default_value=t*.045; em.inputs[1].default_value=(.5+.42*hk)+.12*se*hk+1.3*math.exp(-since/.2)*hk; bgn.inputs[1].default_value=1.0+.55*hk+.35*se*hk; wm.inputs['Rotation'].default_value=(t*.05,t*.03,t*.08)
 for fr in range(F0,F1+1,ST): frame(fr); S.render.filepath=f'{OUT}{fr:05d}.png'; bpy.ops.render.render(write_still=True); print('FR',fr,flush=True)

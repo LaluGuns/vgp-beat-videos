@@ -163,6 +163,12 @@ for k_,W_ in enumerate(J['title']):
         o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(tmat); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; o.parent=TP
         x=(-tw_/2+(w0_/2 if k_==0 else w0_+.13+w1_/2)*size+g['x']*size) if OVER else (-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(J['title'][0]['g']))))
 tl=bpy.data.lights.new('TL','AREA'); tl.shape='RECTANGLE'; tl.size=8; tl.size_y=1.2; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(R_(44),0,0); tlo.visible_camera=False
+# vertical: the title is stacked above the head
+if W<H:
+    w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; top_=C['z']+C['h']/2; n0=len(J['title'][0]['g']); one=SLUG=='harmattan'; sz_=7.5/(w0_+w1_+.13) if one else min(1.75,7.5/max(w0_,w1_)); ZT=0; k=0; NEW=[]
+    for wi,W_ in enumerate(J['title']):
+        for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=top_+.75+sz_*(.5 if one or wi else 1.78); NEW.append((o,(g['x']+((-(w0_+w1_+.13)/2+(w0_/2 if wi==0 else w0_+.13+w1_/2)) if one else 0))*sz_,i)); k+=1
+    TT_=NEW
 # ---- time
 EV=J['lanes']; TT={k:[e[0] for e in EV[k]] for k in LN}; ARM={k:{} for k in LN}
 for k in LN:
@@ -227,7 +233,7 @@ def frame(fr):
         dt=st_ if q_==0 else since; x_=dt/(.75 if q_==0 else 1.1); vis=0<=x_<1 and hk>0; o.hide_render=not vis
         if vis: rr_=1.3+(3.2 if q_==0 else 7)*ease(x_); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x_)**2.5
     sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.42 if OVER and sn=='Hook' and since<4*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
-    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up*2.1)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.6 if tall else 1)*(1+.95*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
+    if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up*2.1+(2.2 if tall else 0))); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.52 if tall else 1)*(1+.95*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
     elif sh_=='low': p=Vector((-2.9+1.4*u,-6.9+.5*u,-2.65+.35*u))*(1.2 if tall else 1)*tf; look=Vector((.15,0,-.05+up*1.5)); ln=32; fs=.5; foc=p.length-1.0
     elif sh_=='top': D=12.8-1.2*u; p=Vector((.4,-6.0+1.2*u,D*(1.5 if tall else 1))); look=Vector((0,-.1,-.2)); ln=46; fs=1.2; foc=p.length-.6
     elif sh_=='high': p=Vector((2.2-1.2*u,-8.4,5.4-.6*u))*(1.35 if tall else 1)*(1+1.3*(tf-1)); look=Vector((0,-.4,-.7+up*2.2)); ln=42; fs=.8; foc=p.length-1.2
@@ -236,10 +242,10 @@ def frame(fr):
     elif sh_=='side': az=R_(48-16*u); D=8.2; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.0+up))*(1.35 if tall else 1)*tf; look=Vector((-.2,0,-.65+up)); ln=42; fs=.55; foc=p.length-.9
     else: p=Vector((2.9-1.2*u,-5.3-.2*u,.95+up-.35*u))*(1.35 if tall else 1)*tf; look=Vector((.1,0,C['z']-.05)); ln=40; fs=.42; foc=p.length-1.15
     cam.location=p*(1-push)+Vector((wob*math.sin(t*90),0,wob*math.cos(t*77))); f=(look-cam.location).normalized(); cam.rotation_euler=f.to_track_quat('-Z','Y').to_euler(); cam.rotation_euler.rotate_axis('Z',R_((16*u-8) if sh_=='top' else 2.2*math.sin(t*.21))); cd.lens=ln; cd.dof.use_dof=True; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fs; cd.shift_x=(.21 if not tall else 0) if sn=='Outro' else 0
-    tv=sn=='Hook' and since<2.05*BAR; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+.5*up+ZT)
+    tv=sn=='Hook' and since<2.05*BAR; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+(.5*up if not tall else 0)+ZT)
     for o,x_,i in TT_:
         o.hide_render=not tv
-        if tv: d_=since-.018*i; e=ease(d_/.30); ot=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x_*(1+.02*since),2.5+(1-e)*7+ot*16,ot*1.5-(1-e)*.6); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
+        if tv: d_=since-.018*i; e=ease(d_/.30); ot=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x_*(1+.02*since),2.5+(1-e)*7+ot*16,ot*1.5-(1-e)*.6+o.get('dz',0)); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
     if tv: I(tmat,'Emission Strength').default_value=0 if C.get('ink') else 1.2*math.exp(-since/.28)+.30+.14*ke
     bd.location=look+f*(10 if sh_ in('top','high') else 13); bd.rotation_euler=(-f).to_track_quat('Z','Y').to_euler(); n1.inputs['W'].default_value=t*.045
     if sun: sun.location=look+f*12.6+Vector((2.6,0,1.9)); sun.rotation_euler=bd.rotation_euler
