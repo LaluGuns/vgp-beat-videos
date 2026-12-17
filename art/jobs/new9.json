@@ -1,0 +1,290 @@
+[
+{
+"id": "90002000",
+"slug": "back-yard",
+"title": "Back Yard",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "backyard",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#4fa83d",
+"#fffaf0",
+"#ff5a1f",
+"#10224f"
+],
+"fin": [
+"matte",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 30.0,
+"el": 20.0,
+"fill": 0.78,
+"seed": 1,
+"shift": [
+0.0,
+-0.02
+]
+},
+{
+"id": "90002007",
+"slug": "lunch-box",
+"title": "Lunch Box",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "lunchbox",
+"arg": "",
+"pal": [
+"#ff8a5c",
+"#1f3fd6",
+"#ffc60a",
+"#e9ecef",
+"#14121a"
+],
+"fin": [
+"gloss",
+"gloss",
+"metal"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 16.0,
+"el": 10.0,
+"fill": 0.74,
+"seed": 1,
+"shift": [
+0.03,
+-0.12
+]
+},
+{
+"id": "90002014",
+"slug": "paper-plane",
+"title": "Paper Plane",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "paperplane",
+"arg": "",
+"pal": [
+"#c6b2fa",
+"#fffaf0",
+"#e3210c",
+"#1b1a5e",
+"#1b1a5e"
+],
+"fin": [
+"satin",
+"satin",
+"satin"
+],
+"stage": "wall",
+"lay": "low",
+"az": -10.0,
+"el": 6.0,
+"fill": 0.84,
+"seed": 1,
+"shift": [
+0.02,
+0.06
+]
+},
+{
+"id": "90002021",
+"slug": "pocket-change",
+"title": "Pocket Change",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "pocketchange",
+"arg": "",
+"pal": [
+"#1a2c5c",
+"#2d4f94",
+"#e39a3a",
+"#d08a3a",
+"#fff3df"
+],
+"fin": [
+"matte",
+"satin",
+"metal"
+],
+"stage": "wall",
+"lay": "corner",
+"az": -6.0,
+"el": 4.0,
+"fill": 1.16,
+"seed": 1,
+"shift": [
+0.0,
+-0.02
+]
+},
+{
+"id": "90002028",
+"slug": "fire-escape",
+"title": "Fire Escape",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "fireescape",
+"arg": "",
+"pal": [
+"#f7c21a",
+"#b8452f",
+"#17181c",
+"#c4501f",
+"#17151a"
+],
+"fin": [
+"matte",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": -24.0,
+"el": 8.0,
+"fill": 0.9,
+"seed": 1,
+"shift": [
+0.08,
+0.0
+]
+},
+{
+"id": "90002035",
+"slug": "key-ring",
+"title": "Key Ring",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "keyring",
+"arg": "",
+"pal": [
+"#0f6e5c",
+"#e8452a",
+"#fff6e6",
+"#d8dde2",
+"#fff6e6"
+],
+"fin": [
+"gloss",
+"satin",
+"metal"
+],
+"stage": "wall",
+"lay": "mag",
+"az": -8.0,
+"el": 3.0,
+"fill": 0.8,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90002042",
+"slug": "bottle-cap",
+"title": "Bottle Cap",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "bottlecap",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#e3210c",
+"#fffaf0",
+"#ffc60a",
+"#4a0810"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 12.0,
+"el": 16.0,
+"fill": 0.66,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90002049",
+"slug": "pillow-fort",
+"title": "Pillow Fort",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "pillowfort",
+"arg": "",
+"pal": [
+"#3b2a7a",
+"#f3b9c8",
+"#8fd0ee",
+"#ffc60a",
+"#ffe9c8"
+],
+"fin": [
+"velvet",
+"velvet",
+"velvet"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.76,
+"seed": 1,
+"shift": [
+0.0,
+-0.06
+]
+},
+{
+"id": "90002056",
+"slug": "door-mat",
+"title": "Door Mat",
+"bpm": 0,
+"key": "",
+"genre": "",
+"obj": "doormat",
+"arg": "",
+"pal": [
+"#7fc7b0",
+"#b5823f",
+"#1c1512",
+"#e3210c",
+"#123a30"
+],
+"fin": [
+"matte",
+"matte",
+"satin"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 24.0,
+"el": 40.0,
+"fill": 0.78,
+"seed": 1,
+"shift": [
+0.02,
+-0.1
+]
+}
+]

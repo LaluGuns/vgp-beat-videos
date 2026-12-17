@@ -984,3 +984,100 @@ def o_tinroof(P):
     w=mat('#ffffff',rough=.1,coat=1,emit=.25); random.seed(4)
     for i in range(16): x=random.uniform(-1.9,1.9); y=random.uniform(-1.3,.4); z=1.5+random.uniform(.1,1.2); tube([(x,y,z),(x+.06,y,z+.3)],.022,w)
     for i in range(9): sx=random.choice((-1,1)); u=random.uniform(.15,1.4); y=random.uniform(-1.2,.2); [sph(.035,(sx*(u*.77+.12*d),y,1.32-u*.64+.1*(1-abs(d))),w) for d in(-1,0,1)]
+
+# ---------- 18 Dec 2026, second lot ----------
+def o_backyard(P):
+    gr=bump(mat(P.ca,rough=.95),160,.9,.05); box(4.6,3.4,.34,(0,0,-1.2),mat('#7a4a2a',rough=.95),.05); box(4.6,3.4,.12,(0,0,-1.0),gr,.05); w=P.b
+    for i in range(15): x=-2.2+i*.315; ext([[(-.115,0),(.115,0),(.115,.85),(0,1.05),(-.115,.85)]],.06,w,.012,(x,1.55,-.94))
+    for i in range(7): y=1.35-i*.315; ext([[(-.115,0),(.115,0),(.115,.85),(0,1.05),(-.115,.85)]],.06,w,.012,(-2.22,y,-.94),(0,0,pi/2))
+    for z in(-.7,-.3): box(4.5,.05,.1,(0,1.6,z),w,.01); box(.05,2.3,.1,(-2.17,.45,z),w,.01)
+    tr=mat('#6b4226',rough=.8); tube([(-1.15,.75,-.95),(-1.12,.75,.1),(-1.05,.72,.9)],.15,tr,radii=[1.35,1,.8]); tube([(-1.1,.75,.35),(-.6,.6,.8),(-.15,.45,.95)],.07,tr); lf=bump(mat('#2f8f3a',rough=.7),30,.6,.06); [sph(r,l,lf,(1,1,.88)) for r,l in((.8,(-1.1,.7,1.35)),(.6,(-1.65,.55,1.05)),(.58,(-.55,.6,1.35)),(.5,(-1.05,.3,1.75)),(.36,(-.2,.45,1.2)))]
+    [tube([(-.12+dx,.35,1.0),(-.12+dx,.2,-.35)],.014,mat('#e8d9b5',rough=.8)) for dx in(-.1,.1)]; tor(.27,.1,(-.12,.2,-.52),mat('#17171a',rough=.6),(pi/2,0,.35))
+    lathe([(0,0),(.72,0),(.8,.06),(.84,.24),(.78,.28),(.72,.22),(.68,.1),(0,.08)],P.c,(1.15,-.55,-.94),ang=60); cyl(.7,.04,(1.15,-.55,-.76),mat('#7fd4f2',rough=.05,coat=1),bev=0); sph(.15,(1.35,-.65,-.66),mat('#ffd21f',rough=.3,coat=1)); sph(.1,(1.45,-.72,-.48),mat('#ffd21f',rough=.3,coat=1)); cyl(.03,.12,(1.56,-.78,-.49),mat('#ff7a1f',rough=.4),(0,pi/2,-.4),r2=.01)
+def o_lunchbox(P):
+    W=2.7; k=cnt(); ext([rnd(W,1.75,.22)],1.05,P.a,.05); [ext([rnd(W+.04,1.79,.24),rnd(W-.1,1.65,.18)],.07,P.c,.02,(0,y,0)) for y in(-.5,.5)]; box(W+.02,1.06,.03,(0,0,.28),mat('#1a1a1e',rough=.6),0)
+    for sx in(-.75,.75): box(.28,.07,.42,(sx,-.55,.27),P.c,.02); box(.16,.06,.2,(sx,-.6,.2),P.b,.02)
+    tube(crv([(-.55,0,.86),(-.55,0,1.12),(-.35,0,1.3),(.35,0,1.3),(.55,0,1.12),(.55,0,.86)],10),.06,P.c,raw=True); tube([(-.34,0,1.3),(.34,0,1.3)],.1,P.b)
+    ext([star(5,.5,.21)],.05,P.b,.01,(0,-.545,-.28)); grp(since(k),(-.45,0,0),(0,0,.0))
+    k=cnt(); lathe([(0,-.9),(.4,-.9),(.43,-.85),(.43,.45),(.36,.6),(.36,.66)],P.b,ang=50); cyl(.435,.28,(0,0,-.35),P.c,bev=.01); lathe([(.4,.6),(.4,1.08),(.34,1.14),(0,1.14)],mat('#e9ecef',metal=1,rough=.18),ang=50); tube(crv([(.4,0,1.0),(.66,0,.98),(.66,0,.7),(.4,0,.7)],10),.045,mat('#e9ecef',metal=1,rough=.18),raw=True); grp(since(k),(1.55,-.45,.02),(0,0,-.4))
+    k=cnt(); lathe([(0,.78-.28),(.12,.67),(.35,.95),(.75,.8),(1.0,.25),(.98,-.25),(.75,-.75),(.35,-.98),(0,-.9)],mat('#d2140f',rough=.2,coat=1),ang=80,sub=1); tube([(0,0,.5),(.1,0,1.25)],.06,mat('#4a2b17')); grp(since(k),(-1.55,-1.05,-.55),(0,.15,0),.34)
+def o_paperplane(P):
+    m=mat(P.ca,rough=.85); e=mat(P.cb,rough=.85); N_=(1.95,0,0); 
+    def q(v,f,mm): o=mesh(v,f,mm,False); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.018; return o
+    q([N_,(-1.5,-1.35,.42),(-1.5,-.14,.16)],[(0,1,2)],m); q([N_,(-1.5,1.35,.42),(-1.5,.14,.16)],[(0,2,1)],m); q([N_,(-1.5,-.14,.16),(-1.5,-.02,-.62)],[(0,1,2)],e); q([N_,(-1.5,.14,.16),(-1.5,.02,-.62)],[(0,2,1)],m); q([N_,(-.35,-.42,.185),(-.35,-.1,.12)],[(0,1,2)],e); q([N_,(-.35,.42,.185),(-.35,.1,.12)],[(0,2,1)],e)
+    grp([o for o in list(col()) if o.parent is None],(.35,0,.35),(.35,-.38,.28)); Q=crv([(-1.35,.25,-.35),(-2.1,.4,-.75),(-2.35,.5,-1.35),(-1.75,.5,-1.65),(-1.35,.5,-1.2),(-1.9,.5,-.95),(-2.9,.5,-1.25),(-3.6,.5,-2.0)],12); n=len(Q)
+    for i in range(0,n-4,7): tube(Q[i:i+4],.035,P.c,raw=True)
+def o_pocketchange(P):
+    den=bump(mat(P.ca,rough=.9),220,.5,.02); st=mat(P.cb,rough=.6); O=[(-1.35,1.2),(1.35,1.2),(1.35,-.75),(0,-1.5),(-1.35,-.75)]; box(5.2,.2,5.2,(0,.32,0),den,.02); ext([O],.16,den,.05,(0,.02,0)); box(2.78,.22,.32,(0,-.0,1.12),den,.05)
+    def stitch(a,b):
+        a,b=Vector(a),Vector(b); n=max(2,int((b-a).length/.15))
+        for i in range(n): p=a.lerp(b,(i+.2)/n); r=a.lerp(b,(i+.75)/n); tube([tuple(p),tuple(r)],.02,st)
+    for k_ in(.1,.2):
+        I=[(-1.35+k_,.95),(-1.35+k_,-.75+k_*.6),(0,-1.5+k_*1.15),(1.35-k_,-.75+k_*.6),(1.35-k_,.95)]; [stitch((I[i][0],-.075,I[i][1]),(I[i+1][0],-.075,I[i+1][1])) for i in range(4)]
+    [stitch((-1.3,-.12,z),(1.3,-.12,z)) for z in(1.03,1.22)]; [cyl(.085,.06,(x,-.13,1.12),P.c,(pi/2,0,0)) for x in(-1.25,1.25)]
+    g=mat('#e0b040',metal=1,rough=.22); s=mat('#dfe3e8',metal=1,rough=.18); c=mat('#b4693a',metal=1,rough=.25); random.seed(5)
+    def coin(l,r,m,rot):
+        k=cnt(); ext([circ(r)],.07,m,.015); ext([circ(r*.93),circ(r*.82)],.085,m,.008); ext([star(5,r*.45,r*.2)],.085,m,.008); grp(since(k),l,rot)
+    for i,(x,z,r,m) in enumerate(((-.85,1.5,.38,s),(-.25,1.72,.44,g),(.42,1.52,.34,c),(.95,1.66,.4,s),(.1,1.38,.36,s),(-.55,1.3,.33,c),(.72,1.3,.36,g))): coin((x,.12+.015*i,z),r,m,(.1,random.uniform(-.4,.4),random.uniform(-.25,.25)))
+    coin((1.65,-.1,-.4),.36,g,(0,.4,.3)); coin((1.85,-.12,-1.35),.3,c,(0,.9,-.3)); coin((-1.75,-.1,-1.5),.36,s,(0,.2,.4))
+def o_fireescape(P):
+    box(3.6,.5,5.0,(0,.6,0),P.a,.02); br=mat(mixc(P.ca,'#000000',.22),rough=.9)
+    for j in range(27):
+        z=-2.42+j*.186; box(3.62,.505,.022,(0,.6,z),br,0); [box(.022,.505,.17,(x+(.2 if j%2 else 0),.598,z+.093),br,0) for x in[-1.7+i*.4 for i in range(9)] if abs(x+(.2 if j%2 else 0))<1.78]
+    lit=mat('#ffdc93',emit=2.0); dk=mat('#1c2533',rough=.1,coat=1); fr=mat('#f4ead8',rough=.6)
+    for r in range(3):
+        for x in(-1.0,1.0): z=-1.45+r*1.62; box(.82,.1,1.05,(x,.33,z),fr,.02); box(.68,.1,.9,(x,.3,z),lit if (r,x) in((0,1.0),(1,-1.0),(2,1.0)) else dk,0); box(.7,.12,.05,(x,.29,z),fr,0); box(.94,.2,.08,(x,.3,z-.56),fr,.02)
+    m=P.b
+    for r in range(3):
+        z=-2.02+r*1.62; [box(3.3,.035,.045,(0,-.0-.14*i,z),m,0) for i in range(6)]; box(3.34,.05,.1,(0,-.74,z),m,.01); [box(.05,.95,.07,(x,-.27,z),m,0) for x in(-1.65,0,1.65)]; [tube([(-1.65,-.74,z+h),(1.65,-.74,z+h)],.024,m) for h in(.55,.28)]; [tube([(x,-.74,z),(x,-.74,z+.55)],.018,m) for x in[-1.65+i*.3 for i in range(12)]]; [tube([(x,-.74,z+.55),(x,.2,z+.55)],.024,m) for x in(-1.65,1.65)]
+        if r<2:
+            s=1 if r%2==0 else -1; A=Vector((-1.2*s,-.45,z)); B=Vector((.9*s,-.45,z+1.6))
+            for dy in(-.2,.2): tube([tuple(A+Vector((0,dy,0))),tuple(B+Vector((0,dy,0)))],.032,m); tube([tuple(A+Vector((0,dy,.42))),tuple(B+Vector((0,dy,.42)))],.02,m)
+            [box(.16,.42,.025,tuple(A.lerp(B,(i+.5)/11)),m,0) for i in range(11)]
+    lathe([(0,0),(.13,0),(.17,.24),(0,.24)],P.c,(1.35,-.5,-.38),ang=50); [leaflet(.4,.09,mat('#2f9a46',rough=.4),a,(1.35,-.5,-.15),8) for a in(.5,1.2,1.9,2.6)]
+def mixc(a,b,t): x=[int(a[i:i+2],16) for i in(1,3,5)]; y=[int(b[i:i+2],16) for i in(1,3,5)]; return '#%02x%02x%02x'%tuple(int(p+(q-p)*t) for p,q in zip(x,y))
+def o_keyring(P):
+    tor(.78,.05,(0,0,1.05),P.c,(pi/2,0,0)); tor(.78,.05,(0,.1,1.05),P.c,(pi/2,0,0))
+    def key(m,a,sh,y):
+        k=cnt(); L=1.95; hd=circ(.46,0,-.5) if sh==0 else rnd(.9,.86,.2,0,-.5) if sh==1 else [(.5*math.cos(t)*(1+.16*math.cos(3*t)),-.5+.5*math.sin(t)*(1+.16*math.cos(3*t))) for t in [i*2*pi/72 for i in range(72)]]
+        ext([hd,circ(.14,0,-.26)],.11,m,.025); T=[(-.12,-.85),(.12,-.85),(.12,-2.5),(0,-2.65),(-.12,-2.5)]; ext([T],.1,m,.02); [ext([rnd(w,.1,.02,-.12-w/2+.04,z)],.1,m,.015) for w,z in((.2,-1.75),(.3,-1.95),(.16,-2.15),(.26,-2.35))]; box(.04,.115,1.35,(.03,0,-1.65),mat('#5a5a60',metal=1,rough=.3),0); grp(since(k),(.78*math.sin(a),y,1.05-.78*math.cos(a)+.22),(0,-a,0))
+    key(mat('#e2b23c',metal=1,rough=.2),-.42,0,.04); key(mat('#dfe3e8',metal=1,rough=.15),.02,1,-.1); key(mat('#c0693a',metal=1,rough=.22),.45,2,.06)
+    k=cnt(); ext([rnd(.95,1.5,.22,0,-.75),circ(.12,0,-.2)],.12,P.a,.04); text('VG',P.b,.46,.05,.008,(0,-.08,-.85)); grp(since(k),(.78*math.sin(1.15),-.05,1.05-.78*math.cos(1.15)+.16),(0,-.95,0)); tube([(0,0,1.83),(0,0,9)],.02,P.c).name='long'
+def o_bottlecap(P):
+    def cap(l,rot,s,m,lab,face=True):
+        k=cnt(); n=21; v=[];f=[]; N2=n*16; prof=[(0,.24,0),(.72,.24,0),(.86,.2,0),(.95,.1,.2),(1.02,-.08,.75),(1.07,-.24,1)]
+        for r,z,q in prof:
+            for i in range(N2): a=2*pi*i/N2; rr=r+q*.055*math.cos(n*a); v.append((rr*math.cos(a),rr*math.sin(a),z))
+        for j in range(len(prof)-1):
+            for i in range(N2): f.append((j*N2+i,j*N2+(i+1)%N2,(j+1)*N2+(i+1)%N2,(j+1)*N2+i))
+        o=mesh(v,f,m,True,50); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.035; q.offset=-1
+        if face: cyl(.7,.012,(0,0,.247),lab,bev=0); o=ext([star(5,.5,.21)],.03,P.c,.006); o.rotation_euler=(0,0,0); o.matrix_world=Matrix.Translation((0,0,.262))
+        else: cyl(.84,.02,(0,0,.16),lab,bev=0)
+        grp(since(k),l,rot,s)
+    cap((-.15,0,.35),(1.12,.0,-.12),1.25,P.a,P.b); cap((1.35,-.75,-.95),(.12,.1,.3),.62,P.b,P.a); cap((-1.35,-.8,-.92),(2.75,.1,.2),.62,P.c,mat('#e8e2d4',rough=.7),False); cap((.25,-1.45,-1.0),(.05,-.06,1.0),.5,P.c if False else P.a,P.c)
+def o_pillowfort(P):
+    def pil(l,s,m,rot):
+        k=cnt(); o=box(1,1,1,(0,0,0),m,0); o.modifiers.clear(); o.modifiers.new('a','SUBSURF').levels=0
+        bpy.data.objects.remove(o); n=26; v=[];f=[]
+        for sg in(1,-1):
+            for i in range(n+1):
+                for j in range(n+1): x=-1+2*i/n; y=-1+2*j/n; h=((1-x**4)*(1-y**4))**.42; p=1-.1*(1-abs(y))*abs(x)**3; v.append((x*(1-.07*(1-y*y)),y*(1-.07*(1-x*x)),sg*.36*h+.015*math.sin(7*x+3*y)*h))
+        m_=(n+1)**2
+        for i in range(n):
+            for j in range(n): a=i*(n+1)+j; f+=[(a,a+n+1,a+n+2,a+1),(m_+a,m_+a+1,m_+a+n+2,m_+a+n+1)]
+        o=mesh(v,f,m); w=o.modifiers.new('w','WELD'); w.merge_threshold=.02; B=[(x,y,0) for x,y in [(-1+.07*(1-t*t)*1,t) for t in [i/8-1 for i in range(17)]]]; o.scale=(s[0]/2,s[1]/2,1); o.location=l; o.rotation_euler=rot; return o
+    pil((-1.35,.15,-.35),(1.7,1.7,1),P.a,(0,pi/2-.14,0)); pil((1.35,.15,-.35),(1.7,1.7,1),P.b,(0,pi/2+.14,0)); pil((0,.95,-.35),(2.5,1.7,1),P.c,(pi/2-.12,0,0)); pil((0,-.2,-1.16),(2.5,1.9,1),mat('#fff6e6',rough=.9),(0,0,.02))
+    v=[];n=60;m2=24; st=[mat('#fff6e6',rough=.9),P.a]
+    for i in range(n+1):
+        for j in range(m2+1): u=-1+2*i/n; w=-1+2*j/m2; x=2.15*u; e=max(0,abs(x)-1.42); z=.72+.16*math.cos(u*3.1)-e*1.55+.05*math.sin(9*w+2*u)*(e+.25)-.12*max(0,-w-.6)*3; xx=math.copysign(min(abs(x),1.42)+e*.42,x); v.append((xx,.1+1.28*w,z))
+    f=[[],[]]
+    for i in range(n):
+        for j in range(m2): a=i*(m2+1)+j; f[(i//5)%2].append((a,a+m2+1,a+m2+2,a+1))
+    for k_ in(0,1): o=mesh(v,f[k_],st[k_]); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.05
+    [sph(.06,(-1.3+i*.29,-1.2,.74-.17*math.sin(pi*i/9)),mat('#ffd98a',emit=12)) for i in range(10)]; tube([(-1.3+i*.145,-1.2,.8-.17*math.sin(pi*i/18)) for i in range(19)],.014,mat('#1a1a1e'),raw=True); cyl(.09,.5,(.35,-.75,-.72),P.b,(0,pi/2,.5)); lathe([(.09,0),(.15,.12),(.15,.2),(0,.2)],P.b,(.57,-.63,-.72),(0,pi/2,.5),ang=50); sph(.12,(.72,-.55,-.72),mat('#fff1cf',emit=14),(.4,1,1),(0,0,.5))
+def o_doormat(P):
+    W,D=3.6,2.2; m=bump(mat(P.ca,rough=1),150,1.0,.06); box(W,D,.16,(0,0,0),m,.03); random.seed(9); [box(W-.2*i,.06,.175,(0,sg*(D/2-.12-.14*i),0),P.b if i==0 else m,0) for i in range(1) for sg in(-1,1)]; [box(.06,D-.24,.175,(sg*(W/2-.12),0,0),P.b,0) for sg in(-1,1)]
+    v=[];f=[]
+    for i in range(5200): x=random.uniform(-W/2,W/2); y=random.uniform(-D/2,D/2); a=random.uniform(0,2*pi); h=random.uniform(.03,.075); k=len(v); dx,dy=.011*math.cos(a),.011*math.sin(a); tx,ty=random.uniform(-.03,.03),random.uniform(-.03,.03); v+=[(x-dx,y-dy,.07),(x+dx,y+dy,.07),(x+tx,y+ty,.08+h)]; f.append((k,k+1,k+2))
+    mesh(v,f,mat(P.ca,rough=1),False); t=text('HELLO',P.b,1.0,.1,.012,(0,-.02,.1),(-pi/2,0,0),sp=1.05)
+    k=cnt(); cb=mat('#c98a45',rough=.85); box(1.15,.95,.7,(0,0,.35),cb,.02); box(.2,.96,.705,(0,0,.352),mat('#e9c48c',rough=.35,coat=.5),0); box(.42,.3,.01,(.3,-.12,.706),mat('#fffaf0',rough=.8),0); [box(.26-.06*i,.025,.012,(.27,-.06-.06*i,.708),mat('#1a1a1e',rough=.8),0) for i in range(3)]; box(.4,.01,.26,(-.32,-.481,.36),P.c,0); grp(since(k),(1.75,-1.5,-.08),(0,0,.32))
