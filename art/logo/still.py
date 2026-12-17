@@ -53,7 +53,7 @@ if KIND[:2] in('wa','he','bg'):
         V_=KIND=='wallk'; kl.energy=0
         def gl(l,e,cc,sz):
             d=bpy.data.lights.new('GL','AREA'); d.size=sz; d.energy=e; d.color=hexc(cc)[:3]; o=bpy.data.objects.new('GL',d); col.link(o); o.location=l; o.rotation_euler=(Vector((0,1.6,0))-o.location).to_track_quat('-Z','Y').to_euler(); o.visible_glossy=True
-        gl((-12,-3.2,17) if V_ else (-19,-3.4,12),9000,'#ffe9d6',2.2); gl((13,-2.6,-17) if V_ else (20,-2.8,-10),16000,'#ff4208',2.2)
+        gl((-13,-4.6,22) if V_ else (-23,-4.8,14),8500,'#ffe9d6',3); gl((15,-4.2,-23) if V_ else (25,-4.4,-12),17000,'#ff4208',3)
         wi=wm.node_tree.nodes['Principled BSDF'].inputs; wi['Roughness'].default_value=.46; S.world.node_tree.nodes['Background'].inputs[1].default_value=.10
         for o in L2: E_(o.data.materials[0]).default_value=.9; o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=hexc('#ff5a1a'); o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=hexc('#ff5a1a')
 S.render.threads_mode='AUTO' if os.environ.get('CI') else 'FIXED'; S.render.threads=3; S.render.filepath=OUTP; bpy.ops.render.render(write_still=True)
