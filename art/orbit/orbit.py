@@ -1,0 +1,99 @@
+"""Low Orbit: the beat grid is three orbits of 16 beads, a moon is the playhead, the planet is liquid chrome.
+blender -b -P orbit.py -- data.json outprefix WxH samples t0 f0 f1 [step]  (frames count from t0)"""
+import bpy,sys,json,math,random,bisect,os
+from mathutils import Vector,Matrix
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+A=sys.argv[sys.argv.index('--')+1:]; J=json.load(open(A[0])); OUT=A[1]; W,H=map(int,A[2].split('x')); SPP=int(A[3]); T0=float(A[4]); F0,F1=int(A[5]),int(A[6]); ST=int(A[7]) if len(A)>7 else 1
+BAR=J['bar']; FPS=J['fps']; pi=math.pi
+bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=6; c.glossy_bounces=5; c.caustics_refractive=c.caustics_reflective=False; c.sample_clamp_indirect=5; c.seed=1
+S.render.resolution_x,S.render.resolution_y=W,H; S.view_settings.view_transform='Khronos PBR Neutral'; S.render.image_settings.file_format='PNG'; S.render.use_persistent_data=True
+def hexc(h): v=[int(h[i:i+2],16)/255 for i in(1,3,5)]; return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in v)+(1,)
+def lerp(a,b,t): return tuple(p+(q-p)*t for p,q in zip(a,b))
+def mat(col,metal=0,rough=.2,coat=0,emit=0,ecol=None):
+    m=bpy.data.materials.new('m'); m.use_nodes=True; I=m.node_tree.nodes['Principled BSDF'].inputs; I['Base Color'].default_value=hexc(col); I['Metallic'].default_value=metal; I['Roughness'].default_value=rough; I['Coat Weight'].default_value=coat; I['Emission Color'].default_value=hexc(ecol or col); I['Emission Strength'].default_value=emit; return m
+def I(m,n): return m.node_tree.nodes['Principled BSDF'].inputs[n]
+def ramp(r,st):
+    e=r.color_ramp.elements
+    while len(e)>1: e.remove(e[0])
+    e[0].position=st[0][0]; e[0].color=hexc(st[0][1])
+    for p,q in st[1:]: x=e.new(p); x.color=hexc(q)
+col=S.collection.objects
+def sm(o):
+    for p in o.data.polygons: p.use_smooth=True
+    return o
+# world: banded purple / peach so the chrome has something to say
+w=bpy.data.worlds.new('W'); S.world=w; w.use_nodes=True; nt=w.node_tree; bgn=nt.nodes['Background']; tc=nt.nodes.new('ShaderNodeTexCoord'); wm=nt.nodes.new('ShaderNodeMapping'); nz=nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.75; nz.inputs['Detail'].default_value=1.5; nz.inputs['Distortion'].default_value=.4; r=nt.nodes.new('ShaderNodeValToRGB'); ramp(r,[(0,'#050212'),(.4,'#1c0c55'),(.5,'#b79bff'),(.55,'#0a0424'),(.66,'#ffd2b0'),(.72,'#0a0424'),(1,'#000000')])
+nt.links.new(tc.outputs['Generated'],wm.inputs[0]); nt.links.new(wm.outputs[0],nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'],r.inputs[0]); nt.links.new(r.outputs[0],bgn.inputs[0])
+# backdrop follows the camera
+bpy.ops.mesh.primitive_plane_add(size=60); bd=bpy.context.active_object; m=bpy.data.materials.new('bd'); m.use_nodes=True; n=m.node_tree.nodes; K=m.node_tree.links; n.clear(); out=n.new('ShaderNodeOutputMaterial'); em=n.new('ShaderNodeEmission'); t_=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.055,.055,.055); K.new(t_.outputs['Object'],mp.inputs[0]); n1=n.new('ShaderNodeTexNoise'); n1.noise_dimensions='4D'; n1.inputs['Scale'].default_value=1.5; n1.inputs['Detail'].default_value=.6; n1.inputs['Distortion'].default_value=.9; K.new(mp.outputs[0],n1.inputs['Vector']); rr=n.new('ShaderNodeValToRGB'); ramp(rr,[(0,'#020106'),(.44,'#060316'),(.54,'#1d0b5c'),(.60,'#5a35c9'),(.635,'#ff9a6a'),(.665,'#3c1b96'),(.74,'#080318'),(1,'#020106')]); K.new(n1.outputs['Fac'],rr.inputs[0]); K.new(rr.outputs[0],em.inputs[0]); K.new(em.outputs[0],out.inputs[0]); bd.data.materials.append(m); bd.visible_diffuse=False; bd.visible_glossy=False; bd.visible_shadow=False
+# planet
+G=bpy.data.objects.new('G',None); col.link(G)
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6,radius=1.0); pl=sm(bpy.context.active_object); pl.data.materials.append(mat('#f4f4f6',1,.035)); tx=bpy.data.textures.new('t','CLOUDS'); tx.noise_scale=.95; tx.noise_depth=1; te=bpy.data.objects.new('TE',None); col.link(te); dm=pl.modifiers.new('d','DISPLACE'); dm.texture=tx; dm.texture_coords='OBJECT'; dm.texture_coords_object=te; dm.mid_level=.5; ss=pl.modifiers.new('s','SUBSURF'); ss.levels=ss.render_levels=1
+# orbits
+RAD=[1.72,2.28,2.8]; SZ=[.150,.135,.082]; COL=['#ff5a1f','#ffd9b8','#9d7bff']; LN=['kick','snare','hats']; rings=[];beads=[]
+um=bpy.data.meshes.new('u'); 
+bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1); u0=sm(bpy.context.active_object); um=u0.data; bpy.data.objects.remove(u0)
+def ball(mm,par=G): d=um.copy(); d.materials.append(mm); o=bpy.data.objects.new('b',d); col.link(o); o.parent=par; return o
+for k in range(3):
+    bpy.ops.mesh.primitive_torus_add(major_radius=1,minor_radius=.0105/RAD[k]*1.15,major_segments=220,minor_segments=14); o=sm(bpy.context.active_object); o.data.materials.append(mat('#efe9ff',1,.12)); o.parent=G; rings.append(o); beads.append([])
+    for s in range(16): mm=mat(COL[k],0,.22,1); b=ball(mm); beads[k].append((b,mm))
+moon=ball(mat('#ff6a24',0,.25,1,1.5)); mm_tr=[ball(mat('#ff7a3c',0,.4,0,1.2)) for _ in range(14)]
+bpy.ops.mesh.primitive_cylinder_add(radius=.0085,depth=1,rotation=(0,pi/2,0)); nd=bpy.context.active_object; bpy.ops.object.transform_apply(rotation=True); nd.data.materials.append(mat('#ffb08a',0,.4,0,3.0)); nd.parent=G
+shock=[]
+for _ in range(2): bpy.ops.mesh.primitive_torus_add(major_radius=1,minor_radius=.0028,major_segments=220,minor_segments=10); o=bpy.context.active_object; o.data.materials.append(mat('#ffffff',0,.5,0,2)); o.parent=G; shock.append(o)
+random.seed(4); dust=mat('#cfc2ff',0,.5,0,.9)
+for _ in range(170):
+    o=bpy.data.objects.new('d',um); d=Vector((random.uniform(-9,9),random.uniform(-5,9),random.uniform(-5,5)))
+    if math.hypot(d.x,d.y,d.z)<3.4: continue
+    o=ball(dust,None); o.location=d; o.scale=(random.uniform(.008,.024),)*3
+def area(l,s,p,cc):
+    d=bpy.data.lights.new('A','AREA'); d.energy=p; d.size=s; d.color=hexc(cc)[:3]; o=bpy.data.objects.new('A',d); col.link(o); o.location=l; o.rotation_euler=(-Vector(l)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
+area((-4,-5,5),2.2,420,'#efe6ff'); area((5,-2,2.5),1.6,260,'#ffb08a'); area((0,5,5),3,260,'#7b4cf5')
+cd=bpy.data.cameras.new('C'); cam=bpy.data.objects.new('C',cd); col.link(cam); S.camera=cam; cd.lens=46; cd.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL'
+EV={k:J['lanes'][k] for k in LN}; TT={k:[e[0] for e in EV[k]] for k in LN}; ARM={k:{} for k in LN}
+for k in LN:
+    for t,s,b,v,_ in EV[k]: ARM[k].setdefault(b,set()).add(s)
+ease=lambda x:1-(1-max(0,min(1,x)))**3
+def back(x): x=max(0,min(1,x)); return 1+2.2*(x-1)**3+1.2*(x-1)**2
+def openness(t):   # orbits fold into the planet when the drums leave, burst out on the hook
+    v=.0
+    for a,b,n in J['sec']:
+        if a<=t<b or (b==J['sec'][-1][1] and t>=a):
+            if n=='Hook': v=.36+.64*back((t-a)/.55)
+            elif n=='Intro': v=.36+.5*ease((t-a)/6)
+            else: p=ease((t-a)/1.4); pull=ease((t-(b-1.0))/1.0) if n in('Build','Break') else 0; v=1-.5*p-.14*pull if a>0 and n!='Outro' else 1-.6*p
+            if n=='Build': v=.86-.36*ease((t-a)/1.4)-.14*pull
+    return v
+def hook(t):
+    for a,b,n in J['sec']:
+        if n=='Hook' and a<=t<b+.8: return min(ease((t-a)/.12),1-ease((t-b)/.8)), t-a
+    return 0,99
+SHOTS={'Intro':['wide','macro'],'Build':['macro','low'],'Hook':['wide','low','top','macro','wide','top','low','macro'],'Break':['macro','wide'],'Outro':['low','wide']}
+def shot(t):   # a cut every 4 bars
+    for a,b,n in J['sec']:
+        if a<=t<b or b==J['sec'][-1][1]: L=SHOTS[n]; x=(t-a+1e-4)/(4*BAR); return L[int(x)%len(L)],x%1
+def last(k,t): i=bisect.bisect_right(TT[k],t+1e-3)-1; return t-TT[k][i] if i>=0 else 99
+def frame(fr):
+    t=T0+fr/FPS; op=openness(t); hk,since=hook(t); bar=int((t+1e-3)//BAR); ph=(t/BAR)%1; kt=last('kick',t) if hk>0 or t<14.3 else 99; st_=last('snare',t); ke=math.exp(-kt/.13); se=math.exp(-st_/.16); sub=J['sub'][min(len(J['sub'])-1,int(t*24))]
+    te.location=(t*.21,t*.13,t*.17); dm.strength=.10+.16*sub+.10*ke*hk; q=.96+.05*ke*(.4+.6*hk); pl.scale=(q,)*3
+    G.rotation_euler=(math.radians(5*math.sin(t*.33)),math.radians(-9+5*math.sin(t*.27+1)),0)
+    th=lambda s:-pi/2-2*pi*s/16
+    for k in range(3):
+        R=RAD[k]*(.46+.54*op) if k else RAD[k]*(.62+.38*op); rings[k].scale=(R,R,R); cur=ARM[LN[k]].get(bar,set()) if hk>.05 or k==0 and t<14.2 else set(); prv=ARM[LN[k]].get(bar-1,set()); mixb=min(1,(ph*BAR)/.10); hits={}
+        i=bisect.bisect_right(TT[LN[k]],t+1e-3)-1
+        while i>=0 and t-TT[LN[k]][i]<1.2: e=EV[LN[k]][i]; hits[e[1]]=max(hits.get(e[1],0),math.exp(-(t-e[0])/.17)*(.55+.45*e[3])); i-=1
+        for s,(b,mm) in enumerate(beads[k]):
+            on=(s in cur)*mixb+(s in prv and hk>.05)*(1-mixb); h=hits.get(s,0); a=th(s); b.location=(R*math.cos(a),R*math.sin(a),0); z=SZ[k]*(.36+.64*on)*(1+.75*h)*(.7+.3*op); b.scale=(z,)*3; I(mm,'Base Color').default_value=lerp(hexc('#2a2148'),hexc(COL[k]),on); I(mm,'Metallic').default_value=.9*(1-on); I(mm,'Emission Strength').default_value=.10*on+1.25*h
+    a=th(ph*16); Ro=3.12*(.46+.54*op); Ri=1.18; moon.location=(Ro*math.cos(a),Ro*math.sin(a),0); moon.scale=(.13+.03*ke,)*3; nd.location=((Ro+Ri)/2*math.cos(a),(Ro+Ri)/2*math.sin(a),0); nd.rotation_euler=(0,0,a); nd.scale=(Ro-Ri,1,1)
+    for q_,o in enumerate(mm_tr): aa=a+.055*(q_+1.6); o.location=(Ro*math.cos(aa),Ro*math.sin(aa),0); o.scale=(.052*(1-q_/14)**1.3+.002,)*3
+    for q_,o in enumerate(shock):
+        dt=st_ if q_==0 else since; D=.75 if q_==0 else 1.1; x=dt/D; vis=0<=x<1 and hk>0; o.hide_render=not vis
+        if vis: rr_=1.1+(3.4 if q_==0 else 7)*ease(x); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x)**2.5
+    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H
+    if sh_=='wide': az=math.radians(-24+u*13); el=math.radians(17+u*5); D=11.6-1.1*u; look=Vector((0,0,-.05)); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.75 if tall else 1); ln=46; fs=.9; foc=D
+    elif sh_=='low': p=Vector((-2.5+1.5*u,-5.3+.35*u,.62+.18*u)); look=Vector((-.1+.5*u,-.6,-.06)); ln=34 if not tall else 24; fs=.2+.25*(1-hk); foc=(p-Vector((p.x*.35,-2.6,0))).length*hk+(p.length-.8)*(1-hk)
+    elif sh_=='top': a_=.5*u; D=13.6-1.2*u; p=Vector((.02*math.sin(a_),-.9,D*(1.75 if tall else 1))); look=Vector((0,0,0)); ln=46; fs=1.2; foc=D
+    else: p=Vector((2.35-1.0*u,-3.5-.2*u,.95-.35*u))*(1.35 if tall else 1); look=Vector((.12,0,.04)); ln=40; fs=.34; foc=p.length-1.15
+    cam.location=p*(1-push)+Vector((wob*math.sin(t*90),0,wob*math.cos(t*77))); f=(look-cam.location).normalized(); cam.rotation_euler=f.to_track_quat('-Z','Y').to_euler(); cam.rotation_euler.rotate_axis('Z',math.radians((16*u-8) if sh_=='top' else 2.5*math.sin(t*.21)-(5 if sh_=='low' else 0))); cd.lens=ln; cd.dof.use_dof=True; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fs
+    bd.location=look+f*(13 if sh_!='top' else 9); bd.rotation_euler=(-f).to_track_quat('Z','Y').to_euler(); n1.inputs['W'].default_value=t*.045; em.inputs[1].default_value=(.5+.42*hk)+.12*se*hk+1.3*math.exp(-since/.2)*hk; bgn.inputs[1].default_value=1.0+.55*hk+.35*se*hk; wm.inputs['Rotation'].default_value=(t*.05,t*.03,t*.08)
+for fr in range(F0,F1+1,ST): frame(fr); S.render.filepath=f'{OUT}{fr:05d}.png'; bpy.ops.render.render(write_still=True); print('FR',fr,flush=True)

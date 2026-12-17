@@ -1,0 +1,44 @@
+name: scene3d
+on:
+  workflow_dispatch:
+    inputs:
+      script: { required: true }
+      data: { required: true }
+      res: { default: "1280x720" }
+      samples: { default: "28" }
+      t0: { default: "0" }
+      frames: { required: true }
+permissions: { contents: read }
+env: { BV: "4.5.16" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - id: l
+        run: echo "list=$(python3 -c 'import json,sys; n=int(sys.argv[1]); k=min(n,60); print(json.dumps([f"{i*n//k} {(i+1)*n//k-1}" for i in range(k)]))' "${{ inputs.frames }}")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { range: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: "blender-${{ env.BV }}" }
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libegl1 > /dev/null
+      - id: r
+        run: |
+          mkdir out; ~/blender/blender -b -P "art/${{ inputs.script }}" -- "art/${{ inputs.data }}" "$PWD/out/f" ${{ inputs.res }} ${{ inputs.samples }} ${{ inputs.t0 }} ${{ matrix.range }} 2>&1 | grep -iE "error|traceback|line [0-9]|^FR" | tail -30; ls out | wc -l; R="${{ matrix.range }}"; echo "n=${R// /-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ steps.r.outputs.n }}", path: out, retention-days: 3, compression-level: 0 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; which ffmpeg || sudo apt-get install -y -qq ffmpeg > /dev/null ; ls all | wc -l; ffmpeg -v error -y -framerate 24 -i all/f%05d.png -c:v libx264 -crf 11 -preset slow -pix_fmt yuv420p scene.mp4; ls -la scene.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: scene, path: scene.mp4, retention-days: 7, compression-level: 0 }
