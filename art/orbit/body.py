@@ -11,7 +11,7 @@ def quilt(name,K,mat,NU=420,NV=300,q=9,amp=.13,seed=0,open_=False,sq=2.6,coll=No
     for j in range(1,NV): ln.append(ln[-1]+(Vector(C[j][:3])-Vector(C[j-1][:3])).length+.35*abs(C[j][3]-C[j-1][3]))
     T=ln[-1]
     for j in range(NV):
-        cx,cy,cz,a,b=C[j]; d=Vector(C[min(NV-1,j+1)][:3])-Vector(C[max(0,j-1)][:3]); d=d.normalized() if d.length>1e-6 else Vector((0,0,1)); ux=Vector((1,0,0)); ux=(ux-d*ux.dot(d)).normalized(); uy=d.cross(ux)
+        cx,cy,cz,a,b=C[j]; d=Vector(C[min(NV-1,j+1)][:3])-Vector(C[max(0,j-1)][:3]); d=d.normalized() if d.length>1e-6 else Vector((0,0,1)); d=-d if d.z<0 else d; ux=Vector((1,0,0)); ux=(ux-d*ux.dot(d)).normalized(); uy=d.cross(ux)
         s=ln[j]/T*q+.0; ph=s%1; puff=abs(math.sin(pi*ph))**.55
         for i in range(NU):
             th=2*pi*i/NU; c,sn=math.cos(th),math.sin(th); r=(abs(c)**sq+abs(sn)**sq)**(-1/sq); x,y=a*c*r,b*sn*r; nrm=Vector((c/a,sn/b)).normalized(); p3=(c*3.1+seed,sn*3.1,s*.9)
@@ -26,9 +26,9 @@ def quilt(name,K,mat,NU=420,NV=300,q=9,amp=.13,seed=0,open_=False,sq=2.6,coll=No
 def build(mat,metal,inner):
     O=[]
     O.append(quilt('torso',[(0,.1,-6.2,1.75,1.12),(0,.1,-5.2,1.85,1.18),(0,.08,-4.2,1.98,1.22),(0,.08,-3.3,2.06,1.22),(0,.1,-2.8,1.94,1.12),(0,.12,-2.42,1.66,1.0),(0,.1,-2.12,1.26,.92),(0,.06,-1.86,1.0,.92)],mat,q=8,amp=.115,seed=2.3,wr=1.35))
-    O.append(quilt('collar',[(0,.06,-1.98,1.10,1.02),(0,.04,-1.7,1.10,1.04),(0,.02,-1.35,1.08,1.06),(0,0,-1.02,1.10,1.09),(0,0,-.86,1.06,1.05),(0,0,-.84,.97,.96),(0,0,-1.1,.95,.94)],mat,NV=200,q=3.0,amp=.11,seed=7.1,wr=1.15))
+    O.append(quilt('collar',[(0,.06,-1.98,1.10,1.02),(0,.04,-1.7,1.10,1.04),(0,.02,-1.35,1.08,1.06),(0,0,-1.02,1.10,1.09),(0,0,-.86,1.06,1.05),(0,0,-.86,.96,.95),(0,0,-1.15,.92,.91),(0,0,-1.6,.88,.87)],mat,NV=200,q=3.0,amp=.11,seed=7.1,wr=1.15))
     for s in(-1,1): O.append(quilt('arm',[(s*.95,.16,-2.42,.66,.62),(s*1.5,.14,-2.62,.78,.76),(s*2.12,.10,-2.95,.86,.86),(s*2.42,.02,-3.6,.84,.86),(s*2.56,-.1,-4.4,.80,.84),(s*2.6,-.3,-5.3,.74,.78),(s*2.55,-.5,-6.2,.7,.72)],mat,q=8,amp=.115,seed=4.7+s*3,wr=1.35))
-    bpy.ops.mesh.primitive_cylinder_add(radius=.86,depth=1.3,location=(0,0,-1.62),vertices=96); n=bpy.context.active_object; n.data.materials.append(inner); O.append(n)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.86,depth=1.3,location=(0,0,-2.15),vertices=96); n=bpy.context.active_object; n.data.materials.append(inner); O.append(n)
     # zip down the front
     import itertools
     pts=[(0,-1.17-.02*math.sin(z*5),z) for z in [-.92-.045*k for k in range(24)]]+[(0,-1.10-.14*min(1,(-2.0-z)/.8)-.0,z) for z in [-2.0-.045*k for k in range(90)]]

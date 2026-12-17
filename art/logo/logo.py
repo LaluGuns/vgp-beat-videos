@@ -22,18 +22,16 @@ bpy.context.view_layer.objects.active=mk; mk.select_set(True); bpy.ops.object.co
 bpy.ops.mesh.primitive_cylinder_add(radius=.31,depth=4.4,vertices=72); cu=bpy.context.active_object; along(cu,Vector((mx,0,mz))-ax*1.5); cu.hide_render=True; cu.display_type='WIRE'; bo=mk.modifiers.new('b','BOOLEAN'); bo.operation='DIFFERENCE'; bo.object=cu; bo.solver='EXACT'; mk.modifiers.new('w','WEIGHTED_NORMAL')
 for q_ in range(7): bpy.ops.mesh.primitive_torus_add(major_radius=.3,minor_radius=.018,major_segments=72,minor_segments=10); t=bpy.context.active_object; t.data.materials.append(steel); along(t,Vector((mx,0,mz))-ax*(.25+.33*q_))
 bm,bk=emis('#ff6a1f',0); bpy.ops.mesh.primitive_cylinder_add(radius=.3,depth=.02,vertices=64); b=bpy.context.active_object; b.data.materials.append(bm); along(b,Vector((mx,0,mz))-ax*2.7)
-def word(s,size,z,gap,m):
-    L=[];tot=sum(g['w'] for g in J[s])+gap*(len(J[s])-1); x=-tot/2
-    for g in J[s]:
-        if g['o']:
-            c_=bpy.data.curves.new('T','CURVE'); c_.dimensions='2D'; c_.fill_mode='BOTH'; c_.extrude=.08; c_.bevel_depth=.012; c_.bevel_resolution=2; c_.offset=-.012
-            for P_ in g['o']:
-                q=c_.splines.new('POLY'); q.points.add(len(P_)-1); q.use_cyclic_u=True
-                for i,(a_,b_) in enumerate(P_): q.points[i].co=(a_-g['w']/2,b_,0,1)
-            o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(m); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; L.append((o,(x+g['w']/2)*size))
-        x+=g['w']+gap
+def word(W_,size,m,ext=.16):
+    L=[]
+    for g in W_['g']:
+        c_=bpy.data.curves.new('T','CURVE'); c_.dimensions='2D'; c_.fill_mode='BOTH'; c_.extrude=ext; c_.bevel_depth=.022; c_.bevel_resolution=2; c_.offset=-.022
+        for P_ in g['o']:
+            q=c_.splines.new('POLY'); q.points.add(len(P_)-1); q.use_cyclic_u=True
+            for i,(a_,b_) in enumerate(P_): q.points[i].co=(a_,b_,0,1)
+        o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(m); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; L.append((o,g['x']*size))
     return L
-t1=word('VIRZY GUNS',1.32,0,.17,mat('#f1ede4',.1,.3,.4,.35)); t2=word('BEATS',.62,0,.55,mat('#ff6a1f',0,.35,.3,.95))
+t1=word(J['t1'],1.44,mat('#fff8ec',0,.28,.5,.82)); t2=word(J['t2'],.66,mat('#ff6a1f',0,.35,.3,1.15)); SH2=(J['t1']['w']*1.44-J['t2']['w']*.66)/2; t2=[(o,x+SH2) for o,x in t2]
 # the shot: tracer, sparks, shell
 tm,tk=emis('#ff7a2a',6); bpy.ops.mesh.primitive_cone_add(radius1=.085,radius2=.0,depth=1,vertices=24); tr=bpy.context.active_object; tr.data.materials.append(tm); tr.rotation_euler=(0,-pi/2,0); tr.location.x=-.5; bpy.ops.object.transform_apply(location=True,rotation=True); hm,hk=emis('#fff1dc',12); bpy.ops.mesh.primitive_uv_sphere_add(radius=.13); hd=bpy.context.active_object; hd.data.materials.append(hm)
 random.seed(5); spk=[]; sm_,sk_=emis('#ffb36a',8); um=bpy.data.meshes.new('u'); bpy.ops.mesh.primitive_cube_add(size=1); u0=bpy.context.active_object; um=u0.data; um.materials.append(sm_); bpy.data.objects.remove(u0)
@@ -62,13 +60,13 @@ def frame(fr):
     if t<b*2: u=t/(b*2); p=Vector((-5.6+4.6*u,-3.1+.3*u,4.55-.3*u)); put(p,(-1.2+4.2*u,0,2.35),30,(p-Vector((-2.6+4.6*u,-.5,2.9))).length,.12,-4+3*u); sw.location=(-22+40*u,-11,6)
     elif d<0: u=(t-b*2)/(b*2); p=Vector((mx+4.6-1.5*ss(u),-1.9+1.2*u,mz-.15+.5*(1-u))); put(p,(mx,0,mz-.03),42,(p-Vector((mx,0,mz))).length,.09,5-5*u); sw.location=(6-10*u,-12,6)
     else:
-        u=d/BAR; s_=.22*math.exp(-d/.16); p=Vector((1.0-2.2*u+s_*math.sin(d*95),-(27-1.6*ease(u*1.4))*k,-1.0+.9*u+s_*math.cos(d*80))); put(p,(0,0,-1.55),46,p.length,2.0,.6*math.sin(d*60)*math.exp(-d/.15)); sw.location=(-21+62*u,-16,4)
+        u=d/BAR; s_=.22*math.exp(-d/.16); p=Vector((1.0-2.2*u+s_*math.sin(d*95),-(29-1.8*ease(u*1.4))*k,-1.3+.9*u+s_*math.cos(d*80))); put(p,(0,0,-1.75),46,p.length,2.0,.6*math.sin(d*60)*math.exp(-d/.15)); sw.location=(-21+62*u,-16,4)
     vis=d>=0
     for o,v,life in spk:
         x=d/life; o.hide_render=not(vis and x<1)
         if vis and x<1: q=Vector((mx-.3,0,mz))+v*(1-math.exp(-d*3.2))/3.2+Vector((0,0,-4.5*d*d)); w=(v*math.exp(-d*3.2)+Vector((0,0,-9*d))); o.location=q; o.rotation_euler=w.to_track_quat('X','Z').to_euler(); o.scale=(.05+.028*w.length*(1-x),.035*(1-x)+.006,.035*(1-x)+.006)
     x=mx+.4+95*max(0,d); tr.hide_render=hd.hide_render=not(vis and d<.6); hd.location=(x,0,mz-.16*(x-mx)*.0); tr.location=hd.location; tr.scale=(min(9,1+60*max(0,d)),1,1)
     sh.hide_render=not(vis and d<1.1); sh.location=(-1.2-3.2*d,-1.4-3.5*d,3.4+9.5*d-11*d*d); sh.rotation_euler=(d*9,d*14+1.2,d*5)
-    for L,de,z0 in((t1,.03,-5.35),(t2,.16,-6.5)):
-        for i,(o,x0) in enumerate(L): e=ease((d-de-.022*i)/.36); o.hide_render=d<de+.022*i; o.location=(x0*(1.10-.10*e+.018*max(0,d)),-(1-e)*1.6,z0)
+    for L,de,z0 in((t1,.0,-5.35),(t2,.22,-6.46)):
+        for i,(o,x0) in enumerate(L): e=ease((d-de-.022*i)/.36); o.hide_render=d<de+.022*i; o.location=(x0*(1.06-.06*e+.012*max(0,d)),-(1-e)*3.2,z0-(1-e)*.35)
 for fr in range(F0,F1+1,ST): frame(fr); S.render.filepath=f'{OUT}{fr:05d}.png'; bpy.ops.render.render(write_still=True); print('FR',fr,flush=True)
