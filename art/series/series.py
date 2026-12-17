@@ -92,6 +92,14 @@ for m_ in bpy.data.materials:
     if m_.name.startswith('fl#') and m_.use_nodes: m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.5 if '#0a3bff' in m_.name else 2.1
 for l in list(bpy.data.lights): bpy.data.lights.remove(l)
 S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=7; c.glossy_bounces=4; c.transmission_bounces=16 if SLUG=='flint-winter' else 7; c.max_bounces=18 if SLUG=='flint-winter' else 7; c.caustics_refractive=c.caustics_reflective=False; c.sample_clamp_indirect=5; c.seed=1
+if os.environ.get('GPU'):
+    pf=bpy.context.preferences.addons['cycles'].preferences
+    for dt in('OPTIX','CUDA'):
+        try: pf.compute_device_type=dt; pf.get_devices(); DV=[d for d in pf.devices if d.type==dt]
+        except Exception: DV=[]
+        if DV: break
+    for d in pf.devices: d.use=d.type==pf.compute_device_type
+    S.cycles.device='GPU'; S.cycles.denoising_use_gpu=True; print('GPU',pf.compute_device_type,[d.name for d in DV],flush=True)
 S.render.resolution_x,S.render.resolution_y=W,H; S.view_settings.view_transform='Khronos PBR Neutral'; S.view_settings.exposure=0; S.render.image_settings.file_format='PNG'; S.render.use_persistent_data=True
 STUDIO=isinstance(C['bg'][0],str)
 # ---- world: what the glossy things reflect
