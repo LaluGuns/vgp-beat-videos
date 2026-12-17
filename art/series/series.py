@@ -85,6 +85,7 @@ def build_head():
     for o in K:
         if o.parent is None: o.parent=P
     flat=hd in('late_checkout','back_burner'); c_=(lo+hi)/2; q=C['h']/((hi.y-lo.y) if flat else (hi.z-lo.z))
+    if hd=='obj': q=min(q,C.get('wmax',3.0)/(hi.x-lo.x))
     if flat: P.rotation_euler=(pi/2,0,0); c_=Vector((c_.x,-c_.z,c_.y))
     P.scale=(q,)*3; P.location=-c_*q; P.parent=E; return E
 HEAD=build_head()
@@ -167,8 +168,8 @@ il=None
 if C.get('inner'): il=bpy.data.lights.new('IN','AREA'); il.size=1.1; il.color=hexc(C['inner'])[:3]; ilo=bpy.data.objects.new('IN',il); col.link(ilo); ilo.parent=HEAD; ilo.location=(0,-.25,.1); ilo.rotation_euler=(pi/2,0,0); ilo.visible_camera=False
 cd=bpy.data.cameras.new('C'); cam=bpy.data.objects.new('C',cd); col.link(cam); S.camera=cam; cd.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL'; cd.clip_end=300
 # ---- title, standing behind the figure
-TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.46 if OVER else 0
-if OVER: w0_=J['title'][0]['w']; w1_=J['title'][1]['w'] if len(J['title'])>1 else -.13; size=min(.98,5.9/(w0_+w1_+.13)*.98) if W>=H else .70; tw_=(w0_+w1_+.13)*size
+TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.46 if OVER else 0; GO=.13 if SLUG=='harmattan' or len(J['title'])<2 else .46
+if OVER: w0_=J['title'][0]['w']; w1_=J['title'][1]['w'] if len(J['title'])>1 else -.13; size=min(.98,(7.2 if GO>.2 else 5.9)/(w0_+w1_+GO)*.98) if W>=H else .70; tw_=(w0_+w1_+GO)*size
 for k_,W_ in enumerate(J['title']):
     for i_,g in enumerate(W_['g']):
         c_=bpy.data.curves.new('T','CURVE'); c_.dimensions='2D'; c_.fill_mode='BOTH'; c_.extrude=.17; c_.bevel_depth=.028; c_.bevel_resolution=3; c_.offset=-.028
@@ -176,7 +177,7 @@ for k_,W_ in enumerate(J['title']):
             q=c_.splines.new('POLY'); q.points.add(len(P_)-1); q.use_cyclic_u=True
             for i,(a_,b_) in enumerate(P_): q.points[i].co=(a_,b_-.5,0,1)
         o=bpy.data.objects.new('T',c_); col.link(o); c_.materials.append(tmat); o.rotation_euler=(pi/2,0,0); o.scale=(size,)*3; o.parent=TP
-        x=(-tw_/2+(w0_/2 if k_==0 else w0_+.13+w1_/2)*size+g['x']*size) if OVER else (-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(J['title'][0]['g']))))
+        x=(-tw_/2+(w0_/2 if k_==0 else w0_+GO+w1_/2)*size+g['x']*size) if OVER else (-gap-W_['w']*size/2+g['x']*size) if k_==0 else (gap+W_['w']*size/2+g['x']*size); TT_.append((o,x,i_+(0 if k_==0 else len(J['title'][0]['g']))))
 tl=bpy.data.lights.new('TL','AREA'); tl.shape='RECTANGLE'; tl.size=8; tl.size_y=1.2; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(R_(44),0,0); tlo.visible_camera=False
 # vertical: the title is stacked above the head
 if W<H:
