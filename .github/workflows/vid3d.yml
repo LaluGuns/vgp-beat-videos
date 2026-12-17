@@ -1,0 +1,26 @@
+name: vid3d
+on:
+  workflow_dispatch:
+    inputs:
+      items: { description: "Comma-separated <slug>-wide / <slug>-tall", required: true }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.l.outputs.list }}" }
+    steps:
+      - id: l
+        run: echo "list=$(echo '${{ inputs.items }}' | python3 -c 'import sys,json; print(json.dumps([b.strip() for b in sys.stdin.read().split(",") if b.strip()]))')" >> "$GITHUB_OUTPUT"
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 14, matrix: { it: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    env: { GH_TOKEN: "${{ github.token }}", IT: "${{ matrix.it }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo rm -f /etc/apt/sources.list.d/*microsoft* ; sudo apt-get update -qq || true) ; which ffmpeg || sudo apt-get install -y -qq ffmpeg > /dev/null ; pip install -q numpy pillow
+      - run: |
+          gh release download inputs --pattern p3d.tar.gz; tar -xzf p3d.tar.gz; S=${IT%-*}; K=${IT##*-}; L="${S//-/_}-$K.mp4"; gh release download art --pattern "$L"
+          if [ $K = tall ]; then O="$S-3d-short.mp4"; else O="$S-3d-youtube-1080p.mp4"; fi
+          time python3 art/viz3d_run.py "_p3d/$IT" "$L" "_p3d/$IT.mp3" "$O"; ls -la "$O"; gh release upload videos "$O" --clobber
