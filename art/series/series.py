@@ -6,14 +6,14 @@ from mathutils import Vector,Matrix
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); import body
 A=sys.argv[sys.argv.index('--')+1:]; J=json.load(open(A[0])); SLUG=J['slug']; BAKE=A[1]=='bake'
 OUT=A[1]; W,H=map(int,(A[2] if not BAKE else '64x64').split('x')); SPP=int(A[3]) if not BAKE else 1; T0=float(A[4]) if not BAKE else 0; F0,F1=(int(A[5]),int(A[6])) if not BAKE else (0,-1); ST=int(A[7]) if len(A)>7 else 1
-BAR=J['bar']; FPS=J['fps']; pi=math.pi; R_=math.radians
+NS=J.get('steps',16); BLK=J.get('blk',4); BAR=J['bar']; TB=min(2.05*BAR,4.6); FPS=J['fps']; pi=math.pi; R_=math.radians
 # ---- heads come from the cover scenes
 src=open(os.path.join(HERE,'scenes.py'),encoding='utf8').read(); k0=src.index('\ndef cold_harbour'); src=src[:k0+1+re.search(r'\n(?=[^\s#])',src[k0+1:]).start()]
 keep=sys.argv; sys.argv=['x','--',SLUG.replace('-','_'),'x','64','8']; Z={}; exec(compile(src,'scenes','exec'),Z); sys.argv=keep; Z['reset']()
 S=bpy.context.scene; Z['S']=S; col=S.collection.objects
 def cfg(**k): return k
 DARK=lambda a,b,c,d:[(0,'#020106'),(.44,a),(.54,b),(.60,c),(.635,d),(.665,b),(.74,a),(1,'#020106')]
-C={
+CC={
 'red-laser':cfg(head='red_laser',h=3.2,z=.66,gap=.85,grid='desk',bead='cube',jk='#0b0a0c',cols=['#ff2a12','#ffffff','#ff7a6a'],idle='#3a0d10',bg=DARK('#0a0203','#3d060a','#b3121a','#ffb8a8'),lt=['#ffe2dc','#ff2a12','#ff0a2a','#ff5a3a','#ff9a8a'],title='#ffffff'),
 'tablecloth':cfg(head='cloth',h=2.55,z=.02,gap=1.3,grid='orbit',bead='coin',jk='#b5121b',cols=['#e3170d','#ffffff','#1c1c20'],idle='#b9d6e8',bg=['#cfeaf8','#7dbce0','#4a94c4'],lt=['#fff3df','#ffffff','#bfe2ff','#ffffff','#ffd9c4'],title='#d3141c',fg=1),
 'steel-toe':cfg(head='steel_toe',h=2.9,z=.1,grid='halo',bead='ball',jk='#0a0a0c',cols=['#0b0b0e','#ffffff','#ffd0a8'],idle='#c93a08',bg=['#ff7a3a','#ff4a0c','#c22a00'],lt=['#fff1e0','#ffb070','#ffffff','#ff8a3a','#ffffff'],title='#0c0b0e',fg=1,ink=1),
@@ -26,7 +26,11 @@ C={
 'back-burner':cfg(head='back_burner',h=3.1,z=.2,grid='halo',bead='ball',jk='#0c0d12',cols=['#2a5aff','#bfe9ff','#ff6a1a'],idle='#101a44',bg=DARK('#020308','#06103a','#1438c0','#8fe3ff'),lt=['#c9d8ff','#2a5aff','#1030ff','#8fc3ff','#ff7a2a'],title='#dff2ff',rad=[2.05,2.45,2.85]),
 'zinc-fence':cfg(head='zinc_fence',h=3.3,z=.55,gap=1.0,grid='desk',bead='cube',jk='#0c3d24',cols=['#ffc60a','#ffffff','#e3170d'],idle='#0a5a30',bg=['#2fbf73','#0b8a4a','#045028'],lt=['#fff0d4','#ffd24a','#8affc0','#fff0d4','#ff8a4a'],title='#ffc60a'),
 'spare-chair':cfg(head='chair',h=2.9,z=.4,gap=1.0,grid='helix',bead='cube',jk='#e2c79a',cols=['#e3101a','#fff8ea','#5a2a10'],idle='#d98a10',bg=['#ffd27a','#f5a81c','#c97800'],lt=['#fff0d0','#ffffff','#ffd9a0','#ffffff','#ff9a50'],title='#b80d16',fg=1,yaw=24),
-'kitchen-table':cfg(head='kitchen_table',h=2.9,z=.3,grid='orbit',bead='ball',jk='#1437c8',cols=['#ff7a0d','#fffaf0','#ff3d6e'],idle='#5fae8e',bg=['#c9f2de','#8fd8b6','#54a888'],lt=['#fff2da','#ffffff','#c9ffe6','#ffffff','#ffc890'],title='#ffffff',fg=1)}[SLUG]
+'kitchen-table':cfg(head='kitchen_table',h=2.9,z=.3,grid='orbit',bead='ball',jk='#1437c8',cols=['#ff7a0d','#fffaf0','#ff3d6e'],idle='#5fae8e',bg=['#c9f2de','#8fd8b6','#54a888'],lt=['#fff2da','#ffffff','#c9ffe6','#ffffff','#ffc890'],title='#ffffff',fg=1)}
+if SLUG in CC: C=CC[SLUG]
+else:
+    C=dict(J['look']); C['head']='obj'; C['fg']=C.get('bright'); C['bg']=DARK(*C['bg']['dark']) if isinstance(C['bg'],dict) else C['bg']
+    q_=C['cols']; C.setdefault('lt',[('#fff0dc' if C.get('bright') else '#ffe9d6'),q_[0] if not C.get('ink') else '#ffffff',C['bg'][0] if isinstance(C['bg'][0],str) else C['bg'][3][1],'#ffffff',C.get('acc','#ffb060')])
 hexc=Z['hexc']; ramp=Z['ramp']
 def lerp(a,b,t): return tuple(p+(q-p)*t for p,q in zip(a,b))
 def mat(c_,metal=0,rough=.2,coat=0,emit=0,ecol=None):
@@ -66,6 +70,9 @@ def build_head():
     if hd=='cloth': cloth_head()
     elif hd=='chair': Z['chair'](0,0,Z['mat']('r','#e3101a',rough=.15,coat=1),R_(180))
     elif hd=='taxi': taxi()
+    elif hd=='obj':
+        import obj as OB,types
+        o_=J['obj']; OB.N[0]=0; OB.MEMO.clear(); ca,cb,cc=o_['pal'][1:4]; fa,fb,fc=o_.get('fin') or ['gloss']*3; P_=types.SimpleNamespace(arg=o_.get('arg') or '',arg2=o_.get('arg2') or '',seed=o_.get('seed') or 1,ca=ca,cb=cb,cc=cc,a=OB.fin(ca,fa),b=OB.fin(cb,fb),c=OB.fin(cc,fc)); random.seed(P_.seed); getattr(OB,'o_'+o_['obj'])(P_)
     else: Z[hd]()
     bpy.context.view_layer.update(); K=[]
     for o in [o for o in bpy.data.objects if o not in old]:
@@ -122,15 +129,15 @@ def inst(d,mm,par=None): d=d.copy(); d.materials.clear(); d.materials.append(mm)
 wire=mat('#ffffff',1,.12)
 for k in range(3):
     beads.append([])
-    for s in range(16): mm=mat(COL[k],.9 if C.get('metal') else 0,.2,1); beads[k].append((inst(UB,mm,G),mm))
+    for s in range(NS): mm=mat(COL[k],.9 if C.get('metal') else 0,.2,1); beads[k].append((inst(UB,mm,G),mm))
     if GR!='desk': bpy.ops.mesh.primitive_torus_add(major_radius=1,minor_radius=.0105/RAD[k]*1.15,major_segments=220,minor_segments=14); o=sm(bpy.context.active_object); o.data.materials.append(wire); o.parent=G; rings.append(o)
-th=lambda s:-pi/2-2*pi*s/16
+th=lambda s:-pi/2-2*pi*s/NS
 def spot(k,s,op):
     """where step s of lane k lives"""
     if GR=='orbit': R=RAD[k]*(.46+.54*op) if k else RAD[k]*(.62+.38*op); a=th(s); return (R*math.cos(a),R*math.sin(a),0),(0,0,a)
-    if GR=='halo': R=RAD[k]*(.5+.5*op); a=pi/2-2*pi*s/16; return (R*math.cos(a),.75,R*math.sin(a)),(pi/2,0,0)
-    if GR=='helix': R=(1.95+.28*k)*(.6+.4*op); a=th(s); return (R*math.cos(a),R*math.sin(a),(.95-.85*k-.75*s/16)*op-.1),(0,0,a)
-    R=3.05+.12*k; a=R_(-90-66+132*(s+.5)/16); return (R*math.cos(a)*(.7+.3*op),R*math.sin(a)*(.75+.25*op),-1.62-.43*k-.9*(1-op)),(0,0,a+pi/2)
+    if GR=='halo': R=RAD[k]*(.5+.5*op); a=pi/2-2*pi*s/NS; return (R*math.cos(a),.75,R*math.sin(a)),(pi/2,0,0)
+    if GR=='helix': R=(1.95+.28*k)*(.6+.4*op); a=th(s); return (R*math.cos(a),R*math.sin(a),(.95-.85*k-0.75*s/NS)*op-.1),(0,0,a)
+    R=3.05+.12*k; a=R_(-90-66+132*(s+.5)/NS); return (R*math.cos(a)*(.7+.3*op),R*math.sin(a)*(.75+.25*op),-1.62-.43*k-.9*(1-op)),(0,0,a+pi/2)
 head_c=COL[0] if not C.get('ink') else '#ffffff'; LZ=SLUG=='red-laser'
 moon=inst(BALL,mat(head_c,0,.25,1,.9),G); trail=[inst(BALL,mat(head_c,0,.4,0,.8),G) for _ in range(14)]
 bpy.ops.mesh.primitive_cylinder_add(radius=.016 if LZ else .0085,depth=1); nd=bpy.context.active_object; nd.data.materials.append(mat(head_c,0,.4,0,14 if LZ else 3)); nd.parent=G
@@ -153,7 +160,7 @@ if C.get('inner'): il=bpy.data.lights.new('IN','AREA'); il.size=1.1; il.color=he
 cd=bpy.data.cameras.new('C'); cam=bpy.data.objects.new('C',cd); col.link(cam); S.camera=cam; cd.sensor_fit='HORIZONTAL' if W>=H else 'VERTICAL'; cd.clip_end=300
 # ---- title, standing behind the figure
 TT_=[]; tmat=mat(C['title'],.1,.26,.5); TP=empty('TP'); size=min(.98,3.95/max(x['w'] for x in J['title']))*(1 if W>=H else .74); gap=C.get('gap',1.2); OVER=C.get('over'); ZT=1.46 if OVER else 0
-if OVER: size=.98 if W>=H else .70; w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; tw_=(w0_+w1_+.13)*size
+if OVER: w0_=J['title'][0]['w']; w1_=J['title'][1]['w'] if len(J['title'])>1 else -.13; size=min(.98,5.9/(w0_+w1_+.13)*.98) if W>=H else .70; tw_=(w0_+w1_+.13)*size
 for k_,W_ in enumerate(J['title']):
     for i_,g in enumerate(W_['g']):
         c_=bpy.data.curves.new('T','CURVE'); c_.dimensions='2D'; c_.fill_mode='BOTH'; c_.extrude=.17; c_.bevel_depth=.028; c_.bevel_resolution=3; c_.offset=-.028
@@ -165,7 +172,7 @@ for k_,W_ in enumerate(J['title']):
 tl=bpy.data.lights.new('TL','AREA'); tl.shape='RECTANGLE'; tl.size=8; tl.size_y=1.2; tl.energy=0; tlo=bpy.data.objects.new('TL',tl); col.link(tlo); tlo.parent=TP; tlo.location=(0,-4.2,4.2); tlo.rotation_euler=(R_(44),0,0); tlo.visible_camera=False
 # vertical: the title is stacked above the head
 if W<H:
-    w0_,w1_=J['title'][0]['w'],J['title'][1]['w']; top_=C['z']+C['h']/2; n0=len(J['title'][0]['g']); one=SLUG=='harmattan'; sz_=6.1/(w0_+w1_+.13) if one else min(1.6,6.1/max(w0_,w1_)); ZT=0; k=0; NEW=[]
+    w0_=J['title'][0]['w']; w1_=J['title'][1]['w'] if len(J['title'])>1 else -.13; top_=C['z']+C['h']/2; n0=len(J['title'][0]['g']); one=SLUG=='harmattan' or len(J['title'])<2; sz_=min(1.6,6.1/(w0_+w1_+.13)) if one else min(1.6,6.1/max(w0_,w1_)); ZT=0; k=0; NEW=[]
     for wi,W_ in enumerate(J['title']):
         for g in W_['g']: o,_,i=TT_[k]; o.scale=(sz_,)*3; o['dz']=top_+.75+sz_*(.5 if one or wi else 1.78); NEW.append((o,(g['x']+((-(w0_+w1_+.13)/2+(w0_/2 if wi==0 else w0_+.13+w1_/2)) if one else 0))*sz_,i)); k+=1
     TT_=NEW
@@ -194,17 +201,17 @@ SH={'orbit':{'Intro':['side','wide'],'Build':['macro','side','wide','low'],'Hook
     'halo':{'Intro':['macro','wide'],'Build':['side','low','macro','wide'],'Hook':['wide','low','front','macro','wide','side'],'Break':['macro','front'],'Outro':['wide']},
     'helix':{'Intro':['side','wide'],'Build':['macro','low','side','wide'],'Hook':['wide','macro','low','side','front','wide'],'Break':['macro','side'],'Outro':['wide']},
     'desk':{'Intro':['macro','wide'],'Build':['desk','side','macro','wide'],'Hook':['wide','desk','low','high','macro','wide'],'Break':['macro','desk'],'Outro':['wide']}}[GR]
-def shot(t): i,a,b,n_=sect(t); L=SH[n_]; x=(t-a+1e-4)/(4*BAR); return L[int(x)%len(L)],x%1
+def shot(t): i,a,b,n_=sect(t); L=SH[n_]; x=(t-a+1e-4)/(BLK*BAR); return L[int(x)%len(L)],x%1
 def last(k,t): i=bisect.bisect_right(TT[k],t+1e-3)-1; return t-TT[k][i] if i>=0 else 99
 def playhead(x,op,ke):
     if GR=='desk':
-        Ro=3.42; f_=lambda a:Vector((Ro*math.cos(a)*(.7+.3*op),Ro*math.sin(a)*(.75+.25*op),-1.2-.9*(1-op))); a=R_(-90-66+132*(x+.5)/16); moon.location=f_(a); nd.location=f_(a)+Vector((0,0,-.72)); nd.scale=(1,1,1.5)
+        Ro=3.42; f_=lambda a:Vector((Ro*math.cos(a)*(.7+.3*op),Ro*math.sin(a)*(.75+.25*op),-1.2-.9*(1-op))); a=R_(-90-66+132*(x+.5)/NS); moon.location=f_(a); nd.location=f_(a)+Vector((0,0,-.72)); nd.scale=(1,1,1.5)
         for q_,o in enumerate(trail): o.location=f_(a-.035*(q_+1.6)); o.scale=(.05*(1-q_/14)**1.3+.002,)*3
     elif GR=='helix':
         Ro=2.75*(.6+.4*op); f_=lambda a:Vector((Ro*math.cos(a),Ro*math.sin(a),1.05*op-.1)); a=th(x); moon.location=f_(a); nd.location=f_(a)+Vector((0,0,-1.4*op)); nd.scale=(1,1,2.8*op)
         for q_,o in enumerate(trail): o.location=f_(a+.055*(q_+1.6)); o.scale=(.052*(1-q_/14)**1.3+.002,)*3
     else:
-        Ro=(RAD[2]+.32)*(.48+.52*op); Ri=1.25; f_=(lambda a,r:Vector((r*math.cos(a),.75,r*math.sin(a)))) if GR=='halo' else (lambda a,r:Vector((r*math.cos(a),r*math.sin(a),0))); a=pi/2-2*pi*x/16 if GR=='halo' else th(x)
+        Ro=(RAD[2]+.32)*(.48+.52*op); Ri=1.25; f_=(lambda a,r:Vector((r*math.cos(a),.75,r*math.sin(a)))) if GR=='halo' else (lambda a,r:Vector((r*math.cos(a),r*math.sin(a),0))); a=pi/2-2*pi*x/NS if GR=='halo' else th(x)
         moon.location=f_(a,Ro); nd.location=f_(a,(Ro+Ri)/2); nd.rotation_euler=(f_(a,1)-f_(a,0)).to_track_quat('Z','Y').to_euler(); nd.scale=(1,1,Ro-Ri)
         for q_,o in enumerate(trail): o.location=f_(a+.055*(q_+1.6),Ro); o.scale=(.052*(1-q_/14)**1.3+.002,)*3
     moon.scale=(.12+.03*ke,)*3
@@ -228,11 +235,11 @@ def frame(fr):
             if GR=='desk': z=(.118 if k<2 else .095)*(.55+.45*on); b.scale=(z*1.15,z*(1+2.2*h),z*1.15)
             else: b.scale=(z,)*3
             I(mm,'Base Color').default_value=lerp(hexc(C['idle']),hexc(COL[k]),on); I(mm,'Emission Strength').default_value=(.06*on+.5*h) if STUDIO else (.10*on+1.25*h)
-    playhead(ph*16,op,ke)
+    playhead(ph*NS,op,ke)
     for q_,o in enumerate(shock):
         dt=st_ if q_==0 else since; x_=dt/(.75 if q_==0 else 1.1); vis=0<=x_<1 and hk>0; o.hide_render=not vis
         if vis: rr_=1.3+(3.2 if q_==0 else 7)*ease(x_); o.scale=(rr_,rr_,rr_*.9); I(o.data.materials[0],'Emission Strength').default_value=1.6*(1-x_)**2.5
-    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.42 if OVER and sn=='Hook' and since<4*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
+    sh_,u=shot(t); wob=.010*se*hk; push=.018*ke*hk; tall=W<H; up=.16*max(0,C['h']-2.2)+(.42 if OVER and sn=='Hook' and since<BLK*BAR else 0); tf=1+.17*max(0,C['h']-2.2)
     if sh_=='wide': az=R_(-20+u*15); el=R_((4 if GR=='halo' else 13)+u*4); D=12.6-1.4*u; look=Vector((0,0,-.95+up*2.1+(2.2 if tall else 0))); p=Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*D*(1.52 if tall else 1)*(1+.95*(tf-1))+Vector((0,0,-.9+up)); ln=46; fs=.9; foc=D-.9
     elif sh_=='low': p=Vector((-2.9+1.4*u,-6.9+.5*u,-2.65+.35*u))*(1.2 if tall else 1)*tf; look=Vector((.15,0,-.05+up*1.5)); ln=32; fs=.5; foc=p.length-1.0
     elif sh_=='top': D=12.8-1.2*u; p=Vector((.4,-6.0+1.2*u,D*(1.5 if tall else 1))); look=Vector((0,-.1,-.2)); ln=46; fs=1.2; foc=p.length-.6
@@ -242,10 +249,10 @@ def frame(fr):
     elif sh_=='side': az=R_(48-16*u); D=8.2; p=Vector((math.sin(az)*D,-math.cos(az)*D,2.0+up))*(1.35 if tall else 1)*tf; look=Vector((-.2,0,-.65+up)); ln=42; fs=.55; foc=p.length-.9
     else: p=Vector((2.9-1.2*u,-5.3-.2*u,.95+up-.35*u))*(1.35 if tall else 1)*tf; look=Vector((.1,0,C['z']-.05)); ln=40; fs=.42; foc=p.length-1.15
     cam.location=p*(1-push)+Vector((wob*math.sin(t*90),0,wob*math.cos(t*77))); f=(look-cam.location).normalized(); cam.rotation_euler=f.to_track_quat('-Z','Y').to_euler(); cam.rotation_euler.rotate_axis('Z',R_((16*u-8) if sh_=='top' else 2.2*math.sin(t*.21))); cd.lens=ln; cd.dof.use_dof=True; cd.dof.focus_distance=foc; cd.dof.aperture_fstop=fs; cd.shift_x=(.21 if not tall else 0) if sn=='Outro' else 0
-    tv=sn=='Hook' and since<2.05*BAR; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+(.5*up if not tall else 0)+ZT)
+    tv=sn=='Hook' and since<TB; tl.energy=(500 if STUDIO else 900) if tv else 0; TP.rotation_euler=(0,0,math.atan2(cam.location.x,-cam.location.y)); TP.location=(0,0,.05+(.5*up if not tall else 0)+ZT)
     for o,x_,i in TT_:
         o.hide_render=not tv
-        if tv: d_=since-.018*i; e=ease(d_/.30); ot=ss_((since-1.78*BAR-.02*i)/(.27*BAR)); o.location=(x_*(1+.02*since),2.5+(1-e)*7+ot*16,ot*1.5-(1-e)*.6+o.get('dz',0)); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
+        if tv: d_=since-.018*i; e=ease(d_/.30); ot=ss_((since-.868*TB-.02*i)/(.13*TB)); o.location=(x_*(1+.02*since),2.5+(1-e)*7+ot*16,ot*1.5-(1-e)*.6+o.get('dz',0)); o.rotation_euler=(pi/2+(1-e)*.5,0,0)
     if tv: I(tmat,'Emission Strength').default_value=0 if C.get('ink') else 1.2*math.exp(-since/.28)+.30+.14*ke
     bd.location=look+f*(10 if sh_ in('top','high') else 13); bd.rotation_euler=(-f).to_track_quat('Z','Y').to_euler(); n1.inputs['W'].default_value=t*.045
     if sun: sun.location=look+f*12.6+Vector((2.6,0,1.9)); sun.rotation_euler=bd.rotation_euler

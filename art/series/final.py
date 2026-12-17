@@ -6,25 +6,25 @@ from multiprocessing import Process
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 ART,SLUG,CD,LOGO,OUT,MODE=sys.argv[1:7]; NW=int(sys.argv[7]) if len(sys.argv)>7 else 4
 sys.path.insert(0,ART+'/logo'); import vgfont as V
-J=json.load(open(f'{ART}/series/data/{SLUG}.json')); PL=json.load(open(f'{ART}/series/data/{SLUG}.plan.json')); MARK=json.load(open(ART+'/logo/mark.json'))['mark']; BAR=J['bar']; FPS=24; tall=MODE=='tall'; w,h=(1080,1920) if tall else (1920,1080); u=h/720 if not tall else w/720
+J=json.load(open(f'{ART}/series/data/{SLUG}.json')); PL=json.load(open(f'{ART}/series/data/{SLUG}.plan.json')); MARK=json.load(open(ART+'/logo/mark.json'))['mark']; BAR=J['bar']; BLK=J.get('blk',4); TB=min(2.05*BAR,4.6); LU=BAR/2 if BAR>2.9 else BAR; FPS=24; tall=MODE=='tall'; w,h=(1080,1920) if tall else (1920,1080); u=h/720 if not tall else w/720
 CR,BK=(255,248,236),(12,10,14)
 hx=lambda s:tuple(int(s[i:i+2],16) for i in(1,3,5))
-ACC,BRIGHT={'red-laser':('#ff3a22',0),'tablecloth':('#e3170d',1),'steel-toe':('#fff8ec',1),'late-checkout':('#ffd98a',0),'second-helping':('#c81c0a',1),'taxi-rank':('#ffd21f',1),'fridge-light':('#6affc0',0),'harmattan':('#1638d8',1),'flint-winter':('#d0101c',1),'back-burner':('#7fd0ff',0),'zinc-fence':('#ffc60a',1),'spare-chair':('#c00f18',1),'kitchen-table':('#1437c8',1),'low-orbit':('#ff6a1f',0)}[SLUG]; ACC=hx(ACC)
+ACC,BRIGHT={'red-laser':('#ff3a22',0),'tablecloth':('#e3170d',1),'steel-toe':('#fff8ec',1),'late-checkout':('#ffd98a',0),'second-helping':('#c81c0a',1),'taxi-rank':('#ffd21f',1),'fridge-light':('#6affc0',0),'harmattan':('#1638d8',1),'flint-winter':('#d0101c',1),'back-burner':('#7fd0ff',0),'zinc-fence':('#ffc60a',1),'spare-chair':('#c00f18',1),'kitchen-table':('#1437c8',1),'low-orbit':('#ff6a1f',0)}.get(SLUG) or (J['look']['acc'],J['look'].get('bright',0)); ACC=hx(ACC)
 FG=BK if BRIGHT else CR; lum=lambda c:.3*c[0]+.59*c[1]+.11*c[2]; on=lambda c:BK if lum(c)>120 else CR
 I4=lambda s:ImageFont.truetype(ART+'/fonts/Inter-400.ttf',int(s*u)); m=int((40 if not tall else 44)*u); ease=lambda x:1-(1-max(0.,min(1.,x)))**4
-TITLE=J['words'].replace('|','' if SLUG in('harmattan','tablecloth') else ' '); INFO=f"{J['bpm']:g} BPM  {J['key'].upper()}"
+TITLE=J.get('name') or J['words'].replace('|','' if SLUG in('harmattan','tablecloth') else ' '); INFO=f"{J['bpm']:g} BPM  {J['key'].upper()}"
 sec=J['sec']; hooks=[s for s in sec if s[2]=='Hook']; end=sec[-1]
-if tall: T0=hooks[0][0]; D=len(PL['tall'])*4*BAR; CTA=[['lease',T0+2.3*BAR if D<22 else T0+.34*D,T0+.70*D],['sub',T0+.74*D,T0+D+1]]
+if tall: T0=hooks[0][0]; D=len(PL['tall'])*BLK*BAR; CTA=[['lease',T0+TB+.5 if D<22 else T0+.34*D,T0+.70*D],['sub',T0+.74*D,T0+D+1]]
 else:
-    T0=0; D=end[1]; CTA=[['sub',2*BAR+1.6,2*BAR+6.4],['lease',hooks[0][0]+4.6*BAR,hooks[0][0]+4.6*BAR+6.4],['end',end[0]+.9,end[1]+9]]
-    if len(hooks)>1: CTA.append(['lease',hooks[-1][0]+4.6*BAR,hooks[-1][0]+4.6*BAR+6.4])
-    if len(hooks)>2: CTA.append(['sub',hooks[1][0]+4.6*BAR,hooks[1][0]+4.6*BAR+5])
+    T0=0; D=end[1]; CTA=[['sub',2*LU+1.6,2*LU+6.4],['lease',hooks[0][0]+(BLK+.6)*BAR,hooks[0][0]+(BLK+.6)*BAR+6.4],['end',end[0]+.9,end[1]+9]]
+    if len(hooks)>1: CTA.append(['lease',hooks[-1][0]+(BLK+.6)*BAR,hooks[-1][0]+(BLK+.6)*BAR+6.4])
+    if len(hooks)>2: CTA.append(['sub',hooks[1][0]+(BLK+.6)*BAR,hooks[1][0]+(BLK+.6)*BAR+5])
 N=int(D*FPS); LB=1.7777777777777777   # bar length the logo was rendered for
 def source(i):
     """output frame -> (file, frame in file, song time, bare)"""
     t=T0+i/FPS
-    if tall: k=min(len(PL['tall'])-1,int((t-T0+1e-6)//(4*BAR))); return f'{CD}/t{k:02d}.mp4',round((t-PL['tall'][k]['t0'])*FPS),t,0
-    if t<2*BAR-1e-6: s=t/BAR*LB if t<BAR else LB+(t-BAR); return LOGO,round(s*FPS),t,1
+    if tall: k=min(len(PL['tall'])-1,int((t-T0+1e-6)//(BLK*BAR))); return f'{CD}/t{k:02d}.mp4',round((t-PL['tall'][k]['t0'])*FPS),t,0
+    if t<2*LU-1e-6: s=t/LU*LB if t<LU else LB+(t-LU); return LOGO,round(s*FPS),t,1
     o=next((o for o in reversed(PL['order']) if o['t']<=t+1e-6)); return f"{CD}/w{o['clip']:02d}.mp4",round((t-o['t'])*FPS),t,0
 vw=lambda t,size:V.outline(t)[1]*size
 def slab(L,x,y,W_,H_,col,k=1):
@@ -49,7 +49,7 @@ def shade(cx,cy,rx,ry):
     yy,xx=np.mgrid[0:h,0:w].astype(np.float32); return (np.clip(1-np.sqrt(((xx-cx)/rx)**2+((yy-cy)/ry)**2),0,1)**.8*.72)[...,None]
 def section(t): return next((s for s in sec if s[0]<=t<s[1]),sec[-1])
 def hud(t,SH):
-    L=Image.new('RGBA',(w,h),(0,0,0,0)); dk=None; act=next((c for c in CTA if c[1]<=t<c[2]),None); s=section(t); title_on=s[2]=='Hook' and t-s[0]<2.05*BAR; box=BK if BRIGHT else None; tc=CR if BRIGHT else FG; ab=ACC if BRIGHT else None; at=on(ACC) if BRIGHT else ACC
+    L=Image.new('RGBA',(w,h),(0,0,0,0)); dk=None; act=next((c for c in CTA if c[1]<=t<c[2]),None); s=section(t); title_on=s[2]=='Hook' and t-s[0]<TB; box=BK if BRIGHT else None; tc=CR if BRIGHT else FG; ab=ACC if BRIGHT else None; at=on(ACC) if BRIGHT else ACC
     top=m if not tall else int(.085*h); mark(L,m,top,62*u,FG); V.draw(L,INFO,(w-m,top+18*u),16*u,FG+(255,),'rs')
     if act:
         k,a,b=act; q=lambda i:ease((t-a-.09*i)/.42)*(1-ease((t-b+.36-.04*i)/.34) if k!='end' else 1)
@@ -80,11 +80,11 @@ def work(a0,a1,out):
         a=np.frombuffer(img,np.uint8).reshape(h,w,3).astype(np.float32); hi=np.clip(a-(190 if not bare else 165),0,None)*1.5; s=Image.fromarray(np.clip(hi,0,255).astype('uint8')).resize((w//4,h//4),Image.BILINEAR); kk=1 if bare else k
         g=sum(np.asarray(s.filter(ImageFilter.GaussianBlur(q*u)).resize((w,h),Image.BILINEAR)).astype(np.float32)*c for q,c in((2.2,.36),(8,.30),(24,.28 if bare else .18)))*kk; a=255-(255-a)*(255-np.clip(g,0,255))/255
         if bare:
-            dt=t-BAR
+            dt=t-LU
             if 0<=dt<.15: a=a+np.array([255,206,158],np.float32)*(.5*math.exp(-dt/.04))
-            if 2*BAR-t<.2: a=a*max(0,(2*BAR-t)/.2)
+            if 2*LU-t<.2: a=a*max(0,(2*LU-t)/.2)
         else:
-            if not tall and t-2*BAR<.25: a=a*min(1,(t-2*BAR+1/FPS)/.25)
+            if not tall and t-2*LU<.25: a=a*min(1,(t-2*LU+1/FPS)/.25)
             L,dk=hud(t,SH)
             if dk: a=a*(1-dk[0]*dk[1])
             A=L[...,3:]/255; a=a*(1-A)+L[...,:3]*A
