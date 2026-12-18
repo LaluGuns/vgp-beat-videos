@@ -58,7 +58,7 @@ def hud(t,SH):
         if not BRIGHT: dk=(SH[k],min(1,(t-a)/.4)*(min(1,(b-t)/.35) if k!='end' else 1))
         if k=='lease':
             x=m; y=h-m if not tall else int(h*.755); z=50*u if not tall else 54*u; g=14*u if BRIGHT else 0
-            line(L,'LEASE THIS BEAT',x+g,y-(112*u if not tall else 124*u)-g*2.4,z,tc,q(0),None,box); line(L,'FROM $29',x+g*.2,y-44*u-g,z,at,q(1),None,ab); line(L,'Link in bio' if IG else 'BeatStars link in the description',x+g*.2,y+(g*.2),21*u if not tall else 25*u,tc,q(2),I4(21 if not tall else 25),box)
+            line(L,'LEASE THIS BEAT',x+g,y-(112*u if not tall else 124*u)-g*2.4,z,tc,q(0),None,box); line(L,'FROM $29',x+g*.2,y-44*u-g,z,at,q(1),None,ab); line(L,'Link in bio' if (IG or tall) else 'BeatStars link in the description',x+g*.2,y+(g*.2),21*u if not tall else 25*u,tc,q(2),I4(21 if not tall else 25),box)
         elif k=='sub':
             sz=32*u if not tall else 44*u; SB='FOLLOW' if IG else 'SUBSCRIBE'; W_=vw(SB,sz)+sz*1.5; pr=math.exp(-((t-a-1.5)/.09)**2); dn=t-a>1.5; y=h-m if not tall else int(h*.755); x=w-m-W_-10*u if not tall else (w-W_)/2; f=I4(21 if not tall else 25); s_='More beats and production tips' if IG else 'More beats on this channel'; button(L,SB,x,y,sz,q(0),pr,dn); fw=f.getlength(s_); line(L,s_,(w-m-fw-(4*u if not BRIGHT else 14*u)) if not tall else (w-fw)/2,y-(82*u if not tall else 112*u),21*u if not tall else 25*u,tc,q(1),f,box)
         else:
