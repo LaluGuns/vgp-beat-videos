@@ -12,7 +12,7 @@ hx=lambda s:tuple(int(s[i:i+2],16) for i in(1,3,5))
 ACC,BRIGHT={'red-laser':('#ff3a22',0),'tablecloth':('#e3170d',1),'steel-toe':('#fff8ec',1),'late-checkout':('#ffd98a',0),'second-helping':('#c81c0a',1),'taxi-rank':('#ffd21f',1),'fridge-light':('#6affc0',0),'harmattan':('#1638d8',1),'flint-winter':('#d0101c',1),'back-burner':('#7fd0ff',0),'zinc-fence':('#ffc60a',1),'spare-chair':('#c00f18',1),'kitchen-table':('#1437c8',1),'low-orbit':('#ff6a1f',0)}.get(SLUG) or (J['look']['acc'],J['look'].get('bright',0)); ACC=hx(ACC)
 FG=BK if BRIGHT else CR; lum=lambda c:.3*c[0]+.59*c[1]+.11*c[2]; on=lambda c:BK if lum(c)>120 else CR
 I4=lambda s:ImageFont.truetype(ART+'/fonts/Inter-400.ttf',int(s*u)); m=int((40 if not tall else 44)*u); ease=lambda x:1-(1-max(0.,min(1.,x)))**4
-TITLE=J.get('name') or J['words'].replace('|','' if SLUG in('harmattan','tablecloth') else ' '); INFO=f"{J['bpm']:g} BPM  {J['key'].upper()}"
+TITLE=J.get('name') or J['words'].replace('|','' if SLUG in('harmattan','tablecloth') else ' '); INFO=f"{(J['bpm'] if abs(J['bpm']*2-round(J['bpm']*2))<1e-6 else round(J['bpm'])):g} BPM  {J['key'].upper()}"
 sec=J['sec']; hooks=[s for s in sec if s[2]=='Hook']; end=sec[-1]
 if tall: T0=PL['tall'][0]['t0']; D=len(PL['tall'])*BLK*BAR; CTA=[['lease',T0+TB+.5 if D<22 else T0+.34*D,T0+.70*D],['sub',T0+.74*D,T0+D+1]]
 else:
