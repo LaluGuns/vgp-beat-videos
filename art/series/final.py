@@ -63,11 +63,11 @@ for k_,a_,b_ in CTA:
     F=[x for x in(frame_at(a_+(b_-a_)*r) for r in(.15,.35,.55,.75,.92)) if x is not None]
     if k_=='lease':
         z_=50*u if not tall else 54*u; bw=max(vw('LEASE THIS BEAT',z_),vw('FROM $29',z_))+40*u; up_=180*u if tall else 170*u
-        C_=[(m,int(h*.755)),(m,int(h*(.36 if IG else .30))),(m,int(h*.52))] if tall else [(m,h-m),(w-m-bw,h-m)]
+        C_=[(m,int(h*.80))] if tall else [(m,h-m),(w-m-bw,h-m)]   # tall: on the jacket, under the spinning grid
         sc=[busy(F,x,y-up_,x+bw,y+30*u)*(1 if i==0 else .97) for i,(x,y) in enumerate(C_)]
     elif k_=='sub':
         bw=w*.7 if tall else w*.36; up_=150*u if tall else 120*u
-        C_=[(None,int(h*.755)),(None,int(h*(.36 if IG else .30)))] if tall else [(w-m,h-m),(m,h-m)]
+        C_=[(None,int(h*.80))] if tall else [(w-m,h-m),(m,h-m)]
         sc=[busy(F,((w-bw)/2 if tall else (x-bw if x>w/2 else x)),y-up_,((w+bw)/2 if tall else (x if x>w/2 else x+bw)),y+40*u)*(1 if i==0 else .97) for i,(x,y) in enumerate(C_)]
     else: C_=[None]; sc=[0]
     PLACE.append(C_[int(np.argmin(sc))] if F else C_[0])
