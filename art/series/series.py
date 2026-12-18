@@ -89,6 +89,17 @@ def build_head():
     if flat: P.rotation_euler=(pi/2,0,0); c_=Vector((c_.x,-c_.z,c_.y))
     P.scale=(q,)*3; P.location=-c_*q; P.parent=E; return E
 HEAD=build_head()
+NECK=None
+if C['head']!='cloth' and os.environ.get('NECK','1')!='0':   # sit the head on a neck above the collar instead of sinking into the jacket
+    HEAD.rotation_euler=(0,R_(C.get('roll',0)),R_(C.get('yaw',0))); bpy.context.view_layer.update(); V_=[]
+    for o in HEAD.children_recursive:
+        if o.type=='MESH' and not o.hide_render: V_+=[o.matrix_world@v.co for v in o.data.vertices]
+    if V_:
+        zl=min(v.z for v in V_); zh=max(v.z for v in V_); Hh=zh-zl; low=[v for v in V_ if v.z<zl+.12*Hh]
+        cx=sum(v.x for v in low)/len(low); cy=sum(v.y for v in low)/len(low); ext=min(max(v.x for v in low)-min(v.x for v in low),max(v.y for v in low)-min(v.y for v in low))
+        hw=max(max(abs(v.x) for v in V_),max(abs(v.y) for v in V_)); tilt=math.sin(R_(abs(C.get('roll',0))+2.5))*hw
+        wide_=max(max(v.x for v in low)-min(v.x for v in low),max(v.y for v in low)-min(v.y for v in low)); NT=-.50+.5*tilt+(.18 if wide_>1.5 else 0); C['z']=NT-zl; r_=min(.50,max(.30,.42*ext)); hit_=S.ray_cast(bpy.context.evaluated_depsgraph_get(),Vector((cx,cy,zl-.05)),Vector((0,0,1))); up_=(hit_[1].z-zl) if hit_[0] else 0; up_=up_ if up_<.6*Hh else 0; NECK=dict(r=r_,top=NT+up_+(.03 if up_ else .22),x=cx,y=cy)
+    HEAD.rotation_euler=(0,0,0); bpy.context.view_layer.update()
 for m_ in bpy.data.materials:
     if m_.name.startswith('fl#') and m_.use_nodes: m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.5 if '#0a3bff' in m_.name else 2.1
 for l in list(bpy.data.lights): bpy.data.lights.remove(l)
@@ -123,6 +134,9 @@ if C.get('sun'): bpy.ops.mesh.primitive_circle_add(vertices=128,radius=3.3,fill_
 jk=mat(C['jk'],0,.36,.35); nt2=jk.node_tree; tn=nt2.nodes.new('ShaderNodeTexNoise'); tn.inputs['Scale'].default_value=26; tn.inputs['Detail'].default_value=5; bp=nt2.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.18; bp.inputs['Distance'].default_value=.03; nt2.links.new(tn.outputs['Fac'],bp.inputs['Height']); nt2.links.new(bp.outputs[0],nt2.nodes['Principled BSDF'].inputs['Normal'])
 BD=empty('BD')
 for o in body.build(jk,mat('#d8d8de',1,.2),mat('#050507',0,.7)): o.parent=BD
+if NECK:
+    nc=J['obj']['pal'][1] if J.get('obj') else C['cols'][0]; nm_=mat(nc,0,.42,.2)
+    bpy.ops.mesh.primitive_cylinder_add(radius=NECK['r'],depth=NECK['top']+1.55,location=(NECK['x'],NECK['y'],(NECK['top']-1.55)/2),vertices=64); nk=sm(bpy.context.active_object); nk.data.materials.append(nm_); bv=nk.modifiers.new('b','BEVEL'); bv.width=.06; bv.segments=4; nk.parent=HEAD; nk.location.z-=C['z']   # moves with the head, so nods never open a gap
 # ---- grid
 G=empty('G'); GR=C['grid']; RAD=C.get('rad',[1.85,2.35,2.82]); SZ=[.150,.135,.085]; LN=['kick','snare','hats']; COL=C['cols']; beads=[]; rings=[]
 bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1); u=sm(bpy.context.active_object); BALL=u.data; bpy.data.objects.remove(u)
