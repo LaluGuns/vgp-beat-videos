@@ -1,0 +1,642 @@
+[
+{
+"id": "90001000",
+"slug": "porch-swing",
+"title": "Porch Swing",
+"bpm": "92",
+"key": "E major",
+"genre": "Lofi boom bap",
+"obj": "porchswing",
+"arg": "",
+"pal": [
+"#2f7d5b",
+"#fbf3df",
+"#e8452a",
+"#d9a23a",
+"#fbf3df"
+],
+"fin": [
+"satin",
+"velvet",
+"metal"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 24.0,
+"el": 12.0,
+"fill": 0.86,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90001007",
+"slug": "tea-kettle",
+"title": "Tea Kettle",
+"bpm": "89.6",
+"key": "A minor",
+"genre": "Lofi boom bap",
+"obj": "kettle",
+"arg": "",
+"pal": [
+"#f7c21a",
+"#d8230f",
+"#17151a",
+"#e9e4da",
+"#17151a"
+],
+"fin": [
+"gloss",
+"gloss",
+"metal"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 14.0,
+"el": 10.0,
+"fill": 0.62,
+"seed": 1,
+"shift": [
+0.02,
+-0.08
+]
+},
+{
+"id": "90001014",
+"slug": "sock-drawer",
+"title": "Sock Drawer",
+"bpm": "91.8",
+"key": "F# major",
+"genre": "Lofi boom bap",
+"obj": "sockdrawer",
+"arg": "",
+"pal": [
+"#f3b9c8",
+"#1f3fd6",
+"#e3210c",
+"#fff4dc",
+"#1a1030"
+],
+"fin": [
+"satin",
+"velvet",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 24.0,
+"el": 12.0,
+"fill": 0.66,
+"seed": 1,
+"shift": [
+0.0,
+-0.02
+]
+},
+{
+"id": "90001021",
+"slug": "fruit-bowl",
+"title": "Fruit Bowl",
+"bpm": "75",
+"key": "E minor",
+"genre": "Lofi boom bap",
+"obj": "fruitbowl",
+"arg": "",
+"pal": [
+"#1437c8",
+"#fbf3e2",
+"#e3210c",
+"#ffc60a",
+"#fff6e6"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 10.0,
+"el": 14.0,
+"fill": 0.62,
+"seed": 1,
+"shift": [
+0.02,
+-0.12
+]
+},
+{
+"id": "90001028",
+"slug": "paper-route",
+"title": "Paper Route",
+"bpm": "87",
+"key": "C# minor",
+"genre": "Lofi boom bap",
+"obj": "paperroute",
+"arg": "",
+"pal": [
+"#e9e1cf",
+"#e3210c",
+"#17151a",
+"#f4efe4",
+"#17151a"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 34.0,
+"el": 16.0,
+"fill": 0.66,
+"seed": 1,
+"shift": [
+0.0,
+0.05
+]
+},
+{
+"id": "90001035",
+"slug": "laundry-day",
+"title": "Laundry Day",
+"bpm": "84",
+"key": "C# minor",
+"genre": "Lofi boom bap",
+"obj": "laundry",
+"arg": "",
+"pal": [
+"#8fd0ee",
+"#fbfaf5",
+"#ff5a1f",
+"#14306e",
+"#10224f"
+],
+"fin": [
+"gloss",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 22.0,
+"el": 10.0,
+"fill": 0.62,
+"seed": 1,
+"shift": [
+-0.06,
+-0.08
+]
+},
+{
+"id": "90001042",
+"slug": "bike-chain",
+"title": "Bike Chain",
+"bpm": "92",
+"key": "G minor",
+"genre": "Lofi boom bap",
+"obj": "bikechain",
+"arg": "",
+"pal": [
+"#ff5a1f",
+"#17151a",
+"#d6d2ca",
+"#f2c230",
+"#17151a"
+],
+"fin": [
+"satin",
+"metal",
+"metal"
+],
+"stage": "wall",
+"lay": "low",
+"az": -10.0,
+"el": 4.0,
+"fill": 0.76,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90001049",
+"slug": "coffee-mug",
+"title": "Coffee Mug",
+"bpm": "85",
+"key": "D minor",
+"genre": "Lofi boom bap",
+"obj": "coffeemug",
+"arg": "",
+"pal": [
+"#0b5d3b",
+"#f6efe0",
+"#e8452a",
+"#fbf6ea",
+"#fbf3df"
+],
+"fin": [
+"gloss",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 20.0,
+"el": 20.0,
+"fill": 0.6,
+"seed": 1,
+"shift": [
+0.02,
+-0.06
+]
+},
+{
+"id": "90001056",
+"slug": "shoe-box",
+"title": "Shoe Box",
+"bpm": "78",
+"key": "C minor",
+"genre": "Lofi boom bap",
+"obj": "shoebox",
+"arg": "",
+"pal": [
+"#ffd21f",
+"#e3210c",
+"#17151a",
+"#fffaf0",
+"#17151a"
+],
+"fin": [
+"satin",
+"satin",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 28.0,
+"el": 22.0,
+"fill": 0.62,
+"seed": 1,
+"shift": [
+0.04,
+-0.12
+]
+},
+{
+"id": "90001063",
+"slug": "back-seat",
+"title": "Back Seat",
+"bpm": "89",
+"key": "A# minor",
+"genre": "Lofi boom bap",
+"obj": "backseat",
+"arg": "",
+"pal": [
+"#e8d3b0",
+"#7a0c14",
+"#2a0c10",
+"#d9c7a2",
+"#4a0810"
+],
+"fin": [
+"gloss",
+"gloss",
+"satin"
+],
+"stage": "sweep",
+"lay": "mag",
+"az": 18.0,
+"el": 12.0,
+"fill": 0.7,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90001070",
+"slug": "rain-boots",
+"title": "Rain Boots",
+"bpm": "88",
+"key": "D minor",
+"genre": "Lofi boom bap",
+"obj": "rainboots",
+"arg": "",
+"pal": [
+"#7fb2e6",
+"#ffc60a",
+"#17151a",
+"#e3210c",
+"#10224f"
+],
+"fin": [
+"gloss",
+"satin",
+"metal"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 20.0,
+"el": 12.0,
+"fill": 0.7,
+"seed": 1,
+"shift": [
+-0.06,
+-0.06
+]
+},
+{
+"id": "90001077",
+"slug": "candle-wax",
+"title": "Candle Wax",
+"bpm": "77",
+"key": "G# minor",
+"genre": "Lofi boom bap",
+"obj": "candlewax",
+"arg": "",
+"pal": [
+"#3a0f2e",
+"#f3dcc0",
+"#d9a23a",
+"#ff5a1f",
+"#ffe6c4"
+],
+"fin": [
+"wax",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 10.0,
+"el": 8.0,
+"fill": 0.7,
+"seed": 1,
+"shift": [
+0.0,
+0.08
+]
+},
+{
+"id": "90001084",
+"slug": "corner-store",
+"title": "Corner Store",
+"bpm": "90",
+"key": "D minor",
+"genre": "Lofi boom bap",
+"obj": "cornerstore",
+"arg": "",
+"pal": [
+"#14206e",
+"#e8452a",
+"#ffc60a",
+"#0f4c5c",
+"#fff3df"
+],
+"fin": [
+"satin",
+"gloss",
+"gloss"
+],
+"stage": "sweep",
+"lay": "gal",
+"az": 30.0,
+"el": 14.0,
+"fill": 0.68,
+"seed": 1,
+"shift": [
+0.0,
+-0.02
+]
+},
+{
+"id": "90001091",
+"slug": "hose-reel",
+"title": "Hose Reel",
+"bpm": "88",
+"key": "F minor",
+"genre": "Lofi boom bap",
+"obj": "hosereel",
+"arg": "",
+"pal": [
+"#f2c6a0",
+"#1f9d4d",
+"#e3210c",
+"#2a2c30",
+"#17352a"
+],
+"fin": [
+"gloss",
+"gloss",
+"metal"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 28.0,
+"el": 12.0,
+"fill": 0.64,
+"seed": 1,
+"shift": [
+0.0,
+-0.08
+]
+},
+{
+"id": "90001098",
+"slug": "lamp-post",
+"title": "Lamp Post",
+"bpm": "67",
+"key": "D minor",
+"genre": "Lofi boom bap",
+"obj": "lamppost",
+"arg": "",
+"pal": [
+"#1d2a6b",
+"#14151c",
+"#d9a23a",
+"#fff3df",
+"#ffe9b8"
+],
+"fin": [
+"satin",
+"metal",
+"gloss"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 12.0,
+"el": 6.0,
+"fill": 0.84,
+"seed": 1,
+"shift": [
+0.12,
+-0.02
+]
+},
+{
+"id": "90001105",
+"slug": "bus-ticket",
+"title": "Bus Ticket",
+"bpm": "75",
+"key": "E minor",
+"genre": "Lofi boom bap",
+"obj": "busticket",
+"arg": "",
+"pal": [
+"#c8e86a",
+"#f4552a",
+"#1b1a5e",
+"#fff6e6",
+"#1b1a5e"
+],
+"fin": [
+"matte",
+"matte",
+"matte"
+],
+"stage": "wall",
+"lay": "low",
+"az": -12.0,
+"el": 6.0,
+"fill": 0.72,
+"seed": 1,
+"shift": [
+0.0,
+0.06
+]
+},
+{
+"id": "90001112",
+"slug": "screen-door",
+"title": "Screen Door",
+"bpm": "90",
+"key": "G minor",
+"genre": "Lofi boom bap",
+"obj": "screendoor",
+"arg": "",
+"pal": [
+"#f29ab0",
+"#1f7d74",
+"#e8452a",
+"#fff4e0",
+"#0e3f3a"
+],
+"fin": [
+"satin",
+"gloss",
+"satin"
+],
+"stage": "sweep",
+"lay": "spine",
+"az": 20.0,
+"el": 9.0,
+"fill": 0.78,
+"seed": 1,
+"shift": [
+-0.08,
+-0.02
+]
+},
+{
+"id": "90001119",
+"slug": "parking-lot",
+"title": "Parking Lot",
+"bpm": "89",
+"key": "G# minor",
+"genre": "Lofi boom bap",
+"obj": "parkinglot",
+"arg": "",
+"pal": [
+"#f4552a",
+"#4a4e57",
+"#f7c21a",
+"#e9e4da",
+"#1a1a1e"
+],
+"fin": [
+"matte",
+"gloss",
+"satin"
+],
+"stage": "sweep",
+"lay": "corner",
+"az": 34.0,
+"el": 42.0,
+"fill": 0.8,
+"seed": 1,
+"shift": [
+0.0,
+-0.04
+]
+},
+{
+"id": "90001126",
+"slug": "tin-can",
+"title": "Tin Can",
+"bpm": "78",
+"key": "F# minor",
+"genre": "Lofi boom bap",
+"obj": "tincan",
+"arg": "",
+"pal": [
+"#2b4bff",
+"#e3210c",
+"#ffc60a",
+"#fff6e6",
+"#fff6e6"
+],
+"fin": [
+"satin",
+"satin",
+"satin"
+],
+"stage": "sweep",
+"lay": "swiss",
+"az": 14,
+"el": 18,
+"fill": 0.68,
+"seed": 1,
+"shift": [
+0.02,
+-0.12
+]
+},
+{
+"id": "90001133",
+"slug": "tin-roof",
+"title": "Tin Roof",
+"bpm": "76",
+"key": "F minor",
+"genre": "Lofi boom bap",
+"obj": "tinroof",
+"arg": "",
+"pal": [
+"#0f4c5c",
+"#e8452a",
+"#c9d0d6",
+"#fff3df",
+"#fff3df"
+],
+"fin": [
+"satin",
+"metal",
+"satin"
+],
+"stage": "sweep",
+"lay": "low",
+"az": 28,
+"el": 14,
+"fill": 0.66,
+"seed": 1,
+"shift": [
+0,
+0.08
+]
+}
+]

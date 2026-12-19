@@ -834,7 +834,21 @@ def o_fruitbowl(P):
     app((-.78,-.3,.42),.62,mat('#d2140f',rough=.2,coat=1)); app((.1,.45,.66),.66,mat('#8fc12c',rough=.2,coat=1)); o=sph(.58,(.55,-.55,.36),bump(mat('#ff8a14',rough=.38,coat=.4),70,.35)); sph(.05,(.5,-1.06,.6),mat('#3f6b22')); sph(.52,(1.05,.2,.4),bump(mat('#ffd21f',rough=.35,coat=.4),70,.3),(1.2,.95,.95),(0,.3,.5))
     for j in range(3):
         a=.25*(j-1); Q=[(-1.05+2.1*t,-.05+.22*j,.72+.18*j+.75*(1-(2*t-1)**2)) for t in [i/14 for i in range(15)]]; tube(Q,.2,mat('#ffcf1a',rough=.35,coat=.3),raw=True,radii=[.22]+[.6]+[.85]+[1]*9+[.85,.6,.25]); [sph(.065,Q[i],st) for i in(0,14)]
-    g=mat('#5b1f7a',rough=.12,coat=1); random.seed(2); [sph(.17,(-1.35+.23*(i%4)-.1*(i//4)+random.uniform(-.04,.04),-.95-.1*(i//4)+random.uniform(-.05,.05),.22-.25*(i//4)),g) for i in range(15)]; tube([(-1.0,-.85,.4),(-.8,-.6,.75)],.035,st)
+    g=mat('#5b1f7a',rough=.12,coat=1); random.seed(2); WO=[(-1.2,.5),(-1.0,.5),(-.62,1.25),(-.02,1.75),(.12,1.85)]; WI=[(-.72,0),(-.5,1.1),(-.05,1.6),(.13,1.78)]
+    def wall(W,z): # bowl radius at height z on the outer or inner face (profile above), so no grape cuts through the wall
+        for (z0,r0),(z1,r1) in zip(W,W[1:]):
+            if z0<=z<=z1: return r0+(r1-r0)*(z-z0)/(z1-z0)
+        return W[-1][1]
+    for i in range(15):
+        x,y,z=-1.35+.23*(i%4)-.1*(i//4)+random.uniform(-.04,.04),-.95-.1*(i//4)+random.uniform(-.05,.05),.22-.25*(i//4); r=math.hypot(x,y)
+        if z<.14:
+            ro,ri=wall(WO,z),wall(WI,z)
+            if ri-.19<r<ro+.19: k=(ri-.19 if r-ri<ro-r else ro+.19)/r; x,y=x*k,y*k # move to the nearer face
+        elif r>1.45: z=max(z,.34) # over the rim lip: rest on top of it
+        sph(.17,(x,y,z),g)
+    for a,r,z in((-2.55,1.82,.33),(-2.4,1.82,.33),(-2.25,1.82,.33),(-2.48,2.02,.17),(-2.32,2.02,.17)): # grapes over the lip join the inside and hanging parts into one bunch
+        sph(.17,(r*math.cos(a),r*math.sin(a),z),g)
+    tube([(-1.0,-.85,.4),(-.8,-.6,.75)],.035,st)
 def o_paperroute(P):
     pap=mat('#f1ece0',rough=.9); ink=mat('#2a2926',rough=.9)
     def roll(l,rz,ry=0,s=1):
