@@ -89,7 +89,7 @@ def build_head():
     if flat: P.rotation_euler=(pi/2,0,0); c_=Vector((c_.x,-c_.z,c_.y))
     P.scale=(q,)*3; P.location=-c_*q; P.parent=E; return E
 HEAD=build_head()
-NECK=None
+NECK=None; NK=None; NK0=0; NONECK={'late-checkout','flint-winter','tell-me-twice'}
 if C['head']!='cloth' and os.environ.get('NECK','1')!='0':   # sit the head on a neck above the collar instead of sinking into the jacket
     HEAD.rotation_euler=(0,R_(C.get('roll',0)),R_(C.get('yaw',0))); bpy.context.view_layer.update(); V_=[]
     for o in HEAD.children_recursive:
@@ -99,6 +99,11 @@ if C['head']!='cloth' and os.environ.get('NECK','1')!='0':   # sit the head on a
         cx=sum(v.x for v in low)/len(low); cy=sum(v.y for v in low)/len(low); ext=min(max(v.x for v in low)-min(v.x for v in low),max(v.y for v in low)-min(v.y for v in low))
         hw=max(max(abs(v.x) for v in V_),max(abs(v.y) for v in V_)); tilt=math.sin(R_(abs(C.get('roll',0))+2.5))*hw
         wide_=max(max(v.x for v in low)-min(v.x for v in low),max(v.y for v in low)-min(v.y for v in low)); NT=-.50+.5*tilt+(.18 if wide_>1.5 else 0); C['z']=NT-zl; r_=min(.50,max(.30,.42*ext)); hit_=S.ray_cast(bpy.context.evaluated_depsgraph_get(),Vector((cx,cy,zl-.05)),Vector((0,0,1))); up_=(hit_[1].z-zl) if hit_[0] else 0; up_=up_ if up_<.6*Hh else 0; NECK=dict(r=r_,top=NT+up_+(.03 if up_ else .22),x=cx,y=cy)
+        if SLUG in NONECK: NECK=None   # thin or scattered heads float a little above the collar instead, left where they are
+        else:
+            for ch_ in list(HEAD.children):   # put the bottom of the head over the middle of the collar, so yaw never swings it sideways
+                mw_=ch_.matrix_world.copy(); mw_.translation.x-=cx; mw_.translation.y-=cy; ch_.matrix_world=mw_
+            bpy.context.view_layer.update(); NECK['x']=NECK['y']=0
     HEAD.rotation_euler=(0,0,0); bpy.context.view_layer.update()
 for m_ in bpy.data.materials:
     if m_.name.startswith('fl#') and m_.use_nodes: m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.5 if '#0a3bff' in m_.name else 2.1
@@ -136,7 +141,7 @@ BD=empty('BD')
 for o in body.build(jk,mat('#d8d8de',1,.2),mat('#050507',0,.7)): o.parent=BD
 if NECK:
     nc=J['obj']['pal'][1] if J.get('obj') else C['cols'][0]; nm_=mat(nc,0,.42,.2)
-    bpy.ops.mesh.primitive_cylinder_add(radius=NECK['r'],depth=NECK['top']+1.55,location=(NECK['x'],NECK['y'],(NECK['top']-1.55)/2),vertices=64); nk=sm(bpy.context.active_object); nk.data.materials.append(nm_); bv=nk.modifiers.new('b','BEVEL'); bv.width=.06; bv.segments=4; nk.parent=HEAD; nk.location.z-=C['z']   # moves with the head, so nods never open a gap
+    bpy.ops.mesh.primitive_cylinder_add(radius=NECK['r'],depth=NECK['top']+1.55,location=(NECK['x'],NECK['y'],(NECK['top']-1.55)/2),vertices=64); nk=sm(bpy.context.active_object); nk.data.materials.append(nm_); bv=nk.modifiers.new('b','BEVEL'); bv.width=.06; bv.segments=4; NK=nk; NK0=nk.location.z   # upright; frame() moves it with the head's position only, so it never tilts into the collar
 # ---- grid
 G=empty('G'); GR=C['grid']; RAD=C.get('rad',[1.85,2.35,2.82]); SZ=[.150,.135,.085]; LN=['kick','snare','hats']; COL=C['cols']; beads=[]; rings=[]
 bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1); u=sm(bpy.context.active_object); BALL=u.data; bpy.data.objects.remove(u)
@@ -242,6 +247,7 @@ def frame(fr):
     t=T0+fr/FPS; op=openness(t); hk,since=hook(t); i_,sa,sb,sn=sect(t); live=max(hk,.55); bar=int((t+1e-3)//BAR); ph=(t/BAR)%1; kt=last('kick',t); st_=last('snare',t); ke=math.exp(-kt/.13); se=math.exp(-st_/.16); sub=J['sub'][min(len(J['sub'])-1,int(t*24))]
     nod=ke*live; br=math.sin(t*2*pi/(2*BAR)); q=1+.045*ke*live+.025*sub; HEAD.scale=(q,)*3
     HEAD.location=(.03*math.sin(t*.9),-.05*nod,C['z']-.085*nod+.012*br); HEAD.rotation_euler=(R_(3.2*nod),R_(C.get('roll',0)+2.2*math.sin(t*pi/BAR)),R_(C.get('yaw',0)+(7 if C['head'] in('late_checkout','back_burner') else 12)*math.sin(t*.55)))
+    if NK: NK.location=(HEAD.location.x,HEAD.location.y,NK0+HEAD.location.z-C['z'])
     BD.location=(0,0,-.03*nod+.02*br); BD.scale=(1+.006*br,1+.012*br,1); BD.rotation_euler=(R_(-.8*nod),0,R_(1.6*math.sin(t*.5)))
     if il: il.energy=140+260*sub*live+420*ke*live
     G.location=(0,-.03*nod,-.03*nod); G.rotation_euler=(R_(5*math.sin(t*.33)),R_(-9+5*math.sin(t*.27+1)),0) if GR=='orbit' else (0,R_(-4+3*math.sin(t*.27)),0) if GR=='helix' else (R_(1.5*math.sin(t*.3)),0,0)
